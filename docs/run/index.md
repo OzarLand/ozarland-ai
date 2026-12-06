@@ -25,6 +25,8 @@ takes, where to keep the models, how to train on several servers, and how to kee
 |---|---|---|
 | [Serve a model](serve-a-model.md) | The pieces from GPU to HTTP, vLLM in one command, exposing it safely. | 10 min |
 | [Size an inference platform](size-a-platform.md) | Memory, throughput and spare, with a worked example. | 10 min |
+| [An AI gateway for many teams](ai-gateway.md) | Keys per team, quotas in tokens, budgets, logs, and OpenStack projects. | 10 min |
+| [The cost of a token](cost-of-a-token.md) | Yearly cost, measured throughput and utilisation, with a worked example. | 10 min |
 | [Kubernetes for AI](kubernetes-for-ai.md) | Two schedulers for one GPU, the GPU Operator, GPU node groups. | 10 min |
 | [Distributed inference](distributed-inference.md) | Routing by KV cache, prefill and decode split, expert parallelism, llm-d. | 12 min |
 | [GPUs in Kubernetes with DRA](gpus-in-kubernetes-with-dra.md) | What DRA changes, the NVIDIA DRA driver, and Nova underneath. | 10 min |

@@ -62,6 +62,10 @@ Reasoning (thinking) model
 :   A model that writes intermediate steps before its answer. Those steps are tokens like any other: they cost decode
     time and KV cache memory, even when the application hides them.
 
+Open-weight model
+:   A model whose weights can be downloaded and run on your own GPUs. Its licence says what you may do with it; open
+    weights alone do not make it open source ([Open weights and licences](../understand/open-weights-and-licences.md)).
+
 Quantization
 :   Storing each parameter with fewer bits (for example 8 or 4 instead of 16). The model then needs less GPU memory,
     usually with a small loss of quality.
@@ -97,6 +101,10 @@ Skill
 Distributed inference
 :   Serving one model with many coordinated servers: routing by KV cache, prefill and decode on different instances,
     experts spread over GPUs. llm-d does it on Kubernetes ([Distributed inference](../run/distributed-inference.md)).
+
+AI gateway
+:   A service in front of the models of a platform that gives each team a key, quotas in tokens, budgets and logs, and
+    routes model names to servers ([An AI gateway for many teams](../run/ai-gateway.md)).
 
 Inference server
 :   The program that loads a model on the GPU and answers requests over HTTP, batching many users together. vLLM is

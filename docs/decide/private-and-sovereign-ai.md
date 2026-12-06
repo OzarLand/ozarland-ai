@@ -1,0 +1,115 @@
+---
+title: "Private and sovereign AI on OpenStack"
+description: "Why companies run AI inference on private clouds, what OpenStack brings (data on site, isolation between teams, open source, open-weight models), what it does not, a reference architecture, and what the EU AI Act asks of the infrastructure."
+tags: [sovereignty, private-cloud, enterprise, architecture, ai-act]
+---
+
+# Private and sovereign AI on OpenStack
+
+> [!NOTE]
+> **In one minute**
+>
+> - Surveys of 2026 show inference moving to **private clouds**, for **data protection**, **sovereignty** and **cost
+>   control**.
+> - OpenStack brings what that needs: **data on site**, **projects isolated** from each other, GPUs given by Nova, and
+>   an open source stack you control. The models must be **open-weight**.
+> - The EU AI Act applies to the **providers and users of AI systems**; the infrastructure's part is to keep the
+>   **records**: who used which model version, when, with which data.
+
+**Before you start.** [For decision makers](index.md).
+
+## Why companies bring AI home
+
+Two surveys of 2026 give the trend. VMware's Private Cloud Outlook 2026, from 1,800 IT decision-makers, finds that
+56 % run or plan to run AI inference on private cloud, that public cloud use for these workloads fell from 56 % to 41 %
+in a year, and that data protection and privacy (37 %) and security and control (36 %) are the main new requirements
+of AI [DOC: [VMware Private Cloud Outlook 2026](https://www.vmware.com/docs/private-cloud-outlook-2026)]. A Digital
+Realty survey of 2,131 IT decision-makers finds that half host their AI models in private clouds, that 32 % treat
+sovereign AI as a requirement and 54 % are exploring it, and that 40 % cite a lack of specialised infrastructure as a
+main barrier [DOC: [Virtualization Review on the Digital Realty survey](https://virtualizationreview.com/articles/2026/09/29/ai-infrastructure-tops-enterprise-ai-challenges-survey-finds.aspx)].
+
+The OpenInfra community, which develops OpenStack, has a Digital Sovereignty working group that started discussions
+on sovereign AI in 2026 [DOC: [OpenInfra newsletter, September 2026](https://openinfra.org/blog/openinfra-newsletter-september-2026/)].
+
+## What OpenStack brings
+
+| Need | What OpenStack gives | Where the site explains it |
+|---|---|---|
+| Data stays on site | Models, prompts, documents and logs on your servers, in your country | [Store models and data](../run/store-models-and-data.md) |
+| Isolation between teams | Projects, quotas, networks and security groups per team; GPU hosts kept for GPU work | [Scheduling and capacity](../gpus/scheduling.md) |
+| GPUs as a service | Flavors with a whole GPU or a vGPU, given by Nova | [GPUs in OpenStack](../gpus/index.md) |
+| No lock-in | An open source stack, and open-weight models you can replace | [Open weights and licences](../understand/open-weights-and-licences.md) |
+| Kubernetes when needed | Clusters on GPU instances | [Kubernetes for AI](../run/kubernetes-for-ai.md) |
+
+## What it does not bring
+
+- **The largest closed models.** Models that are only offered as a hosted service cannot run on your cloud. Check that
+  an open-weight model is good enough for your tasks, in a pilot.
+- **Skills.** GPUs, drivers, inference servers and models are a new layer to run, with its own on-call.
+- **Supply, power and cooling.** Recent GPUs draw up to 1,400 W each ([Three GPU generations](../hardware/gpu-generations.md)).
+- **Users.** A private platform is cheap per token only when it is busy ([The cost of a token](../run/cost-of-a-token.md)).
+
+## A reference architecture
+
+```mermaid
+flowchart TB
+    U["Users and applications<br/>(signed in through the company's identity provider)"] --> GW["AI gateway<br/>keys per team, quotas, budgets, logs"]
+    GW --> INF["Inference: vLLM, llm-d<br/>on GPU instances or Kubernetes workers"]
+    GW --> RAG["RAG: embedding model,<br/>vector index of your documents"]
+    AG["Agents"] --> MCP["MCP servers<br/>read-only tools"]
+    MCP --> OS
+    INF --> OS["OpenStack: Nova (GPUs), Neutron,<br/>Cinder, Swift or Ceph (models, data), Keystone (projects)"]
+    RAG --> OS
+```
+
+Read it from the top: users never reach a model server directly; the gateway knows who asks
+([An AI gateway for many teams](../run/ai-gateway.md)); inference runs on GPUs Nova hands out
+([Serve a model](../run/serve-a-model.md), [Distributed inference](../run/distributed-inference.md)); agents get tools
+only through read-only MCP servers ([Tools for agents: MCP](../operators/tools-for-agents-mcp.md)).
+
+## Regulation: what the infrastructure must keep
+
+This section is a summary for infrastructure teams, not legal advice.
+
+- **General-purpose AI models.** The AI Act's obligations for providers of general-purpose AI models apply since
+  2 August 2025; the European Commission can enforce them, with fines, from 2 August 2026
+  [DOC: [AI Act Service Desk](https://ai-act-service-desk.ec.europa.eu/en/ai-act/faq/commissions-enforcement-powers-related-ai-act-obligations-providers-most-advanced-models)].
+  A company that only runs a published model is usually not its provider; your legal team decides.
+- **High-risk systems.** The "digital omnibus", Regulation (EU) 2026/1744 in force since 27 July 2026, moved the
+  application of the rules for high-risk systems of Annex III to 2 December 2027, and of Annex I to 2 August 2028
+  [DOC: [AI Act Explorer, Digital Omnibus on AI](https://artificialintelligenceact.eu/ai-act-explorer/digital-omnibus/)].
+
+Whatever the classification of a use, the infrastructure is where the evidence lives. Keep, for each request or at
+least each application: the model and its version, the team or application, the time, and where the data went. The
+gateway and the model catalogue are the natural places
+([Store models and data](../run/store-models-and-data.md)).
+
+## Common mistakes
+
+- **"Private means safe."** A private platform with admin agents and shared keys is less safe than a well-run public
+  service. Isolation, least privilege and records still have to be built.
+- **Buying GPUs before a pilot.** The model may not be good enough, or the users not numerous enough.
+- **Treating the AI Act as the infrastructure team's job alone.** The team keeps the records; the classification of
+  uses is a legal and business decision.
+
+## Check yourself
+
+??? question "Name two things OpenStack brings to a private AI platform."
+
+    Data on site, and isolation between teams (projects, quotas, networks); also GPUs as a service through Nova, and an
+    open source stack.
+
+??? question "What can a private cloud not offer, compared with hosted AI services?"
+
+    The closed models offered only as a service; it needs open-weight models good enough for the tasks.
+
+??? question "What should the infrastructure record for each AI application?"
+
+    The model and its version, who used it (team or application), when, and where the data went.
+
+## Go further
+
+- [VMware Private Cloud Outlook 2026](https://www.vmware.com/docs/private-cloud-outlook-2026),
+  [AI Act Explorer, Digital Omnibus](https://artificialintelligenceact.eu/ai-act-explorer/digital-omnibus/),
+  [OpenStack for AI white paper](https://www.openstack.org/openstack-for-ai-white-paper).
+- Back to [For decision makers](index.md), or start the path at [1. Understand AI](../understand/index.md).

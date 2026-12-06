@@ -121,4 +121,4 @@ and each one has a cost in GPUs.
 
 ## Go further
 
-- Next page: [Kubernetes for AI](kubernetes-for-ai.md).
+- Next page: [An AI gateway for many teams](ai-gateway.md).
