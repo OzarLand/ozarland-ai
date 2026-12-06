@@ -64,7 +64,13 @@ nav = [
     "run/train-across-servers.md",
     "run/operate-it.md",
   ] },
-  { "5. AI for operators" = ["operators/index.md"] },
+  { "5. AI for operators" = [
+    "operators/index.md",
+    "operators/what-assistants-can-do.md",
+    "operators/skills-and-agents.md",
+    "operators/safety-rules.md",
+    "operators/ask-your-runbooks.md",
+  ] },
   { "Reference" = [
     "reference/glossary.md",
     "reference/sources.md",

@@ -22,7 +22,8 @@ teaches how to deploy and operate OpenStack itself.
 >   yourself ([How to learn with this site](start/how-to-learn.md)).
 > - **Every claim is sourced.** A statement you could act on says where it comes from
 >   ([Conventions](start/conventions.md)).
-> - **Being written.** Steps 1 to 4 are published; the others arrive one by one, and each says what it will hold.
+> - **Five steps, all published.** The maintainers ran nothing on GPU hardware: pages say where a test is needed, and
+>   feedback from the community is welcome.
 
 ## The learning path
 

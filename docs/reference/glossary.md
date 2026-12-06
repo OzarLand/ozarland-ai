@@ -73,6 +73,10 @@ Agent
 :   A model that can call tools (run a command, read a file, query an API) to reach a goal over several steps. On a
     production cloud, what it is allowed to call is the main question.
 
+Skill
+:   A folder of instructions and reference files that an assistant loads when a task matches it. It gives a method,
+    not new access ([Skills and agents](../operators/skills-and-agents.md)).
+
 Inference server
 :   The program that loads a model on the GPU and answers requests over HTTP, batching many users together. vLLM is
     one ([Serve a model](../run/serve-a-model.md)).
