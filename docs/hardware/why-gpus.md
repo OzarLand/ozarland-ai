@@ -134,4 +134,4 @@ project, long before the budget for the cards: check with the data centre before
 
 ## Go further
 
-- Next page: [How much memory a model needs](memory-a-model-needs.md).
+- Next page: [Three GPU generations side by side](gpu-generations.md).

@@ -49,3 +49,14 @@ OpenStack 2026.2 is read for the "What changes in 2026.2" boxes of step 3: Nova 
 | [NVIDIA HGX platform](https://www.nvidia.com/en-us/data-center/hgx/) | Steps 1 and 2, memory of recent GPUs and servers (Rubin, HGX B300) |
 | [Kubernetes v1.34: DRA has graduated to GA](https://kubernetes.io/blog/2025/09/01/kubernetes-v1-34-dra-updates/) | Step 4, Dynamic Resource Allocation |
 | [vLLM releases on PyPI](https://pypi.org/project/vllm/#history) | Step 4, the pinned vLLM version (`0.34.0`, 2026-11-16) |
+| [gpt-oss-20b model card](https://huggingface.co/openai/gpt-oss-20b) | Step 1, mixture of experts |
+| [Inside NVIDIA Blackwell Ultra](https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era) | Step 2, GPU generations |
+| [AMD Instinct MI355X](https://www.amd.com/en/products/accelerators/instinct/mi350/mi355x.html) | Step 2, GPU generations |
+| [NVIDIA DGX B300](https://www.nvidia.com/en-us/data-center/dgx-b300) | Step 2, power of a server |
+| [llm-d 1.0 announcement (IBM, 2026-10-20)](https://newsroom.ibm.com/2026-10-20-llm-d-1-0-advances-open,-cost-efficient-ai-inference-for-production-scale) | Step 4, distributed inference |
+| [vLLM disaggregated prefilling](https://docs.vllm.ai/en/latest/features/disagg_prefill/), [expert parallel deployment](https://docs.vllm.ai/en/latest/serving/expert_parallel_deployment/) | Step 4, distributed inference |
+| [Dynamic Resource Allocation](https://kubernetes.io/docs/concepts/scheduling-eviction/dynamic-resource-allocation/) | Step 4, DRA |
+| [DRA Driver for NVIDIA GPUs, GPU Operator 26.7](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/26.7/dra-intro-install.html) | Step 4, DRA |
+| [MCP specification 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28), [security best practices](https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices) | Step 5, MCP |
+| [Agentic AI Foundation: MCP update of July 2026](https://aaif.io/blog/mcp-graduates-to-enterprise-infrastructure-stateless-architecture-formal-governance-and-security) | Step 5, MCP governance and enterprise authorization |
+| [OWASP LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) | Step 5, hidden instructions |

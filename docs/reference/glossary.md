@@ -82,9 +82,21 @@ Agent
 :   A model that can call tools (run a command, read a file, query an API) to reach a goal over several steps. On a
     production cloud, what it is allowed to call is the main question.
 
+MCP (Model Context Protocol)
+:   The open protocol through which an AI application connects to servers that offer tools, data and prompts. Each tool
+    of an MCP server is a permission given to the model ([Tools for agents: MCP](../operators/tools-for-agents-mcp.md)).
+
+Prompt injection
+:   Instructions written in the data a model reads (a log, a ticket, an instance name) that steer it. No filter stops it
+    for sure; least privilege limits the damage ([Hidden instructions](../operators/hidden-instructions.md)).
+
 Skill
 :   A folder of instructions and reference files that an assistant loads when a task matches it. It gives a method,
     not new access ([Skills and agents](../operators/skills-and-agents.md)).
+
+Distributed inference
+:   Serving one model with many coordinated servers: routing by KV cache, prefill and decode on different instances,
+    experts spread over GPUs. llm-d does it on Kubernetes ([Distributed inference](../run/distributed-inference.md)).
 
 Inference server
 :   The program that loads a model on the GPU and answers requests over HTTP, batching many users together. vLLM is
@@ -162,6 +174,10 @@ Nova
 Placement
 :   The OpenStack service that counts the resources of each host (CPU, memory, GPUs) and what is used. Nova asks it which
     hosts can take an instance.
+
+Dynamic Resource Allocation (DRA)
+:   The Kubernetes way for a pod to describe the device it needs (model, memory, MIG profile) instead of a count of
+    GPUs. It chooses among the GPUs Nova already gave the workers ([GPUs in Kubernetes with DRA](../run/gpus-in-kubernetes-with-dra.md)).
 
 Flavor
 :   The size of an instance: CPUs, memory, disk, and extra requirements such as a GPU. Users get a GPU by choosing a
