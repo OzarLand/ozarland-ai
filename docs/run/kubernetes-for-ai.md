@@ -54,15 +54,22 @@ metadata:
 spec:
   containers:
     - name: vllm
-      image: vllm/vllm-openai:latest
-      args: ["--model", "Qwen/Qwen2.5-7B-Instruct"]
+      image: vllm/vllm-openai:v0.34.0
+      args: ["--model", "Qwen/Qwen3-8B"]
       resources:
         limits:
           nvidia.com/gpu: 1
 ```
 
 `nvidia.com/gpu` is the resource advertised by NVIDIA's device plugin. In production, a Deployment with several
-replicas and a Service in front replaces this single pod.
+replicas and a Service in front replaces this single pod. The image is pinned to a version, as on
+[Serve a model](serve-a-model.md#worked-example-an-8b-model-on-one-gpu-instance).
+
+A device plugin only counts GPUs: a pod asks for "one GPU", whatever its model or memory. Kubernetes has a richer way,
+**Dynamic Resource Allocation** (DRA), whose APIs became generally available in Kubernetes 1.34: a pod describes the
+device it needs, with its attributes, and the scheduler finds one that matches
+[DOC: [Kubernetes v1.34: DRA has graduated to GA](https://kubernetes.io/blog/2025/09/01/kubernetes-v1-34-dra-updates/)].
+The device plugin still works; DRA is where GPU scheduling in Kubernetes is going.
 
 ## Building the cluster on OpenStack
 

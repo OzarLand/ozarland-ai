@@ -53,6 +53,15 @@ KV cache
     grows with the context and the number of users, and can outgrow the weights
     ([How much memory a model needs](../hardware/memory-a-model-needs.md#the-kv-cache)).
 
+Dense model and mixture-of-experts (MoE) model
+:   In a dense model every weight takes part in every token; in a mixture-of-experts model a router picks a few blocks
+    of weights, the experts, for each token. An MoE model needs the memory of all its parameters but decodes at the
+    speed of its active ones ([How a large language model answers](../understand/how-an-llm-answers.md#dense-models-and-mixture-of-experts-models)).
+
+Reasoning (thinking) model
+:   A model that writes intermediate steps before its answer. Those steps are tokens like any other: they cost decode
+    time and KV cache memory, even when the application hides them.
+
 Quantization
 :   Storing each parameter with fewer bits (for example 8 or 4 instead of 16). The model then needs less GPU memory,
     usually with a small loss of quality.

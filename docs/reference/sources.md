@@ -43,3 +43,9 @@ OpenStack 2026.2 is read for the "What changes in 2026.2" boxes of step 3: Nova 
 | [NVIDIA vGPU for Compute, overview (AI Enterprise 8)](https://docs.nvidia.com/ai-enterprise/release-8/latest/infra-software/vgpu/overview.html) | Step 2, time-sliced and MIG-backed vGPU, licensing |
 | [NVIDIA vGPU software licensing, introduction (21.0)](https://docs.nvidia.com/vgpu/21.0/grid-licensing-user-guide/intro-to-grid-licensing.html) | Step 2, unlicensed guests |
 | [ZeRO: Memory Optimizations Toward Training Trillion Parameter Models](https://arxiv.org/abs/1910.02054) | Steps 1 and 2, memory of training |
+| [gpt-oss-120b model card](https://huggingface.co/openai/gpt-oss-120b) | Step 1, total and active parameters of a mixture-of-experts model |
+| [Qwen3-8B model card](https://huggingface.co/Qwen/Qwen3-8B) | Steps 1 and 4, thinking mode, the example model (size, licence) |
+| [Qwen on Hugging Face](https://huggingface.co/Qwen) | Step 1, size of the largest open models (seen on 2026-12-06) |
+| [NVIDIA HGX platform](https://www.nvidia.com/en-us/data-center/hgx/) | Steps 1 and 2, memory of recent GPUs and servers (Rubin, HGX B300) |
+| [Kubernetes v1.34: DRA has graduated to GA](https://kubernetes.io/blog/2025/09/01/kubernetes-v1-34-dra-updates/) | Step 4, Dynamic Resource Allocation |
+| [vLLM releases on PyPI](https://pypi.org/project/vllm/#history) | Step 4, the pinned vLLM version (`0.34.0`, 2026-11-16) |

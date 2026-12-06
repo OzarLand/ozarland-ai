@@ -32,7 +32,7 @@ time.
 |---|---|---|
 | Cores | Tens, each fast and clever (branches, caches, prediction) | Thousands, each simple, grouped to run the same instruction on many numbers |
 | Best at | Varied, sequential work: an operating system, a database | The same operation on huge amounts of data: graphics, models |
-| Memory | Server RAM, hundreds of GB, read at hundreds of GB/s | HBM on the board, tens of GB, read at several TB/s |
+| Memory | Server RAM, hundreds of GB, read at hundreds of GB/s | HBM on the board, tens to a few hundred GB, read at several TB/s |
 
 A CPU is a few experts who can each solve any problem. A GPU is a stadium of people who each add two numbers when told
 to: useless for a complex task, unbeatable for a billion additions.
@@ -62,8 +62,8 @@ cores. They are fastest at low precision (16, 8, sometimes 4 bits), which is why
 ## High-bandwidth memory
 
 The memory of a data-centre GPU is **HBM** (high-bandwidth memory): memory chips stacked next to the processor in the
-same package. It is small compared with server RAM, but much faster. Because decoding reads every weight for each token
-([How a large language model answers](../understand/how-an-llm-answers.md#worked-example-why-bandwidth-sets-the-speed)),
+same package. It is small compared with server RAM, but much faster. Because decoding reads every active weight for each
+token ([How a large language model answers](../understand/how-an-llm-answers.md#worked-example-why-bandwidth-sets-the-speed)),
 memory bandwidth often matters more than compute for serving.
 
 ## Reading a data sheet
@@ -79,6 +79,10 @@ Taking one common data-centre GPU as an example, the NVIDIA H100 SXM is given wi
 | PCIe Gen5 | 128 GB/s | How fast it talks to the server's CPU and network cards |
 | Multi-Instance GPU | Up to 7 instances of 10 GB | How finely it can be split ([Sharing a GPU](sharing-a-gpu.md)) |
 | Max power | Up to 700 W | What your racks and cooling must supply, per GPU |
+
+The H100 is used here because it is common and well documented, not because it is the newest. GPUs sold in 2026 carry
+much more memory: one NVIDIA Rubin GPU is given with 288 GB of HBM4 at 22 TB/s
+[DOC: [NVIDIA HGX platform](https://www.nvidia.com/en-us/data-center/hgx/)]. The way to read the sheet is the same.
 
 The compute figures (in TFLOPS) are also on the sheet, often for sparse low-precision maths that real models rarely
 reach. Compare GPUs on the same precision, and look at memory first.
@@ -125,8 +129,8 @@ project, long before the budget for the cards: check with the data centre before
 
 ??? question "What is HBM, and why does it matter for serving?"
 
-    Memory stacked in the GPU package, read at several TB/s. Decoding reads every weight for each token, so its speed
-    follows that bandwidth.
+    Memory stacked in the GPU package, read at several TB/s. Decoding reads every active weight for each token, so its
+    speed follows that bandwidth.
 
 ## Go further
 
