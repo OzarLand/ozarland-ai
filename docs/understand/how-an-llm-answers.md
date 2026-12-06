@@ -11,8 +11,9 @@ tags: [llm, tokens, context-window, inference]
 >
 > - A large language model (LLM) writes its answer **one token at a time**: it predicts the next piece of text, adds
 >   it, and starts again.
-> - To write each token, the GPU reads **all the model's weights** once. That is why serving is limited by how fast GPU
->   memory can be read.
+> - To write each token, the GPU reads the model's **active weights** once: all of them for a classic (dense) model,
+>   only a share for a mixture-of-experts model. That is why serving is limited by how fast GPU memory can be read.
+> - Some models **think before they answer**: they write many hidden tokens first, which costs time and memory.
 > - The model keeps a memory of the conversation, the **KV cache**, that grows with every token and takes GPU memory.
 
 **Before you start.** [What a model is](what-is-a-model.md). This page is background
@@ -37,11 +38,11 @@ answer, the serving software repeats a loop:
 3. Pick one token (the most likely, or one drawn at random among the likely ones).
 4. Append it to the text, and go back to step 1, until the model produces an "end" token or a length limit is reached.
 
-An answer of 500 tokens is 500 turns of this loop. Each turn runs the whole model.
+An answer of 500 tokens is 500 turns of this loop. Each turn runs the model once.
 
 ```mermaid
 flowchart LR
-    TXT["Text so far<br/>prompt + tokens already written"] --> MOD["Run the whole model"]
+    TXT["Text so far<br/>prompt + tokens already written"] --> MOD["Run the model once"]
     MOD --> PROB["Probability of<br/>every possible next token"]
     PROB --> PICK["Pick one token"]
     PICK --> END{"End token<br/>or length limit?"}
@@ -57,7 +58,7 @@ Serving software splits the work in two phases, and they stress the GPU differen
 | Phase | What happens | What limits it |
 |---|---|---|
 | **Prefill** | The model reads the whole prompt (the question, the documents given, the conversation so far) in one pass, all tokens in parallel. | Compute: many operations on many tokens at once. |
-| **Decode** | The model writes the answer, one token per turn of the loop. | Memory bandwidth: each turn reads all the weights to produce a single token. |
+| **Decode** | The model writes the answer, one token per turn of the loop. | Memory bandwidth: each turn reads all the active weights to produce a single token. |
 
 This is why users see a short wait before the first word (prefill, the **time to first token**), then words arriving
 at a steady pace (decode, **tokens per second**).
@@ -72,7 +73,7 @@ sequenceDiagram
     G-->>S: first token
     S-->>U: first word (time to first token)
     loop one pass per token
-        S->>G: decode: read every weight, write one token
+        S->>G: decode: read the active weights, write one token
         G-->>S: next token
         S-->>U: next word
     end
@@ -80,10 +81,10 @@ sequenceDiagram
 
 ## Worked example: why bandwidth sets the speed
 
-During decode, for one user alone, each token requires reading every weight once. So a rough upper limit is:
+During decode, for one user alone, each token requires reading every active weight once. So a rough upper limit is:
 
 ```
-tokens per second ≈ memory bandwidth ÷ size of the weights
+tokens per second ≈ memory bandwidth ÷ size of the active weights
 ```
 
 | Weights | GPU memory bandwidth | Upper limit for one user |
@@ -95,6 +96,23 @@ tokens per second ≈ memory bandwidth ÷ size of the weights
 Real servers reach less than this limit, but the order of magnitude holds. Serving software raises the **total**
 throughput by processing many users' tokens in the same pass (batching): the weights are read once for all of them.
 
+## Dense models and mixture-of-experts models
+
+In a **dense** model, every weight takes part in every token: the two rows above are dense models. Most large open
+models published in 2025 and 2026 are instead **mixture-of-experts** (MoE) models. Each of their layers holds many
+blocks of weights, the *experts*, and a small router picks a few of them for each token. Only those experts are read.
+
+This splits the size of a model in two numbers, and each one sets something different:
+
+| Number | What it sets |
+|---|---|
+| **Total parameters** | GPU memory: every expert must be in memory, because the next token may need any of them |
+| **Active parameters** | Decode speed: only the chosen experts are read for a token |
+
+For example, OpenAI's gpt-oss-120b has 117 billion parameters, of which 5.1 billion are active for each token
+[DOC: [gpt-oss-120b model card](https://huggingface.co/openai/gpt-oss-120b)]. It needs the memory of a 117B model,
+but decodes at about the speed of a 5B one.
+
 ## The context window and the KV cache
 
 The **context window** is the maximum number of tokens the model can take into account at once: prompt plus answer.
@@ -104,6 +122,17 @@ To avoid recomputing the whole conversation at every turn of the loop, the model
 token already processed: the **KV cache** (keys and values of its attention layers). It grows by a fixed amount per
 token, for every user being served. A long context, or many users at once, can need more GPU memory for the KV cache
 than for the weights themselves ([How much memory a model needs](../hardware/memory-a-model-needs.md)).
+
+## Models that think before they answer
+
+Some models, called **reasoning** or *thinking* models, are trained to write a chain of intermediate steps before the
+answer: they work the problem out in text, then answer. Those steps are ordinary tokens, produced by the same decode
+loop. The application often hides them, but the GPU produces every one.
+
+For the infrastructure, thinking changes three numbers: the user waits longer before the answer starts, the KV cache
+holds the thinking tokens too, and a GPU serves fewer answers per hour. A short answer can follow thousands of
+thinking tokens. Many models let the application turn thinking on or off for each request: the Qwen3 models, for
+example, think by default and can be told not to [DOC: [Qwen3-8B model card](https://huggingface.co/Qwen/Qwen3-8B)].
 
 ## Picking a token: why the same question gets different answers
 
@@ -146,8 +175,8 @@ set by the memory left after the weights, which is why step 2 computes both.
 
 ??? question "Why is decode limited by memory bandwidth rather than compute?"
 
-    Because producing one token for one user needs to read every weight, but does little arithmetic with each one.
-    The GPU spends its time waiting for memory.
+    Because producing one token for one user needs to read every active weight, but does little arithmetic with each
+    one. The GPU spends its time waiting for memory.
 
 ??? question "What grows in GPU memory as a conversation gets longer?"
 

@@ -70,19 +70,29 @@ nvidia-smi
 docker run --runtime nvidia --gpus all --ipc=host -p 8000:8000 \
   -v /srv/models:/root/.cache/huggingface \
   -e VLLM_API_KEY=change-me \
-  vllm/vllm-openai:latest \
-  --model Qwen/Qwen2.5-7B-Instruct --max-model-len 8192
+  vllm/vllm-openai:v0.34.0 \
+  --model Qwen/Qwen3-8B --max-model-len 8192
 
 # 3. First request
 curl http://localhost:8000/v1/chat/completions \
   -H "Authorization: Bearer change-me" -H "Content-Type: application/json" \
-  -d '{"model": "Qwen/Qwen2.5-7B-Instruct", "messages": [{"role": "user", "content": "What is Nova?"}]}'
+  -d '{"model": "Qwen/Qwen3-8B", "messages": [{"role": "user", "content": "What is Nova?"}]}'
 ```
 
 Line by line: `--runtime nvidia --gpus all` gives the container the instance's GPUs (NVIDIA Container Toolkit);
 `--ipc=host` gives it the shared memory it needs; the volume keeps the downloaded model across restarts; the key
-protects the API [DOC: [vLLM with Docker](https://docs.vllm.ai/en/latest/deployment/docker/)]. The model name is an example of an openly downloadable
-model. Running this exact sequence is [NOT AVAILABLE: no maintainer lab; community feedback welcome].
+protects the API [DOC: [vLLM with Docker](https://docs.vllm.ai/en/latest/deployment/docker/)].
+
+Two choices in this example are deliberate:
+
+- **The image is pinned** to a vLLM release (`v0.34.0`, published on 16 November 2026), never `latest`: `latest`
+  changes without warning, and a restart could then bring a different server. Upgrade on purpose, as for any service.
+- **The model is small and openly licensed.** Qwen3-8B has 8.2 billion parameters, about 16 GB in BF16, under the
+  Apache 2.0 licence [DOC: [Qwen3-8B model card](https://huggingface.co/Qwen/Qwen3-8B)]: it fits on one data-centre
+  GPU with room for the KV cache. It is a *thinking* model by default, so expect longer answers than its size suggests
+  ([How a large language model answers](../understand/how-an-llm-answers.md#models-that-think-before-they-answer)).
+
+Running this exact sequence is [NOT AVAILABLE: no maintainer lab; community feedback welcome].
 
 ## Exposing it safely
 

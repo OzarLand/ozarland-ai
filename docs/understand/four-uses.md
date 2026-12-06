@@ -87,8 +87,14 @@ Each turn of this loop is a model call, with a context that grows with every too
 |---|---|---|---|---|
 | Training | Many, for weeks | Very high | Critical | Cost |
 | Fine-tuning | One to a few, for days | High | Rarely needed | Leaking training data |
-| RAG | One or more, all day | Model + KV cache | Not needed | Exposing documents |
-| Agents | One or more, all day | Model + long contexts | Not needed | Actions on real systems |
+| RAG | One or more, all day | Model + KV cache | Only if the model is larger than one server | Exposing documents |
+| Agents | One or more, all day | Model + long contexts | Only if the model is larger than one server | Actions on real systems |
+
+Serving needs no network between servers as long as one server holds the model. The largest open models of 2026 have
+more than two trillion parameters, such as Qwen3.8-2.4T-A95B [DOC: [Qwen on Hugging Face](https://huggingface.co/Qwen)].
+Even at one byte per parameter, that is more than the 2.1 TB of GPU memory of an eight-GPU NVIDIA HGX B300 server
+[DOC: [NVIDIA HGX platform](https://www.nvidia.com/en-us/data-center/hgx/)]. Such a model is split over several
+servers, and the links between them matter as much as for training ([Linking GPUs](../hardware/linking-gpus.md)).
 
 ## They combine
 
