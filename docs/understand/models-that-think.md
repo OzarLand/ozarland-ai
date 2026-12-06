@@ -16,7 +16,7 @@ tags: [llm, reasoning, inference, kv-cache, sizing]
 > - Thinking is a setting, often per request: turn it on where it helps (hard diagnosis, planning) and off where it
 >   does not (classification, short lookups).
 
-**Before you start.** [How a large language model answers](how-an-llm-answers.md#models-that-think-before-they-answer).
+**Before you start.** [How a large language model answers](how-an-llm-answers.md).
 This page is background ([Conventions](../start/conventions.md#background)), except the statements marked [DOC].
 
 ## What thinking is
@@ -27,7 +27,7 @@ returns them apart from the answer, or the application hides them. For the infra
 thinking token is a decode step, a slot of KV cache and a share of the GPU.
 
 ```mermaid
-flowchart LR
+flowchart TB
     P["Prompt<br/>(prefill)"] --> TH["Thinking tokens<br/>often hidden from the user"]
     TH --> A["Answer tokens"]
     TH -. "decode time,<br/>KV cache" .-> G["GPU"]

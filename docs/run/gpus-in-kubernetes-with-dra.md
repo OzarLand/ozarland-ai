@@ -41,7 +41,7 @@ and the Kubernetes documentation lists the feature as stable
 [DOC: [Dynamic Resource Allocation](https://kubernetes.io/docs/concepts/scheduling-eviction/dynamic-resource-allocation/)].
 
 ```mermaid
-flowchart LR
+flowchart TB
     DRV["NVIDIA DRA driver<br/>on each GPU worker"] -->|"publishes"| RS["ResourceSlices<br/>GPUs and attributes"]
     U["Pod + ResourceClaim<br/>'one gpu.nvidia.com device'"] --> SCH["Kubernetes scheduler"]
     RS --> SCH

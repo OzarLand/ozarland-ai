@@ -92,4 +92,4 @@ A team wants a model for an internal assistant, used by 200 engineers, that may 
 ## Go further
 
 - [OSI Open Source AI Definition 1.0](https://opensource.org/ai/open-source-ai-definition).
-- Next page: [Four uses, four infrastructures](four-uses.md).
+- Next step: [2. The hardware](../hardware/index.md), starting with [Why GPUs](../hardware/why-gpus.md).

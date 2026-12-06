@@ -49,7 +49,7 @@ and puts the relevant passages into the prompt.
    LLM with the question.
 
 ```mermaid
-flowchart LR
+flowchart TB
     Q["Question"] --> EMB["Embedding model"]
     EMB --> IDX[("Vector index<br/>of your documents")]
     IDX -->|"closest passages"| LLM["LLM"]
@@ -138,5 +138,5 @@ flowchart TB
 
 ## Go further
 
-- Next step: [2. The hardware](../hardware/index.md), starting with [Why GPUs](../hardware/why-gpus.md).
+- Next page: [Mixture of experts](mixture-of-experts.md).
 - About the 16 bytes per parameter of training: [ZeRO: Memory Optimizations Toward Training Trillion Parameter Models](https://arxiv.org/abs/1910.02054), section 3.1.

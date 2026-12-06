@@ -9,14 +9,36 @@ tags: [sovereignty, private-cloud, enterprise, architecture, ai-act]
 > [!NOTE]
 > **In one minute**
 >
-> - Surveys of 2026 show inference moving to **private clouds**, for **data protection**, **sovereignty** and **cost
->   control**.
+> - **Private** means the infrastructure is yours alone; **sovereign** means you keep authority over the data, the
+>   operations, the applicable law and your suppliers.
+> - Surveys of 2026 show inference (using a model to answer requests) moving to **private clouds**, for **data
+>   protection**, **sovereignty** and **cost control**.
 > - OpenStack brings what that needs: **data on site**, **projects isolated** from each other, GPUs given by Nova, and
 >   an open source stack you control. The models must be **open-weight**.
 > - The EU AI Act applies to the **providers and users of AI systems**; the infrastructure's part is to keep the
 >   **records**: who used which model version, when, with which data.
 
 **Before you start.** [For decision makers](index.md).
+
+## Private and sovereign: two different words
+
+The two words are often used together, and they do not mean the same thing. This section is background: there is no
+single legal definition of "sovereign", so ask anyone who uses the word which of the four questions below they mean.
+
+- **Private** says who shares the infrastructure: nobody. The servers are dedicated to your organisation, in your own
+  data centre or at a host.
+- **Sovereign** says who has authority over it. It is answered by four questions, not by yes or no.
+
+| Question | What to check | What OpenStack changes |
+|---|---|---|
+| **Where is the data?** | Models, prompts, documents, logs and backups: in which country, on whose servers | They stay on servers you choose |
+| **Who operates it?** | Who holds administrator access, and from where; who is called at night | Your team, or a provider you choose |
+| **Which law applies?** | The law that binds the operator and its suppliers: could another country's law give access to your data | The software has no owner that could be compelled; the operator's legal seat still matters |
+| **What do you depend on?** | Hardware, software, models and licences: can you keep running, or replace one, if a supplier stops | Open source stack and open-weight models are replaceable; GPUs still come from a few vendors |
+
+A private cloud is not sovereign by itself: dedicated servers operated by a company under another country's law, or
+software that stops without a licence server abroad, answer the first question and not the others. Sovereignty comes
+in degrees, question by question.
 
 ## Why companies bring AI home
 
@@ -94,14 +116,15 @@ gateway and the model catalogue are the natural places
 
 ## Check yourself
 
+??? question "A company rents dedicated servers from a provider under another country's law. Private, sovereign, or both?"
+
+    Private, because the servers are not shared. Not fully sovereign: the data is in a known place, but the law that
+    binds the operator may give another country access.
+
 ??? question "Name two things OpenStack brings to a private AI platform."
 
     Data on site, and isolation between teams (projects, quotas, networks); also GPUs as a service through Nova, and an
     open source stack.
-
-??? question "What can a private cloud not offer, compared with hosted AI services?"
-
-    The closed models offered only as a service; it needs open-weight models good enough for the tasks.
 
 ??? question "What should the infrastructure record for each AI application?"
 
@@ -112,4 +135,4 @@ gateway and the model catalogue are the natural places
 - [VMware Private Cloud Outlook 2026](https://www.vmware.com/docs/private-cloud-outlook-2026),
   [AI Act Explorer, Digital Omnibus](https://artificialintelligenceact.eu/ai-act-explorer/digital-omnibus/),
   [OpenStack for AI white paper](https://www.openstack.org/openstack-for-ai-white-paper).
-- Back to [For decision makers](index.md), or start the path at [1. Understand AI](../understand/index.md).
+- Next page: [The business case on one page](business-case.md).

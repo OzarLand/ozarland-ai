@@ -28,20 +28,12 @@ for accelerators, and a flavor points to it with `accel:device_profile`
 [DOC: [Cyborg documentation](https://docs.openstack.org/cyborg/latest/)]
 
 ```mermaid
-sequenceDiagram
-    participant API as nova-api
-    participant CY as Cyborg
-    participant SCH as nova-scheduler
-    participant PL as Placement
-    participant CMP as nova-compute
-    Note over API: flavor with accel:device_profile = gpu-a100
-    API->>CY: create accelerator requests (ARQs) from the profile
-    SCH->>PL: find a host with the accelerators (Cyborg's inventory)
-    PL-->>SCH: allocation candidates
-    SCH->>CMP: build the instance on the chosen host
-    CMP->>CY: bind the ARQs on this host
-    CY-->>CMP: bound (device ready)
-    CMP->>CMP: attach the device to the guest
+flowchart TB
+    F["Flavor with<br/>accel:device_profile = gpu-a100"] --> A["1. nova-api asks Cyborg to create<br/>accelerator requests (ARQs) from the profile"]
+    A --> S["2. nova-scheduler asks Placement for a host<br/>with the accelerators (Cyborg's inventory)"]
+    S --> C["3. nova-compute on the chosen host<br/>asks Cyborg to bind the ARQs"]
+    C --> B["4. Cyborg answers: bound,<br/>the device is ready"]
+    B --> G["5. nova-compute attaches<br/>the device to the guest"]
 ```
 
 ## What it costs in 2026.1

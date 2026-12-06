@@ -30,17 +30,17 @@ There is also **time-slicing in containers**: several containers share one GPU t
 with no isolation at all. It is a Kubernetes setting, not a way to give a GPU to VMs ([step 4](../run/index.md)).
 
 ```mermaid
-flowchart TB
-    subgraph P["Passthrough"]
-        PG["Physical GPU"] --> PV["VM 1"]
-    end
-    subgraph T["Time-sliced vGPU"]
-        TG["Physical GPU<br/>memory split, cores in turns"] --> TV1["VM 1"] & TV2["VM 2"] & TV3["VM 3"]
-    end
+flowchart LR
     subgraph M["MIG-backed vGPU"]
         MG["Physical GPU"] --> MI1["MIG instance"] & MI2["MIG instance"]
         MI1 --> MV1["VM 1"]
         MI2 --> MV2["VM 2"]
+    end
+    subgraph T["Time-sliced vGPU"]
+        TG["Physical GPU<br/>memory split, cores in turns"] --> TV1["VM 1"] & TV2["VM 2"] & TV3["VM 3"]
+    end
+    subgraph P["Passthrough"]
+        PG["Physical GPU"] --> PV["VM 1"]
     end
 ```
 

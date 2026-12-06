@@ -20,7 +20,7 @@ OpenStack in general, the academy's [OKD section](https://academy.ozarland.com/o
 ## Two schedulers, one GPU
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph OS["OpenStack: Nova places GPUs on instances"]
         F["Flavor gpu.l40s.1"] --> I["Instance on a<br/>host with a free GPU"]
     end

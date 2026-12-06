@@ -48,7 +48,7 @@ writes answers, and a connector moves the KV cache from the first to the second
 [DOC: [vLLM disaggregated prefilling](https://docs.vllm.ai/en/latest/features/disagg_prefill/)].
 
 ```mermaid
-flowchart LR
+flowchart TB
     U["Request"] --> GW["Router<br/>(llm-d gateway)"]
     GW --> PF["Prefill pool<br/>vLLM instances"]
     PF -->|"KV cache<br/>over a fast network"| DC["Decode pool<br/>vLLM instances"]
