@@ -1,0 +1,29 @@
+---
+title: "Sources"
+description: "The source trees and documents OzarLand AI reads, with their versions."
+tags: [evidence, sources, versions]
+---
+
+# Sources
+
+Every [CODE] citation points into one of these trees, and every [DOC] statement links to one of these documents or to
+a page named next to it. The list grows with the steps.
+
+## Source trees
+
+| Short name | Repository | Tag | Read by |
+|---|---|---|---|
+| `nova` | openstack/nova | `33.0.2` | Step 3 (OpenStack 2026.1) |
+| `kolla-ansible` | openstack/kolla-ansible | `22.2.0` | Step 3 (OpenStack 2026.1) |
+
+OpenStack 2026.2 is read for the "What changes in 2026.2" boxes of step 3: Nova `34.0.0` is published; Kolla-Ansible
+2026.2 had no final release on 2026-12-06 (`23.0.0.0rc2`).
+
+## Documents
+
+| Document | Used for |
+|---|---|
+| [Nova: Attaching virtual GPU devices to guests (2026.2)](https://docs.openstack.org/nova/2026.2/admin/virtual-gpu.html) | Step 3, virtual GPUs |
+| [Nova 2026.2 release notes](https://docs.openstack.org/releasenotes/nova/2026.2.html) | Step 3, what changes in 2026.2 |
+| [Cyborg 2026.2 release notes](https://docs.openstack.org/releasenotes/cyborg/2026.2.html) | Step 3, Cyborg |
+| [NVIDIA Virtual GPU Software, Linux with KVM release notes](https://docs.nvidia.com/vgpu/latest/grid-vgpu-release-notes-generic-linux-kvm) | Steps 2 and 3, vGPU |

@@ -1,0 +1,81 @@
+---
+title: "OzarLand AI"
+description: "Learn AI from zero, then run it on OpenStack: models, GPUs, Nova and Kolla-Ansible, serving and operating AI workloads, and AI that helps operators."
+tags: [ai, llm, gpu, openstack, learning-path]
+---
+
+# Learn AI, then run it on OpenStack
+
+OzarLand AI is a learning path for people who run infrastructure. It starts from zero (what a model is, why it
+needs a GPU) and ends where an OpenStack operator works every day: giving GPUs to instances, serving models on a
+private cloud, and using AI assistants safely on production.
+
+It is a space of [OzarLand](https://ozarland.com/), next to [OzarLand Academy](https://academy.ozarland.com/), which
+teaches how to deploy and operate OpenStack itself.
+
+> [!NOTE]
+> **In one minute**
+>
+> - **Five steps,** each building on the previous one. Read them in order, or start at step 3 if you already know
+>   what a model and a GPU are.
+> - **One page, one idea.** Every page opens with what you will understand, and closes with three questions to check
+>   yourself ([How to learn with this site](start/how-to-learn.md)).
+> - **Every claim is sourced.** A statement you could act on says where it comes from
+>   ([Conventions](start/conventions.md)).
+> - **Being written.** The pages arrive step by step; a step that is not written yet says what it will hold.
+
+## The learning path
+
+<div class="grid cards" markdown>
+
+- **[1. Understand AI](understand/index.md)**
+
+    ---
+
+    What a model is, how a large language model answers, and the four ways AI is used: training, fine-tuning,
+    retrieval (RAG) and agents. Each one asks something different of the infrastructure.
+
+- **[2. The hardware](hardware/index.md)**
+
+    ---
+
+    Why AI runs on GPUs, how much GPU memory a model needs, how GPUs are linked together, and the ways one GPU is
+    shared: passthrough, vGPU, MIG, time-slicing.
+
+- **[3. GPUs in OpenStack](gpus/index.md)**
+
+    ---
+
+    How a GPU reaches an instance through Nova: PCI passthrough, virtual GPUs, scheduling with Placement, Kolla-Ansible,
+    live migration and maintenance, Cyborg.
+
+- **[4. Run AI on OpenStack](run/index.md)**
+
+    ---
+
+    Serve a model in a GPU instance, size a platform for its users, run Kubernetes on GPU instances, store models,
+    train across servers, and operate it all.
+
+- **[5. AI for operators](operators/index.md)**
+
+    ---
+
+    What AI assistants can and cannot do on a production cloud, the OzarLand operator skills, safety rules, and how to
+    ask questions of your own runbooks.
+
+</div>
+
+## Who it is for
+
+- **Infrastructure and OpenStack engineers** who are asked to "host AI" and want to understand what they host.
+- **Newcomers to AI** who prefer to learn it from the machine up rather than from the application down.
+- **Architects** who must choose between sharing GPUs and dedicating them, between virtual machines and bare metal.
+
+No mathematics is needed beyond multiplication: the numbers that matter for infrastructure (memory, bandwidth, how many
+users per GPU) are worked out on the page.
+
+## Where to start
+
+1. [How to learn with this site](start/how-to-learn.md): how the pages are built and two reading paths.
+2. [Conventions](start/conventions.md): the evidence labels and the versions the pages read.
+3. [Glossary](reference/glossary.md): the words used everywhere, each in two sentences.
