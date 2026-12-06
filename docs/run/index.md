@@ -6,6 +6,8 @@ tags: [inference, kubernetes, openstack, training, operations, learning-path]
 
 # 4. Run AI on OpenStack
 
+<figure class="oz-scene"><img src="../assets/images/scenes/harbour-banner.webp" width="1400" height="350" alt="A harbour with a tall ship at the quay and a stone gate under banners."><figcaption>The harbour, where models are loaded and served to the island.</figcaption></figure>
+
 With GPU instances in place, the questions become practical: how to serve a model to users, how many GPUs that
 takes, where to keep the models, how to train on several servers, and how to keep it all running.
 

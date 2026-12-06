@@ -1,0 +1,16 @@
+{#-
+  OzarLand AI: page template.
+
+  Mermaid is vendored (assets/vendor/mermaid, as in OzarLand Academy) and loaded only on pages that contain a
+  diagram. Deferred scripts run before DOMContentLoaded, when the theme renders the diagrams, so the theme never
+  downloads Mermaid from a CDN (portal-mermaid.js also covers a failed load).
+-#}
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  {% if page and page.content and '<pre class="mermaid">' in page.content %}
+    <script defer src="{{ 'assets/vendor/mermaid/mermaid.min.js' | url }}"></script>
+    <script defer src="{{ 'assets/javascripts/portal-mermaid.js' | url }}"></script>
+  {% endif %}
+{% endblock %}

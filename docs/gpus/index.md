@@ -6,6 +6,8 @@ tags: [gpu, nova, placement, kolla-ansible, vgpu, pci-passthrough, learning-path
 
 # 3. GPUs in OpenStack
 
+<figure class="oz-scene"><img src="../assets/images/scenes/citadel-banner.webp" width="1400" height="350" alt="A white citadel with banners and waterfalls on a hill above the sea."><figcaption>The citadel above the harbour: the cloud that hands out the GPUs.</figcaption></figure>
+
 This step is for the people who run the cloud. It explains how Nova gives a GPU to an instance, how to configure it
 with Kolla-Ansible, and what it changes for scheduling and maintenance. It reads OpenStack 2026.1 (Nova 33.0.2,
 Kolla-Ansible 22.2.0), with boxes on what changes in 2026.2 ([Sources](../reference/sources.md)).

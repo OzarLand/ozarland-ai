@@ -6,6 +6,8 @@ tags: [ai, llm, learning-path]
 
 # 1. Understand AI
 
+<figure class="oz-scene"><img src="../assets/images/scenes/library-banner.webp" width="1400" height="350" alt="A white library with a domed observatory and a telescope on a terrace above the sea."><figcaption>The library of the island, with its observatory: where the first ideas of AI are read.</figcaption></figure>
+
 Before hosting AI, it helps to know what it is made of. This step explains it for someone who knows servers but not
 machine learning: no mathematics beyond multiplication, one idea per page.
 

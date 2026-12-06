@@ -162,7 +162,9 @@ toc.slugify = { object = "portal_mdx.slug.gh_slugify", kwds = {} }
 pymdownx.highlight.line_spans = "__span"
 pymdownx.highlight.pygments_lang_class = true
 pymdownx.inlinehilite = {}
-pymdownx.superfences = {}
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
 pymdownx.details = {}
 pymdownx.tabbed.alternate_style = true
 pymdownx.quotes.callouts = true

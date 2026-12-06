@@ -9,3 +9,6 @@
 
 # Python bytecode
 __pycache__/
+
+# Mermaid bundle, fetched and checked by tools/site/fetch_vendor.py
+/overrides/assets/vendor/mermaid/mermaid.min.js
