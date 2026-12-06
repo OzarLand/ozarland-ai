@@ -1,5 +1,5 @@
 ---
-title: "OzarLand AI"
+title: "Learn AI, then run it on OpenStack"
 description: "Learn AI from zero, then run it on OpenStack: models, GPUs, Nova and Kolla-Ansible, serving and operating AI workloads, and AI that helps operators."
 tags: [ai, llm, gpu, openstack, learning-path]
 ---
