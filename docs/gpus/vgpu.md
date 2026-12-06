@@ -24,10 +24,15 @@ are configured through [PCI passthrough](pci-passthrough.md) instead.
 ## What must exist on the host first
 
 Nova does not install anything. The vendor's vGPU manager must be installed and running on the compute node, and the
-feature depends on the libvirt version and the device [CODE: `nova/doc/source/admin/virtual-gpu.rst:18-20`]. On NVIDIA
+feature depends on the libvirt version and the device [CODE 1]. On NVIDIA
 GPUs that support SR-IOV (Ampere and newer), the virtual functions must also be enabled **at every boot**, for example
 with `/usr/lib/nvidia/sriov-manage -e <address>` in a systemd unit
-[CODE: `nova/doc/source/admin/virtual-gpu.rst:33-92`].
+[CODE 2].
+
+??? abstract "Sources of this section"
+
+    - **[CODE 1]** `nova/doc/source/admin/virtual-gpu.rst:18-20`
+    - **[CODE 2]** `nova/doc/source/admin/virtual-gpu.rst:33-92`
 
 ## Choose a type
 
@@ -40,8 +45,12 @@ cat /sys/class/mdev_bus/0000:84:00.0/mdev_supported_types/nvidia-35/name
 cat /sys/class/mdev_bus/0000:84:00.0/mdev_supported_types/nvidia-35/available_instances
 ```
 
-[CODE: `nova/doc/source/admin/virtual-gpu.rst:219-241`]. The `name` file holds the vendor's profile name; the
+[CODE 3]. The `name` file holds the vendor's profile name; the
 `available_instances` file says how many more vGPUs of that type the GPU can create.
+
+??? abstract "Sources of this section"
+
+    - **[CODE 3]** `nova/doc/source/admin/virtual-gpu.rst:219-241`
 
 ## Enable it in nova-compute
 
@@ -51,7 +60,7 @@ enabled_mdev_types = nvidia-35
 ```
 
 With more than one type, each type gets a section that says which physical GPUs use it, and optionally its own
-Placement class [CODE: `nova/doc/source/admin/virtual-gpu.rst:94-128`]:
+Placement class [CODE 4]:
 
 ```ini
 [devices]
@@ -65,14 +74,20 @@ device_addresses = 0000:86:00.0
 mdev_class = CUSTOM_NVIDIA_36
 ```
 
-`mdev_class` is `VGPU` by default, or a name starting with `CUSTOM_` [CODE: `nova/nova/conf/devices.py:97-106`]. The same
-PCI address under two types stops nova-compute at start [CODE: `nova/nova/conf/devices.py:47-48`].
+`mdev_class` is `VGPU` by default, or a name starting with `CUSTOM_` [CODE 5]. The same
+PCI address under two types stops nova-compute at start [CODE 6].
+
+??? abstract "Sources of this section"
+
+    - **[CODE 4]** `nova/doc/source/admin/virtual-gpu.rst:94-128`
+    - **[CODE 5]** `nova/nova/conf/devices.py:97-106`
+    - **[CODE 6]** `nova/nova/conf/devices.py:47-48`
 
 ## What Placement sees
 
 Since Stein, the compute node is the root resource provider (CPU, memory, disk) and **each physical GPU is a child
 provider** named `<host>_pci_<address>`, carrying the `VGPU` inventory
-[CODE: `nova/doc/source/admin/virtual-gpu.rst:244-300`]:
+[CODE 7]:
 
 ```mermaid
 flowchart TB
@@ -90,22 +105,33 @@ openstack resource provider inventory list <child provider uuid>
 
 These commands come with the `osc-placement` plugin of the OpenStack client.
 
+??? abstract "Sources of this section"
+
+    - **[CODE 7]** `nova/doc/source/admin/virtual-gpu.rst:244-300`
+
 ## The flavor
 
 ```console
 openstack flavor set vgpu_1 --property "resources:VGPU=1"
 ```
 
-[CODE: `nova/doc/source/admin/virtual-gpu.rst:154-161`]. Users never see the vGPU types; tie the flavors to host
-aggregates if only some hosts have GPUs [CODE: `nova/doc/source/admin/virtual-gpu.rst:168-171`].
+[CODE 8]. Users never see the vGPU types; tie the flavors to host
+aggregates if only some hosts have GPUs [CODE 9].
 
 **More than one vGPU per instance.** The NVIDIA driver does not support two vGPUs from the same GPU resource in one
 instance, so the flavor must spread them over different providers, with request groups such as
-`resources1:VGPU=1` and `resources2:VGPU=1` [CODE: `nova/doc/source/admin/virtual-gpu.rst:186-216`].
+`resources1:VGPU=1` and `resources2:VGPU=1` [CODE 10].
 
 **Several types in one cloud.** Users choose a type through the flavor: either a custom class per type
 (`resources:CUSTOM_NVIDIA_36=1`) or a custom trait set on the matching child providers and required by the flavor
-(`trait:CUSTOM_NVIDIA_11=required`) [CODE: `nova/doc/source/admin/virtual-gpu.rst:340-393`].
+(`trait:CUSTOM_NVIDIA_11=required`) [CODE 11].
+
+??? abstract "Sources of this section"
+
+    - **[CODE 8]** `nova/doc/source/admin/virtual-gpu.rst:154-161`
+    - **[CODE 9]** `nova/doc/source/admin/virtual-gpu.rst:168-171`
+    - **[CODE 10]** `nova/doc/source/admin/virtual-gpu.rst:186-216`
+    - **[CODE 11]** `nova/doc/source/admin/virtual-gpu.rst:340-393`
 
 ## SR-IOV GPUs: tell Nova how many
 
@@ -120,20 +146,24 @@ enabled_mdev_types = nvidia-558
 max_instances = 24
 ```
 
-[CODE: `nova/doc/source/admin/virtual-gpu.rst:412-442`, `nova/nova/conf/devices.py:108-114`]. Take the number from the
+[CODE 12]. Take the number from the
 vendor's table of profiles, not from a guess.
+
+??? abstract "Sources of this section"
+
+    - **[CODE 12]** `nova/doc/source/admin/virtual-gpu.rst:412-442`, `nova/nova/conf/devices.py:108-114`
 
 ## Limits to know
 
 | Limit | What the source says |
 |---|---|
-| Changing a GPU's type | Existing instances keep the old type; new requests get NoValidHost. Deploy new types on empty hosts. [CODE: `nova/doc/source/admin/virtual-gpu.rst:143-151`] |
-| Live migration | Supported since 2024.1 with libvirt 8.6.0, QEMU 8.1.0 and Linux 5.18 on both hosts, one common type (or custom classes or traits), and larger downtime settings for NVIDIA. [CODE: `nova/doc/source/admin/virtual-gpu.rst:444-470`] |
-| Multi-create | `--max 2` can fail if the total does not fit on one physical GPU. [CODE: `nova/doc/source/admin/virtual-gpu.rst:520-532`] |
+| Changing a GPU's type | Existing instances keep the old type; new requests get NoValidHost. Deploy new types on empty hosts. [CODE 13] |
+| Live migration | Supported since 2024.1 with libvirt 8.6.0, QEMU 8.1.0 and Linux 5.18 on both hosts, one common type (or custom classes or traits), and larger downtime settings for NVIDIA. [CODE 14] |
+| Multi-create | `--max 2` can fail if the total does not fit on one physical GPU. [CODE 15] |
 | Licence | The guest needs a vendor licence; an unlicensed NVIDIA guest is degraded. [DOC: [NVIDIA licensing](https://docs.nvidia.com/vgpu/21.0/grid-licensing-user-guide/intro-to-grid-licensing.html)] |
 
 Suspend, resize, cold migration and rescue with vGPUs, once listed as limits, were fixed between Rocky and Yoga
-[CODE: `nova/doc/source/admin/virtual-gpu.rst:474-512`]. Migration is the subject of
+[CODE 16]. Migration is the subject of
 [Lifecycle of a GPU instance](lifecycle.md).
 
 > [!NOTE]
@@ -141,6 +171,13 @@ Suspend, resize, cold migration and rescue with vGPUs, once listed as limits, we
 > `enabled_mdev_types`, and reports a new `OWNER_NOVA` trait on the providers Nova manages so that the two never
 > compete for the same GPU [DOC: [Nova 2026.2 release notes](https://docs.openstack.org/releasenotes/nova/2026.2.html)].
 > See [Cyborg or Nova alone](cyborg.md).
+
+??? abstract "Sources of this section"
+
+    - **[CODE 13]** `nova/doc/source/admin/virtual-gpu.rst:143-151`
+    - **[CODE 14]** `nova/doc/source/admin/virtual-gpu.rst:444-470`
+    - **[CODE 15]** `nova/doc/source/admin/virtual-gpu.rst:520-532`
+    - **[CODE 16]** `nova/doc/source/admin/virtual-gpu.rst:474-512`
 
 ## Worked example: an L40S host cut into 4 vGPUs of 12 GB
 
@@ -151,8 +188,11 @@ Suspend, resize, cold migration and rescue with vGPUs, once listed as limits, we
 3. Restart nova-compute; `openstack resource provider inventory list` on the GPU's child provider shows `VGPU 4`.
 4. Flavor: `resources:VGPU=1`, tied to an aggregate of GPU hosts.
 
-The type name `nvidia-1000` is a placeholder: the real name comes from the host. A run on real hardware is
-[NOT AVAILABLE: no maintainer lab; community feedback welcome].
+The type name `nvidia-1000` is a placeholder: the real name comes from the host.
+
+> [!IMPORTANT]
+> **Not tested here** [NOT AVAILABLE: no maintainer lab]. A run on real hardware has not been done by the maintainers.
+> Reports from the community are welcome: [Contribute](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
 
 ## Common mistakes
 

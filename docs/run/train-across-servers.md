@@ -51,9 +51,13 @@ The Neutron facts: a port with `--vnic-type direct` gets a virtual function; sec
 SR-IOV; direct ports are detached before a live migration and attached again after
 [DOC: [Neutron SR-IOV guide](https://docs.openstack.org/neutron/latest/admin/config-sriov.html)]. In Kolla-Ansible,
 `enable_neutron_sriov` and `enable_ironic` are off by default
-[CODE: `kolla-ansible/ansible/group_vars/all/neutron.yml:5`, `kolla-ansible/ansible/group_vars/all/ironic.yml:2`].
+[CODE 1].
 Remember the trap of Kolla's SR-IOV list if the same hosts pass GPUs through
 ([Configure with Kolla-Ansible](../gpus/configure-with-kolla.md#the-sr-iov-trap)).
+
+??? abstract "Sources of this section"
+
+    - **[CODE 1]** `kolla-ansible/ansible/group_vars/all/neutron.yml:5`, `kolla-ansible/ansible/group_vars/all/ironic.yml:2`
 
 ## NCCL: tell it which network to use
 
@@ -78,8 +82,10 @@ management, an SR-IOV port on the training network.
 3. In the job: `NCCL_DEBUG=INFO`, `NCCL_IB_HCA` set to the RDMA device of the SR-IOV port.
 4. Read the NCCL output: it must report the RDMA transport, not sockets.
 
-Whether RDMA works through your NICs' virtual functions depends on the NIC, its firmware and the fabric; running it is
-[NOT AVAILABLE: no maintainer lab; community feedback welcome].
+> [!IMPORTANT]
+> **Not tested here** [NOT AVAILABLE: no maintainer lab]. Whether RDMA works through your NICs' virtual functions
+> depends on the NIC, its firmware and the fabric; running it has not been done by the maintainers.
+> Reports from the community are welcome: [Contribute](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
 
 ## When to choose bare metal
 
@@ -113,4 +119,4 @@ Ironic then enrols the GPU servers like any bare-metal node; the GPUs, NVLink an
 ## Go further
 
 - Ironic: [documentation](https://docs.openstack.org/ironic/latest/).
-- Next page: [Operate it](operate-it.md).
+- Next step: [5. AI for operators](../operators/index.md).

@@ -81,8 +81,10 @@ on 80 GB GPUs.
 2. **Throughput.** Say the measurement shows one replica keeps an acceptable speed up to 35 requests in flight.
 3. **Replicas.** ceil(60 / 35) = 2, plus 1 spare = **3 replicas of one GPU**, on at least two GPU hosts.
 
-The figure of 35 is an assumption for the example: measure your own
-([NOT AVAILABLE: no maintainer measurement; community feedback welcome]).
+> [!IMPORTANT]
+> **Not tested here** [NOT AVAILABLE: no maintainer measurement]. The figure of 35 is an assumption for the example,
+> not a measurement: measure your own.
+> Reports from the community are welcome: [Contribute](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
 
 ## Inputs that move the result most
 
@@ -121,4 +123,4 @@ and each one has a cost in GPUs.
 
 ## Go further
 
-- Next page: [An AI gateway for many teams](ai-gateway.md).
+- Next page: [Operate it](operate-it.md).

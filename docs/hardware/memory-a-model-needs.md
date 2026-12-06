@@ -44,11 +44,18 @@ Quantization costs some quality. How much depends on the model and the method; t
 
 ## The KV cache
 
-For every token in the context, each layer of the model keeps two vectors: a key and a value. The size per token is:
+To write a token, a model looks back at every earlier token: this is attention
+([How a large language model answers](../understand/how-an-llm-answers.md#the-context-window-and-the-kv-cache)). For
+that, each earlier token leaves a **key** and a **value** in every layer. Each layer does this several times in
+parallel, with groups called **heads**, and each head keeps a short list of numbers, its **head size**. The size per
+token is therefore:
 
 ```
 KV cache per token = 2 × layers × KV heads × head size × bytes per value
 ```
+
+The 2 is for the key and the value. You do not need to understand heads further: read the four numbers in the
+model's configuration and multiply.
 
 These four numbers are in the published configuration of a model. Take a model **shaped like** a common 8-billion
 parameter model: 32 layers, 8 KV heads, head size 128, values in 16 bits (2 bytes):
@@ -57,11 +64,13 @@ parameter model: 32 layers, 8 KV heads, head size 128, values in 16 bits (2 byte
 2 × 32 × 8 × 128 × 2 bytes = 131,072 bytes = 128 KiB per token
 ```
 
+128 KiB is about 0.13 MB. This site counts memory in GB (billions of bytes), like GPU data sheets do.
+
 | Context per request | KV cache for one request | For 20 requests at once |
 |---|---|---|
-| 4,000 tokens | 0.5 GiB | 10 GiB |
-| 32,000 tokens | 4 GiB | 80 GiB |
-| 128,000 tokens | 16 GiB | 320 GiB |
+| 4,000 tokens | 0.5 GB | 10.5 GB |
+| 32,000 tokens | 4.2 GB | 84 GB |
+| 128,000 tokens | 16.8 GB | 336 GB |
 
 With long contexts and many users, the KV cache becomes larger than the weights.
 
@@ -70,17 +79,17 @@ With long contexts and many users, the KV cache becomes larger than the weights.
 Serve the 8B model above in BF16, for 20 users at once, with up to 8,000 tokens each:
 
 1. Weights: 8 × 10⁹ × 2 bytes = 16 GB.
-2. KV cache: 128 KiB × 8,000 tokens × 20 users ≈ 20 GB.
+2. KV cache: 128 KiB × 8,000 tokens × 20 users ≈ 21 GB.
 3. Activations and overhead: say 5 GB.
-4. Total: about 41 GB. It fits on one 80 GB GPU, with room for more users.
+4. Total: about 42 GB. It fits on one 80 GB GPU, with room for more users.
 
 ```mermaid
 pie showData
     title GB of GPU memory, 8B model, 20 users, 8,000 tokens each
     "Weights (BF16)" : 16
-    "KV cache" : 20
+    "KV cache" : 21
     "Activations and overhead" : 5
-    "Free on an 80 GB GPU" : 39
+    "Free on an 80 GB GPU" : 38
 ```
 
 The same users on a 70B model in BF16 need 140 GB of weights alone: at least two 80 GB GPUs, before the KV cache.
@@ -127,7 +136,7 @@ before activations:
 
 ??? question "Using 128 KiB per token, how much KV cache do 10 users with 32,000 tokens each need?"
 
-    128 KiB × 32,000 × 10 ≈ 39 GiB.
+    128 KiB × 32,000 × 10 ≈ 42 GB.
 
 ??? question "Why does full fine-tuning of an 8B model not fit on one 80 GB GPU?"
 

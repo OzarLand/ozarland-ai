@@ -32,7 +32,11 @@ flowchart TB
 What Placement knows: resource classes (`VGPU`, `CUSTOM_PCI_10DE_20B5`, your `CUSTOM_` classes), inventories, traits
 and aggregates. What only the filters know: the details of each PCI device when it is not tracked in Placement, and
 NUMA topology. That is why `PciPassthroughFilter` matters for passthrough, even with tracking in Placement, which
-extends the filter and does not replace it [CODE: `nova/nova/conf/scheduler.py:907-921`].
+extends the filter and does not replace it [CODE 1].
+
+??? abstract "Sources of this section"
+
+    - **[CODE 1]** `nova/nova/conf/scheduler.py:907-921`
 
 ## Ask Placement yourself
 
@@ -67,7 +71,7 @@ Without a rule, the scheduler happily puts a small web server on a host full of 
 memory that are gone. Nova offers an **isolated aggregate**: with
 `[scheduler] enable_isolated_aggregate_filtering = true`, an aggregate whose metadata says
 `trait:CUSTOM_GPU_HOST=required` only accepts instances whose flavor or image also require that trait
-[CODE: `nova/nova/conf/scheduler.py:168-184`, `nova/doc/source/reference/isolate-aggregates.rst:48-93`].
+[CODE 2].
 
 ```console
 openstack aggregate create gpu-hosts
@@ -79,7 +83,12 @@ openstack flavor set gpu.a100.1 --property trait:CUSTOM_GPU_HOST=required
 ```
 
 The trait set on the host's provider must be added to the traits it already has: the command replaces the list
-[CODE: `nova/doc/source/reference/isolate-aggregates.rst:63-75`].
+[CODE 3].
+
+??? abstract "Sources of this section"
+
+    - **[CODE 2]** `nova/nova/conf/scheduler.py:168-184`, `nova/doc/source/reference/isolate-aggregates.rst:48-93`
+    - **[CODE 3]** `nova/doc/source/reference/isolate-aggregates.rst:63-75`
 
 ## Reading capacity
 
@@ -106,8 +115,11 @@ Two hosts with L40S cut in 12 GB vGPUs, one host with H100 cut in 20 GB vGPUs.
 3. All three hosts in the `gpu-hosts` aggregate; both flavors require `CUSTOM_GPU_HOST`.
 4. Check: `openstack allocation candidate list --resource CUSTOM_VGPU_H100_20G=1` lists only the third host.
 
-The class names are choices of yours. Running it on hardware is
-[NOT AVAILABLE: no maintainer lab; community feedback welcome].
+The class names are choices of yours.
+
+> [!IMPORTANT]
+> **Not tested here** [NOT AVAILABLE: no maintainer lab]. Running it on hardware has not been done by the maintainers.
+> Reports from the community are welcome: [Contribute](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
 
 ## Common mistakes
 

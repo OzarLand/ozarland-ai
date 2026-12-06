@@ -90,9 +90,12 @@ spec:
 
 Line by line: the template asks for one device of the class `gpu.nvidia.com`; each pod that names the template gets
 its own claim; the container lists the claim instead of `nvidia.com/gpu: 1`. A real claim would add a selector on the
-attributes the driver publishes (the GPU model, its memory); their names are in the driver's documentation. This
-manifest is an illustration of the API shape: applying it is [NOT AVAILABLE: no maintainer lab; community feedback
-welcome].
+attributes the driver publishes (the GPU model, its memory); their names are in the driver's documentation.
+
+> [!IMPORTANT]
+> **Not tested here** [NOT AVAILABLE: no maintainer lab]. This manifest is an illustration of the API shape: applying
+> it has not been done by the maintainers.
+> Reports from the community are welcome: [Contribute](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
 
 ## How it fits with OpenStack
 
@@ -130,4 +133,4 @@ groups, one flavor per kind of GPU, so that the attributes DRA sees match what N
 
 - [DRA Driver for NVIDIA GPUs](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/26.7/dra-intro-install.html),
   [Dynamic Resource Allocation in Kubernetes](https://kubernetes.io/docs/concepts/scheduling-eviction/dynamic-resource-allocation/).
-- Next page: [Store models and data](store-models-and-data.md).
+- Next page: [Distributed inference](distributed-inference.md).

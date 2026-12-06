@@ -40,17 +40,16 @@ below has conditions.
 The sources of the table:
 
 - **Passthrough and live migration.** The conductor refuses the live migration of an instance whose flavor PCI request
-  does not explicitly ask for live-migratable devices [CODE: `nova/nova/conductor/tasks/live_migrate.py:227-259`]; the
-  `live_migratable` tag exists in `device_spec` and in the alias [CODE: `nova/nova/conf/pci.py:143-156`,
-  `nova/nova/conf/pci.py:256-265`]. Saying `yes` is a promise about your hardware and driver, not a feature Nova adds.
+  does not explicitly ask for live-migratable devices [CODE 1]; the
+  `live_migratable` tag exists in `device_spec` and in the alias [CODE 2]. Saying `yes` is a promise about your hardware and driver, not a feature Nova adds.
 - **vGPU and live migration.** The libvirt driver checks the minimum versions on the source and the destination
-  before starting [CODE: `nova/nova/virt/libvirt/driver.py:229-230`, `nova/nova/virt/libvirt/driver.py:10965-10998`];
+  before starting [CODE 3];
   the documentation adds the kernel version, the type rule and the NVIDIA downtime settings
-  [CODE: `nova/doc/source/admin/virtual-gpu.rst:444-470`].
+  [CODE 4].
 - **vGPU and cold operations.** Resize and cold migration were fixed in Ussuri, suspend in Yoga
-  [CODE: `nova/doc/source/admin/virtual-gpu.rst:474-503`]. On suspend, the libvirt driver detaches the PCI devices
+  [CODE 5]. On suspend, the libvirt driver detaches the PCI devices
   and the mediated devices from the guest, and attaches them again on resume
-  [CODE: `nova/nova/virt/libvirt/driver.py:4469-4480`].
+  [CODE 6].
 - **Cold migration, resize, evacuation, unshelve** go through the scheduler again, so the destination must have a
   free device; this is the reason step 2 of the drain below counts the room first.
 
@@ -63,6 +62,15 @@ Check your exact combination there before you promise live migration to users.
 > vGPU, was not freed; Nova 34.0.0 fixes it
 > [DOC: [Nova 2026.2 release notes](https://docs.openstack.org/releasenotes/nova/2026.2.html)]. On 2026.1, check the
 > destination's usage in Placement after a failed evacuation.
+
+??? abstract "Sources of this section"
+
+    - **[CODE 1]** `nova/nova/conductor/tasks/live_migrate.py:227-259`
+    - **[CODE 2]** `nova/nova/conf/pci.py:143-156`, `nova/nova/conf/pci.py:256-265`
+    - **[CODE 3]** `nova/nova/virt/libvirt/driver.py:229-230`, `nova/nova/virt/libvirt/driver.py:10965-10998`
+    - **[CODE 4]** `nova/doc/source/admin/virtual-gpu.rst:444-470`
+    - **[CODE 5]** `nova/doc/source/admin/virtual-gpu.rst:474-503`
+    - **[CODE 6]** `nova/nova/virt/libvirt/driver.py:4469-4480`
 
 ## Draining a GPU host
 
@@ -109,8 +117,10 @@ instance with a whole H100 by passthrough, one training instance with two H100s.
 | One H100 passthrough | Cold migration in an agreed window; the destination needs one free H100 on the right NUMA node. |
 | Training, two H100 | Ask the team to stop at a checkpoint; cold-migrate or rebuild after the work. |
 
-Whether your NVIDIA release supports vGPU live migration on your GPU must be checked in the vendor table; running it is
-[NOT AVAILABLE: no maintainer lab; community feedback welcome].
+> [!IMPORTANT]
+> **Not tested here** [NOT AVAILABLE: no maintainer lab]. Whether your NVIDIA release supports vGPU live migration on
+> your GPU must be checked in the vendor table; running it has not been done by the maintainers.
+> Reports from the community are welcome: [Contribute](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
 
 ## Common mistakes
 

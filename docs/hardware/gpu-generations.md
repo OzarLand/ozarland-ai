@@ -1,10 +1,10 @@
 ---
-title: "Three GPU generations side by side"
+title: "Four GPUs, three generations"
 description: "NVIDIA H100, Blackwell Ultra and Rubin, and AMD Instinct MI355X, read with the same grid: memory, bandwidth, low precision, power. What each generation changes for a private cloud."
 tags: [gpu, hardware, hbm, fp4, power]
 ---
 
-# Three GPU generations side by side
+# Four GPUs, three generations
 
 > [!NOTE]
 > **In one minute**
@@ -64,6 +64,9 @@ A mixture-of-experts model of 1.6 trillion parameters in 8 bits needs about 1,60
 2. **HGX B300 server (2.1 TB of GPU memory in total**
    [DOC: [NVIDIA HGX platform](https://www.nvidia.com/en-us/data-center/hgx/)]**):** the weights fit in one server, with
    about 500 GB left for the KV cache.
+
+The 2.1 TB is the figure of the page read. Eight GPUs of 288 GB would make 2.3 TB: this page keeps the lower,
+published figure, and the conclusion is the same with either.
 
 One server instead of three removes the network between servers from serving. That simplification, more than raw
 speed, is often what a new generation brings to a private cloud.

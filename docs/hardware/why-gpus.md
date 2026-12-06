@@ -62,8 +62,9 @@ cores. They are fastest at low precision (16, 8, sometimes 4 bits), which is why
 ## High-bandwidth memory
 
 The memory of a data-centre GPU is **HBM** (high-bandwidth memory): memory chips stacked next to the processor in the
-same package. It is small compared with server RAM, but much faster. Because decoding reads every active weight for each
-token ([How a large language model answers](../understand/how-an-llm-answers.md#worked-example-why-bandwidth-sets-the-speed)),
+same package. It is small compared with server RAM, but much faster. Its speed is the **memory bandwidth**: the amount
+of data read from memory each second, the width of the pipe between the memory and the cores. Because decoding reads
+the weights once for each token ([How a large language model answers](../understand/how-an-llm-answers.md#worked-example-why-bandwidth-sets-the-speed)),
 memory bandwidth often matters more than compute for serving.
 
 ## Reading a data sheet
@@ -84,8 +85,9 @@ The H100 is used here because it is common and well documented, not because it i
 much more memory: one NVIDIA Rubin GPU is given with 288 GB of HBM4 at 22 TB/s
 [DOC: [NVIDIA HGX platform](https://www.nvidia.com/en-us/data-center/hgx/)]. The way to read the sheet is the same.
 
-The compute figures (in TFLOPS) are also on the sheet, often for sparse low-precision maths that real models rarely
-reach. Compare GPUs on the same precision, and look at memory first.
+The compute figures are also on the sheet, in TFLOPS (thousands of billions of arithmetic operations per second).
+They are often given for a favourable case, low precision and tables partly filled with zeros, that real models
+rarely reach. Compare GPUs on the same precision, and look at memory first.
 
 ## Waiting for compute or waiting for memory
 
@@ -110,7 +112,7 @@ project, long before the budget for the cards: check with the data centre before
 
 ## Common mistakes
 
-- **"More TFLOPS, faster chatbot."** For one user, the answer speed follows memory bandwidth, not compute.
+- **"More compute (TFLOPS), faster chatbot."** For one user, the answer speed follows memory bandwidth, not compute.
 - **"A gaming GPU is the same thing, cheaper."** It may run small models well, but has less memory, no HBM, and is
   often not supported for virtualisation by its vendor.
 - **"The GPU uses the server's RAM."** The model must be in the GPU's own memory to run at speed. Server RAM is a slow
@@ -134,4 +136,4 @@ project, long before the budget for the cards: check with the data centre before
 
 ## Go further
 
-- Next page: [Three GPU generations side by side](gpu-generations.md).
+- Next page: [Four GPUs, three generations](gpu-generations.md).

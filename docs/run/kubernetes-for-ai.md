@@ -77,11 +77,15 @@ The device plugin still works; DRA is where GPU scheduling in Kubernetes is goin
 | Choice | What it means |
 |---|---|
 | A Kubernetes distribution installed on instances | Your tooling (Cluster API, OKD's installer, others) creates the instances, including GPU workers with GPU flavors. |
-| Magnum | OpenStack's container cluster service; off by default in Kolla-Ansible (`enable_magnum: false`) [CODE: `kolla-ansible/ansible/group_vars/all/magnum.yml:2`]. |
+| Magnum | OpenStack's container cluster service; off by default in Kolla-Ansible (`enable_magnum: false`) [CODE 1]. |
 
 Whichever you choose, put GPU workers in their **own node group**, with a GPU flavor, so the cluster can add GPU
 workers without touching the others. The academy's OKD section describes OKD on OpenStack and the OpenStack operators
 ([OKD](https://academy.ozarland.com/okd/)).
+
+??? abstract "Sources of this section"
+
+    - **[CODE 1]** `kolla-ansible/ansible/group_vars/all/magnum.yml:2`
 
 ## Worked example: from Pending to Running
 
@@ -93,7 +97,10 @@ A pod asks for `nvidia.com/gpu: 1` and stays `Pending`.
 3. If all GPU workers are full, add one: a new instance with the GPU flavor, which Nova places on a host with a free
    GPU ([Scheduling and capacity](../gpus/scheduling.md)).
 
-Running these steps on a real cluster is [NOT AVAILABLE: no maintainer lab; community feedback welcome].
+> [!IMPORTANT]
+> **Not tested here** [NOT AVAILABLE: no maintainer lab]. Running these steps on a real cluster has not been done by
+> the maintainers.
+> Reports from the community are welcome: [Contribute](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
 
 ## Common mistakes
 
@@ -118,4 +125,4 @@ Running these steps on a real cluster is [NOT AVAILABLE: no maintainer lab; comm
 
 ## Go further
 
-- Next page: [Distributed inference](distributed-inference.md).
+- Next page: [GPUs in Kubernetes with DRA](gpus-in-kubernetes-with-dra.md).

@@ -99,4 +99,4 @@ The first two are the ones that hold when the others fail.
 ## Go further
 
 - [OWASP LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/).
-- Next page: [Safety rules](safety-rules.md).
+- Next page: [Ask your own runbooks](ask-your-runbooks.md).

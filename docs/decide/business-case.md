@@ -83,7 +83,7 @@ P is an input you look up on the day you decide; the two values above are only t
 - **People.** A GPU platform needs engineers and on-call time. They are in the yearly cost above; make sure they are
   in yours.
 - **The life of the servers.** Four years is an assumption; a new GPU generation can shorten it
-  ([Three GPU generations](../hardware/gpu-generations.md)).
+  ([Four GPUs, three generations](../hardware/gpu-generations.md)).
 
 ## How to raise utilisation
 

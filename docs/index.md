@@ -25,16 +25,16 @@ teaches how to deploy and operate OpenStack itself.
 > [!NOTE]
 > **In one minute**
 >
-> - **Five steps,** each building on the previous one. Read them in order, or start at step 3 if you already know
->   what a model and a GPU are.
+> - **Five steps,** each building on the previous one: about six and a half hours of reading in all, or a
+>   [short path](start/how-to-learn.md#three-reading-paths) of eight pages in an hour and a half.
 > - **One page, one idea.** Every page opens with what you will understand, and closes with three questions to check
 >   yourself ([How to learn with this site](start/how-to-learn.md)).
 > - **Every claim is sourced.** A statement you could act on says where it comes from
 >   ([Conventions](start/conventions.md)).
 > - **Deciding rather than configuring?** Start with [For decision makers](decide/index.md): five questions, and
 >   [private and sovereign AI on OpenStack](decide/private-and-sovereign-ai.md).
-> - **Five steps, all published.** The maintainers ran nothing on GPU hardware: pages say where a test is needed, and
->   feedback from the community is welcome.
+> - **Nothing was run on GPU hardware by the maintainers.** Pages say where a test is needed, and feedback from the
+>   community is welcome.
 
 ## The learning path
 
@@ -97,6 +97,6 @@ users per GPU) are worked out on the page.
 
 <figure class="oz-scene"><img src="assets/images/scenes/author-desk.webp" width="1200" height="800" loading="lazy" alt="An open blank book, quill, inkwell, brass lantern and rolled maps sit on a writing desk beside a sea-facing window."></figure>
 
-1. [How to learn with this site](start/how-to-learn.md): how the pages are built and two reading paths.
+1. [How to learn with this site](start/how-to-learn.md): how the pages are built and three reading paths.
 2. [Conventions](start/conventions.md): the evidence labels and the versions the pages read.
 3. [Glossary](reference/glossary.md): the words used everywhere, each in two sentences.
