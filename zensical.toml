@@ -44,7 +44,17 @@ nav = [
     "hardware/sharing-a-gpu.md",
     "hardware/software-stack.md",
   ] },
-  { "3. GPUs in OpenStack" = ["gpus/index.md"] },
+  { "3. GPUs in OpenStack" = [
+    "gpus/index.md",
+    "gpus/four-ways.md",
+    "gpus/pci-passthrough.md",
+    "gpus/vgpu.md",
+    "gpus/scheduling.md",
+    "gpus/configure-with-kolla.md",
+    "gpus/lifecycle.md",
+    "gpus/choosing.md",
+    "gpus/cyborg.md",
+  ] },
   { "4. Run AI on OpenStack" = ["run/index.md"] },
   { "5. AI for operators" = ["operators/index.md"] },
   { "Reference" = [

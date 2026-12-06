@@ -24,6 +24,10 @@ OpenStack 2026.2 is read for the "What changes in 2026.2" boxes of step 3: Nova 
 | Document | Used for |
 |---|---|
 | [Nova: Attaching virtual GPU devices to guests (2026.2)](https://docs.openstack.org/nova/2026.2/admin/virtual-gpu.html) | Step 3, virtual GPUs |
+| [Nova: Attaching physical PCI devices to guests](https://docs.openstack.org/nova/latest/admin/pci-passthrough.html) | Step 3, PCI passthrough (the 33.0.2 text is read in the `nova` tree) |
+| [Nova: Filtering hosts by isolating aggregates](https://docs.openstack.org/nova/latest/reference/isolate-aggregates.html) | Step 3, keeping GPU hosts for GPU instances |
+| [Kolla-Ansible: Nova guide](https://docs.openstack.org/kolla-ansible/latest/reference/compute/nova-guide.html) | Step 3, provider configuration |
+| [Cyborg documentation](https://docs.openstack.org/cyborg/latest/) | Step 3, Cyborg |
 | [Nova 2026.2 release notes](https://docs.openstack.org/releasenotes/nova/2026.2.html) | Step 3, what changes in 2026.2 |
 | [Cyborg 2026.2 release notes](https://docs.openstack.org/releasenotes/cyborg/2026.2.html) | Step 3, Cyborg |
 | [NVIDIA Virtual GPU Software, Linux with KVM release notes](https://docs.nvidia.com/vgpu/latest/grid-vgpu-release-notes-generic-linux-kvm) | Steps 2 and 3, vGPU |

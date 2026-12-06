@@ -22,7 +22,7 @@ teaches how to deploy and operate OpenStack itself.
 >   yourself ([How to learn with this site](start/how-to-learn.md)).
 > - **Every claim is sourced.** A statement you could act on says where it comes from
 >   ([Conventions](start/conventions.md)).
-> - **Being written.** Steps 1 and 2 are published; the others arrive one by one, and each says what it will hold.
+> - **Being written.** Steps 1 to 3 are published; the others arrive one by one, and each says what it will hold.
 
 ## The learning path
 
