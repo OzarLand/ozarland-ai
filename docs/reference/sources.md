@@ -27,3 +27,7 @@ OpenStack 2026.2 is read for the "What changes in 2026.2" boxes of step 3: Nova 
 | [Nova 2026.2 release notes](https://docs.openstack.org/releasenotes/nova/2026.2.html) | Step 3, what changes in 2026.2 |
 | [Cyborg 2026.2 release notes](https://docs.openstack.org/releasenotes/cyborg/2026.2.html) | Step 3, Cyborg |
 | [NVIDIA Virtual GPU Software, Linux with KVM release notes](https://docs.nvidia.com/vgpu/latest/grid-vgpu-release-notes-generic-linux-kvm) | Steps 2 and 3, vGPU |
+| [NVIDIA H100 Tensor Core GPU](https://www.nvidia.com/en-us/data-center/h100/) | Step 2, the example data sheet (memory, bandwidth, NVLink, PCIe, MIG) |
+| [NVIDIA vGPU for Compute, overview (AI Enterprise 8)](https://docs.nvidia.com/ai-enterprise/release-8/latest/infra-software/vgpu/overview.html) | Step 2, time-sliced and MIG-backed vGPU, licensing |
+| [NVIDIA vGPU software licensing, introduction (21.0)](https://docs.nvidia.com/vgpu/21.0/grid-licensing-user-guide/intro-to-grid-licensing.html) | Step 2, unlicensed guests |
+| [ZeRO: Memory Optimizations Toward Training Trillion Parameter Models](https://arxiv.org/abs/1910.02054) | Steps 1 and 2, memory of training |
