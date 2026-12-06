@@ -111,7 +111,7 @@ This splits the size of a model in two numbers, and each one sets something diff
 
 For example, OpenAI's gpt-oss-120b has 117 billion parameters, of which 5.1 billion are active for each token
 [DOC: [gpt-oss-120b model card](https://huggingface.co/openai/gpt-oss-120b)]. It needs the memory of a 117B model,
-but decodes at about the speed of a 5B one.
+but decodes at about the speed of a 5B one. [Mixture of experts](mixture-of-experts.md) explains it in detail.
 
 ## The context window and the KV cache
 
@@ -133,6 +133,7 @@ For the infrastructure, thinking changes three numbers: the user waits longer be
 holds the thinking tokens too, and a GPU serves fewer answers per hour. A short answer can follow thousands of
 thinking tokens. Many models let the application turn thinking on or off for each request: the Qwen3 models, for
 example, think by default and can be told not to [DOC: [Qwen3-8B model card](https://huggingface.co/Qwen/Qwen3-8B)].
+[Models that think](models-that-think.md) shows what it costs.
 
 ## Picking a token: why the same question gets different answers
 
@@ -184,5 +185,5 @@ set by the memory left after the weights, which is why step 2 computes both.
 
 ## Go further
 
-- Next page: [Four uses, four infrastructures](four-uses.md).
+- Next page: [Mixture of experts](mixture-of-experts.md).
 - The numbers behind this page: [How much memory a model needs](../hardware/memory-a-model-needs.md).

@@ -21,6 +21,7 @@ and between GPUs. This step teaches how to work them out, then how a GPU is shar
 | Page | What you will understand | Reading time |
 |---|---|---|
 | [Why GPUs](why-gpus.md) | Parallel cores, HBM, tensor cores, and how to read a data sheet. | 10 min |
+| [Three GPU generations side by side](gpu-generations.md) | H100, Blackwell Ultra, MI355X and Rubin with one grid; power and cooling. | 10 min |
 | [How much memory a model needs](memory-a-model-needs.md) | Weights, KV cache, overhead, quantization, training memory, with worked examples. | 15 min |
 | [Linking GPUs](linking-gpus.md) | Splitting a model, PCIe and NVLink, RDMA networks, and when they matter. | 10 min |
 | [Sharing a GPU](sharing-a-gpu.md) | Passthrough, time-sliced vGPU, MIG and MIG-backed vGPU compared. | 12 min |

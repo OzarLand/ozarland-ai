@@ -69,7 +69,8 @@ A device plugin only counts GPUs: a pod asks for "one GPU", whatever its model o
 **Dynamic Resource Allocation** (DRA), whose APIs became generally available in Kubernetes 1.34: a pod describes the
 device it needs, with its attributes, and the scheduler finds one that matches
 [DOC: [Kubernetes v1.34: DRA has graduated to GA](https://kubernetes.io/blog/2025/09/01/kubernetes-v1-34-dra-updates/)].
-The device plugin still works; DRA is where GPU scheduling in Kubernetes is going.
+The device plugin still works; DRA is where GPU scheduling in Kubernetes is going
+([GPUs in Kubernetes with DRA](gpus-in-kubernetes-with-dra.md)).
 
 ## Building the cluster on OpenStack
 
@@ -117,4 +118,4 @@ Running these steps on a real cluster is [NOT AVAILABLE: no maintainer lab; comm
 
 ## Go further
 
-- Next page: [Store models and data](store-models-and-data.md).
+- Next page: [Distributed inference](distributed-inference.md).

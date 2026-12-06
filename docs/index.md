@@ -44,8 +44,9 @@ teaches how to deploy and operate OpenStack itself.
 
     ---
 
-    What a model is, how a large language model answers, and the four ways AI is used: training, fine-tuning,
-    retrieval (RAG) and agents. Each one asks something different of the infrastructure.
+    What a model is, how a large language model answers, mixture-of-experts and thinking models, and the four ways AI
+    is used: training, fine-tuning, retrieval (RAG) and agents. Each one asks something different of the
+    infrastructure.
 
 - **[2. The hardware](hardware/index.md)**
 
@@ -65,15 +66,15 @@ teaches how to deploy and operate OpenStack itself.
 
     ---
 
-    Serve a model in a GPU instance, size a platform for its users, run Kubernetes on GPU instances, store models,
-    train across servers, and operate it all.
+    Serve a model in a GPU instance, size a platform for its users, run Kubernetes on GPU instances, distributed
+    inference with llm-d, store models, train across servers, and operate it all.
 
 - **[5. AI for operators](operators/index.md)**
 
     ---
 
-    What AI assistants can and cannot do on a production cloud, the OzarLand operator skills, safety rules, and how to
-    ask questions of your own runbooks.
+    What AI assistants can and cannot do on a production cloud, the OzarLand operator skills, tools for agents with
+    MCP, hidden instructions, safety rules, and how to ask questions of your own runbooks.
 
 </div>
 

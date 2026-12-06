@@ -118,4 +118,4 @@ turns this into a setup for your team.
 ## Go further
 
 - [Operator skills](https://academy.ozarland.com/skills/) on OzarLand Academy.
-- Next page: [Safety rules](safety-rules.md).
+- Next page: [Tools for agents: MCP](tools-for-agents-mcp.md).

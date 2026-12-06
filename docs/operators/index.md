@@ -15,13 +15,16 @@ keep a human in charge of every change.
 > **In one minute**
 >
 > - Assistants are good at **reading and explaining**; they are dangerous when they **act** on production.
-> - Skills give an assistant a **method**; credentials and tools decide what it **can do**.
+> - Skills give an assistant a **method**; credentials and tools decide what it **can do**. With **MCP**, each tool is
+>   a permission: start read-only, because text in logs and names can steer a model.
 > - RAG lets a model answer from **your runbooks**, with citations; it finds text, it does not validate it.
 
 | Page | What you will understand | Reading time |
 |---|---|---|
 | [What assistants can and cannot do](what-assistants-can-do.md) | Reading versus acting, confident mistakes, secrets, hidden instructions. | 8 min |
 | [Skills and agents](skills-and-agents.md) | The nine OzarLand operator skills, their evaluation and their validation status. | 10 min |
+| [Tools for agents: MCP](tools-for-agents-mcp.md) | MCP servers, tools as permissions, authorization, a read-only server for on-call. | 10 min |
+| [Hidden instructions](hidden-instructions.md) | Prompt injection through names, logs and tickets, and the defences that hold. | 8 min |
 | [Safety rules](safety-rules.md) | Seven rules for a team, and how to set up an agent. | 8 min |
 | [Ask your own runbooks](ask-your-runbooks.md) | RAG step by step, and what keeps answers honest. | 10 min |
 

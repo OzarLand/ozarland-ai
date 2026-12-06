@@ -17,6 +17,8 @@ takes, where to keep the models, how to train on several servers, and how to kee
 > - An **inference server** (vLLM here) loads a model on the GPU and answers many users at once, through an
 >   OpenAI-compatible API.
 > - Size in three passes: memory (computed), throughput (measured), spare capacity (for failures and maintenance).
+> - Beyond one server per model, **distributed inference** (llm-d) and **DRA** in Kubernetes take over, with a fast
+>   network between instances.
 > - Watch three layers: OpenStack, the GPU (XID errors first), and the service (latency, requests waiting).
 
 | Page | What you will understand | Reading time |
@@ -24,6 +26,8 @@ takes, where to keep the models, how to train on several servers, and how to kee
 | [Serve a model](serve-a-model.md) | The pieces from GPU to HTTP, vLLM in one command, exposing it safely. | 10 min |
 | [Size an inference platform](size-a-platform.md) | Memory, throughput and spare, with a worked example. | 10 min |
 | [Kubernetes for AI](kubernetes-for-ai.md) | Two schedulers for one GPU, the GPU Operator, GPU node groups. | 10 min |
+| [Distributed inference](distributed-inference.md) | Routing by KV cache, prefill and decode split, expert parallelism, llm-d. | 12 min |
+| [GPUs in Kubernetes with DRA](gpus-in-kubernetes-with-dra.md) | What DRA changes, the NVIDIA DRA driver, and Nova underneath. | 10 min |
 | [Store models and data](store-models-and-data.md) | Block, object and shared storage, start time, a model catalogue. | 8 min |
 | [Train across servers](train-across-servers.md) | Why the network decides, SR-IOV, bare metal with Ironic, NCCL settings. | 10 min |
 | [Operate it](operate-it.md) | What to watch, typical failures, maintenance windows. | 10 min |
