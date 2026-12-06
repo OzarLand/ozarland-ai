@@ -51,6 +51,20 @@ flowchart LR
         HBM[("HBM<br/>small, very fast")]
     end
     CPU <-->|"PCIe"| GPU
+%% narrow:
+%% flowchart TB
+%%     subgraph CPU["CPU: a few powerful cores"]
+%%         direction LR
+%%         C1["A few cores"]
+%%         RAM[("Server RAM<br/>large, slower")]
+%%     end
+%%     subgraph GPU["GPU: thousands of simple cores"]
+%%         direction LR
+%%         G1["Thousands of cores<br/>same instruction,<br/>many numbers"]
+%%         TC["Tensor cores<br/>matrix multiply"]
+%%         HBM[("HBM<br/>small, very fast")]
+%%     end
+%%     CPU <-->|"PCIe"| GPU
 ```
 
 ## Tensor cores and low precision

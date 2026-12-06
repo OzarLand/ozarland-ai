@@ -61,6 +61,10 @@ flowchart LR
     H["nova/&lt;host&gt;/nova.conf"] --> M
     HS["nova/&lt;host&gt;/nova-compute.conf"] --> M
     M --> R["/etc/kolla/nova-compute/nova.conf<br/>on that host"]
+%% narrow:
+%% flowchart TB
+%%     F["Read from first to last:<br/>1. Kolla's nova.conf.j2<br/>2. global.conf<br/>3. nova.conf<br/>4. nova/nova-compute.conf<br/>5. nova/&lt;host&gt;/nova.conf<br/>6. nova/&lt;host&gt;/<br/>nova-compute.conf"] --> M{"merge_configs<br/>later files win"}
+%%     M --> R["/etc/kolla/nova-compute/<br/>nova.conf<br/>on that host"]
 ```
 
 Each source is rendered as a Jinja template before the merge; a key set in a later file replaces the same key of an

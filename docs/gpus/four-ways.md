@@ -54,6 +54,17 @@ flowchart TB
     W2 -->|"[devices] enabled_mdev_types"| MD["Nova: mediated devices"]
     PT --> VM["Guest with its GPU or vGPU"]
     MD --> VM
+%% narrow:
+%% flowchart TB
+%%     GPU["Physical GPU<br/>on the compute node<br/>(cut into MIG instances first,<br/>for MIG-backed vGPUs)"]
+%%     GPU -->|"bound to<br/>vfio-pci"| W1["Whole<br/>GPU"]
+%%     GPU -->|"vGPU manager,<br/>mdev"| W2["Mediated<br/>devices"]
+%%     GPU -->|"vGPU manager,<br/>kernel variant<br/>driver"| W3["SR-IOV<br/>virtual<br/>functions"]
+%%     W1 -->|"[pci]"| PT["Nova: PCI passthrough<br/>device_spec + alias"]
+%%     W3 -->|"[pci]"| PT
+%%     W2 -->|"[devices]"| MD["Nova: mediated<br/>devices<br/>enabled_mdev_types"]
+%%     PT --> VM["Guest with its GPU or vGPU"]
+%%     MD --> VM
 ```
 
 Dotted arrows: MIG is prepared on the host, under either vGPU way; Nova never sees it.

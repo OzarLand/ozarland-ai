@@ -77,6 +77,20 @@ sequenceDiagram
         G-->>S: next token
         S-->>U: next word
     end
+%% narrow:
+%% sequenceDiagram
+%%     participant U as User
+%%     participant S as Server
+%%     participant G as GPU
+%%     U->>S: prompt of 2,000 tokens
+%%     S->>G: prefill: all 2,000 tokens in one pass
+%%     G-->>S: first token
+%%     S-->>U: first word (time to first token)
+%%     loop per token
+%%         S->>G: decode: read the weights, write one token
+%%         G-->>S: next token
+%%         S-->>U: next word
+%%     end
 ```
 
 ## Worked example: why bandwidth sets the speed

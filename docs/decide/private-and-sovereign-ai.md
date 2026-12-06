@@ -89,6 +89,15 @@ flowchart TB
     T --> OS
     INF --> OS["Your OpenStack cloud<br/>GPUs, network, storage, separation between teams"]
     RAG --> OS
+%% narrow:
+%% flowchart TB
+%%     U["Your users and applications<br/>signed in with the<br/>company's accounts"] --> GW["Front door<br/>who may ask, how much,<br/>and a record of it"]
+%%     GW --> INF["The models<br/>answer on<br/>your GPUs"]
+%%     GW --> RAG["Your documents<br/>searched to<br/>ground the<br/>answers"]
+%%     AG["AI agents"] --> T["Tools,<br/>read-only"]
+%%     T --> OS
+%%     INF --> OS["Your OpenStack cloud<br/>GPUs, network, storage,<br/>separation between teams"]
+%%     RAG --> OS
 ```
 
 Read it from the top: users never reach a model directly; the front door knows who asks; the models run on GPUs your

@@ -36,6 +36,13 @@ flowchart LR
     GW --> M1["vLLM: chat model<br/>GPU instances"]
     GW --> M2["vLLM: embedding model"]
     GW --> M3["llm-d: large MoE model"]
+%% narrow:
+%% flowchart TB
+%%     T1["Team A<br/>key A"] --> GW["AI gateway<br/>keys, quotas, budgets,<br/>logs, routing"]
+%%     T2["Team B<br/>key B"] --> GW
+%%     GW --> M1["vLLM:<br/>chat model<br/>GPU<br/>instances"]
+%%     GW --> M2["vLLM:<br/>embedding<br/>model"]
+%%     GW --> M3["llm-d:<br/>large MoE<br/>model"]
 ```
 
 ## What the inference server already does
