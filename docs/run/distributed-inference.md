@@ -56,7 +56,7 @@ flowchart TB
 ```
 
 vLLM says plainly what it is for: tuning time to first token and time between tokens separately, and controlling tail
-latency. It "does not improve throughput", and the feature is marked experimental
+latency (the slowest answers, the ones a few users in a hundred get). It "does not improve throughput", and the feature is marked experimental
 [DOC: [vLLM disaggregated prefilling](https://docs.vllm.ai/en/latest/features/disagg_prefill/)]. The KV cache of a long
 prompt can weigh gigabytes; moving it between instances at every request needs a fast, low-latency network.
 
@@ -86,8 +86,12 @@ It does not replace vLLM: it coordinates many vLLM instances.
 | Expert parallelism across servers | Fast, RDMA | Same as training: SR-IOV, InfiniBand or RoCE, or Ironic bare metal |
 
 The design of a training network applies to distributed inference: the instances that exchange KV caches or expert
-traffic need the same fast ports and the same placement care. The tested network setups are listed by each project;
-running them on OpenStack instances is [NOT AVAILABLE: no maintainer lab; community feedback welcome].
+traffic need the same fast ports and the same placement care.
+
+> [!IMPORTANT]
+> **Not tested here** [NOT AVAILABLE: no maintainer lab]. The tested network setups are listed by each project;
+> running them on OpenStack instances has not been done by the maintainers.
+> Reports from the community are welcome: [Contribute](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
 
 ## Common mistakes
 
@@ -116,4 +120,4 @@ running them on OpenStack instances is [NOT AVAILABLE: no maintainer lab; commun
 
 - [llm-d 1.0 announcement](https://newsroom.ibm.com/2026-10-20-llm-d-1-0-advances-open,-cost-efficient-ai-inference-for-production-scale),
   [vLLM disaggregated prefilling](https://docs.vllm.ai/en/latest/features/disagg_prefill/).
-- Next page: [GPUs in Kubernetes with DRA](gpus-in-kubernetes-with-dra.md).
+- Next page: [Train across servers](train-across-servers.md).

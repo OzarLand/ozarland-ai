@@ -45,7 +45,7 @@ A question of 500 tokens, an answer of 300 tokens:
 |---|---|---|
 | Tokens written | 300 | 4,300 |
 | Decode time for one user, at best | about 1.4 s | about 20 s |
-| KV cache for the request (prompt included) | 800 × 128 KiB ≈ 0.1 GiB | 4,800 × 128 KiB ≈ 0.6 GiB |
+| KV cache for the request (prompt included) | 800 × 128 KiB ≈ 0.1 GB | 4,800 × 128 KiB ≈ 0.63 GB |
 | Requests the same KV memory can hold | 6 | 1 |
 
 The thinking run costs about fourteen times the decode work of the plain one. On a shared GPU, it means fewer users

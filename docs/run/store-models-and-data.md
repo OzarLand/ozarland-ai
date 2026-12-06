@@ -26,8 +26,11 @@ tags: [storage, ceph, manila, object-storage, cinder, models, datasets]
 | Shared file system | Manila (CephFS, NFS) | Datasets read by many training instances | Throughput of the shared system under many readers |
 
 In Kolla-Ansible, these services are opt-in: `enable_ceph_rgw`, `enable_manila`, `enable_manila_backend_cephfs_native`
-are all `false` by default [CODE: `kolla-ansible/ansible/group_vars/all/ceph-rgw.yml:2`,
-`kolla-ansible/ansible/group_vars/all/manila.yml:2`, `kolla-ansible/ansible/group_vars/all/manila.yml:5`].
+are all `false` by default [CODE 1].
+
+??? abstract "Sources of this section"
+
+    - **[CODE 1]** `kolla-ansible/ansible/group_vars/all/ceph-rgw.yml:2`, `kolla-ansible/ansible/group_vars/all/manila.yml:2`, `kolla-ansible/ansible/group_vars/all/manila.yml:5`
 
 ## Why start time matters
 
@@ -70,7 +73,10 @@ A platform team serves four models to several teams.
 3. At start, a small script copies the model from the bucket to the volume if it is missing, then checks the sums.
 4. The inference server reads from `/srv/models` ([Serve a model](serve-a-model.md)).
 
-Measuring the start time on your storage is [NOT AVAILABLE: no maintainer lab; community feedback welcome].
+> [!IMPORTANT]
+> **Not tested here** [NOT AVAILABLE: no maintainer lab]. Measuring the start time on your storage has not been done
+> by the maintainers.
+> Reports from the community are welcome: [Contribute](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
 
 ## Common mistakes
 
@@ -94,4 +100,4 @@ Measuring the start time on your storage is [NOT AVAILABLE: no maintainer lab; c
 
 ## Go further
 
-- Next page: [Train across servers](train-across-servers.md).
+- Next page: [Size an inference platform](size-a-platform.md).

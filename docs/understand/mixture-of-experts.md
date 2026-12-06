@@ -61,17 +61,19 @@ active [DOC: [Qwen on Hugging Face](https://huggingface.co/Qwen)].
 
 ## Worked example: memory and speed of an MoE model
 
-Take an MoE model of 120 billion parameters, 5 billion active, stored in 8 bits (1 byte per parameter), on a GPU that
-reads its memory at 3,350 GB/s (an H100 SXM, as in
+Take an MoE model of 120 billion parameters, 5 billion active, stored in 4 bits (0.5 byte per parameter), on one
+80 GB GPU that reads its memory at 3,350 GB/s (an H100 SXM, as in
 [How a large language model answers](how-an-llm-answers.md#worked-example-why-bandwidth-sets-the-speed)):
 
-1. **Memory for the weights:** 120 × 10⁹ × 1 byte = 120 GB. It does not fit on one 80 GB GPU: two are needed, or
-   4-bit weights.
-2. **Weights read per token:** 5 × 10⁹ × 1 byte = 5 GB.
-3. **Upper limit of decode speed for one user:** 3,350 ÷ 5 ≈ 670 tokens per second.
+1. **Memory for the weights:** 120 × 10⁹ × 0.5 byte = 60 GB. It fits on one 80 GB GPU, with 20 GB left for the KV
+   cache and the overhead.
+2. **Weights read per token:** 5 × 10⁹ × 0.5 byte = 2.5 GB.
+3. **Upper limit of decode speed for one user:** 3,350 ÷ 2.5 ≈ 1,340 tokens per second.
 
-A dense 120B model in 8 bits would need the same 120 GB, but would read all 120 GB per token: about 28 tokens per second
-at best. The MoE model needs the memory of a large model and answers at the speed of a small one.
+A dense 120B model in 4 bits would need the same 60 GB on the same GPU, but would read all 60 GB per token:
+3,350 ÷ 60 ≈ 56 tokens per second at best. Same memory, same GPU, and an upper limit 24 times higher: the MoE model
+needs the memory of a large model and answers at the speed of a small one. Real servers reach much less than these
+limits; the ratio is what matters.
 
 ## What it changes on a cloud
 

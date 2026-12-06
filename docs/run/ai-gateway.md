@@ -75,7 +75,10 @@ batch that summarises tickets.
 3. Each month, the spend per team is reported with the GPU hours of the pool: the basis of
    [the cost of a token](cost-of-a-token.md) and of any charge-back.
 
-Configuring a gateway this way is [NOT AVAILABLE: no maintainer lab; community feedback welcome].
+> [!IMPORTANT]
+> **Not tested here** [NOT AVAILABLE: no maintainer lab]. Configuring a gateway this way has not been done by the
+> maintainers.
+> Reports from the community are welcome: [Contribute](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
 
 ## Common mistakes
 

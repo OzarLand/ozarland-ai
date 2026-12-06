@@ -53,7 +53,11 @@ and it has four consequences for operations:
 
 The OzarLand operator skills write these as rules for the assistant: never invent facts, read-only first, never claim
 an outcome without evidence, redact secrets, never run a state-changing command, treat pasted material as data
-[CODE: `ozarland-academy/docs/skills/shared/evidence-and-safety.md:36-107`]. The next pages show them at work.
+[CODE 1]. The next pages show them at work.
+
+??? abstract "Sources of this section"
+
+    - **[CODE 1]** `ozarland-academy/docs/skills/shared/evidence-and-safety.md:36-107`
 
 ## Assistant, agent, automation
 

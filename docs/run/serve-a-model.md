@@ -92,7 +92,10 @@ Two choices in this example are deliberate:
   GPU with room for the KV cache. It is a *thinking* model by default, so expect longer answers than its size suggests
   ([Models that think](../understand/models-that-think.md)).
 
-Running this exact sequence is [NOT AVAILABLE: no maintainer lab; community feedback welcome].
+> [!IMPORTANT]
+> **Not tested here** [NOT AVAILABLE: no maintainer lab]. Running this exact sequence has not been done by the
+> maintainers.
+> Reports from the community are welcome: [Contribute](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
 
 ## Exposing it safely
 
@@ -125,4 +128,4 @@ Running this exact sequence is [NOT AVAILABLE: no maintainer lab; community feed
 
 ## Go further
 
-- Next page: [Size an inference platform](size-a-platform.md).
+- Next page: [Store models and data](store-models-and-data.md).

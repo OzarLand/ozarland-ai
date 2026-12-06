@@ -25,7 +25,7 @@ explain each answer.
 | 3 | Is it good enough on our own tasks? | Results on a fixed list of real tasks | A public ranking only | [For decision makers](index.md#a-pilot-in-practice) |
 | 4 | How many requests arrive at the same moment at the peak? | A figure measured in a pilot | The number of employees | [Size an inference platform](../run/size-a-platform.md) |
 | 5 | How many GPUs, and how many of them are spare? | A count per kind of GPU, with at least one spare copy of the service | No spare | [Size an inference platform](../run/size-a-platform.md#pass-3-replicas-and-spare) |
-| 6 | Can our rooms power and cool them? | A written yes from the data centre | "We will check after the order" | [Three GPU generations](../hardware/gpu-generations.md) |
+| 6 | Can our rooms power and cool them? | A written yes from the data centre | "We will check after the order" | [Four GPUs, three generations](../hardware/gpu-generations.md) |
 | 7 | How busy will the GPUs be, and what is our break-even? | Utilisation measured hour by hour, compared with the break-even | 100 % assumed | [The business case on one page](business-case.md) |
 | 8 | Who runs it at night, and what happens during maintenance? | An on-call team, and a plan where users barely notice a restart | "The GPUs never stop" | [Operate it](../run/operate-it.md) |
 | 9 | What do we record, and where does the data stay? | Who used which model version and when; data and logs on our servers | No records, or prompts kept without a rule | [Private and sovereign AI](private-and-sovereign-ai.md) |

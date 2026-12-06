@@ -17,8 +17,11 @@ Guidance for Claude Code sessions working in this repository.
   to him in French, in simple words.
 - The site teaches: one idea per page, the page parts of `docs/start/how-to-learn.md`, three "Check yourself"
   questions with folded answers (`??? question`).
-- Evidence labels: [CODE] with a `repository/path:line` citation in a tree of `docs/reference/sources.md`, [DOC] with a
-  link to the vendor or project page, [NOT AVAILABLE] with what is missing. Background carries no label.
+- Evidence labels: [CODE n] in the text (numbered per page), with its `repository/path:line` citation, in a tree of
+  `docs/reference/sources.md`, in a folded `??? abstract "Sources of this section"` block at the end of the section;
+  [DOC] with a link to the vendor or project page; [NOT AVAILABLE] with what is missing. Background carries no label.
+- A step the maintainers did not run goes in a `> [!IMPORTANT]` box that starts with `**Not tested here**
+  [NOT AVAILABLE: no maintainer lab].` and ends with the link to CONTRIBUTING.md.
 - No lab runs by the maintainers: what needs a test is said plainly and left to the community.
 - OpenStack content reads 2026.1 (Nova 33.0.2, Kolla-Ansible 22.2.0) unless a page says otherwise.
 

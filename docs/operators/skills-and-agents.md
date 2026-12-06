@@ -27,7 +27,7 @@ matches; this is background on the Agent Skills format
 [DOC: [Agent Skills overview](https://docs.anthropic.com/en/docs/agents-and-tools/agent-skills/overview)].
 
 The OzarLand skills use this open format, and their reference files are plain Markdown that people can read without
-any model [CODE: `ozarland-academy/docs/skills/index.md:13-17`, `ozarland-academy/docs/skills/index.md:349-353`].
+any model [CODE 1].
 
 ```mermaid
 flowchart TB
@@ -37,6 +37,10 @@ flowchart TB
     R --> ANS["Answer that follows the method:<br/>checks first, status of each procedure,<br/>who decides"]
     A -->|"no match"| G["Ordinary answer"]
 ```
+
+??? abstract "Sources of this section"
+
+    - **[CODE 1]** `ozarland-academy/docs/skills/index.md:13-17`, `ozarland-academy/docs/skills/index.md:349-353`
 
 ## The nine skills
 
@@ -52,38 +56,56 @@ flowchart TB
 | `openstack-vm-troubleshooting` | Diagnose one instance, volume or port |
 | `openstack-kolla-ansible-operations` | Run and check `kolla-ansible` commands, read a failed run |
 
-[CODE: `ozarland-academy/docs/skills/index.md:103-113`]. In Claude Code they install as one plugin
-[CODE: `ozarland-academy/docs/skills/index.md:62-63`]:
+[CODE 2]. In Claude Code they install as one plugin
+[CODE 3]:
 
 ```text
 /plugin marketplace add OzarLand/ozarland-academy
 /plugin install openstack-operations@openstack-operator-skills
 ```
 
+??? abstract "Sources of this section"
+
+    - **[CODE 2]** `ozarland-academy/docs/skills/index.md:103-113`
+    - **[CODE 3]** `ozarland-academy/docs/skills/index.md:62-63`
+
 ## How they were evaluated
 
 Scenarios written from field cases were answered by a model with and without the skills, then graded by another
 model against a rubric. On 24 scenarios: mean score 0.68 without, 0.97 with; answers with a critical error 3 without,
 0 with; the right skill loaded 24 times out of 24
-[CODE: `ozarland-academy/docs/skills/index.md:357-367`]. The page itself warns that grading by a model gives a
+[CODE 4]. The page itself warns that grading by a model gives a
 direction more than an exact effect size, and that the runs measure reasoning, not whether a procedure works on
-OpenStack [CODE: `ozarland-academy/docs/skills/index.md:381-383`].
+OpenStack [CODE 5].
+
+??? abstract "Sources of this section"
+
+    - **[CODE 4]** `ozarland-academy/docs/skills/index.md:357-367`
+    - **[CODE 5]** `ozarland-academy/docs/skills/index.md:381-383`
 
 ## What the validation status says
 
 Each procedure in the skills carries a tag, such as `[LAB-VALIDATED: VM-NET-04]`, and the assistant must say it when
 it recommends the procedure. At commit `21f28db`: **0 of 352** items production-validated, 163 lab-validated, 189 not
-validated yet [CODE: `ozarland-academy/docs/skills/index.md:184-192`, `ozarland-academy/docs/skills/index.md:221`].
+validated yet [CODE 6].
 Lab-validated means it ran on a lab, by an automated agent, for the steps recorded; it is not a guarantee for your
 platform.
+
+??? abstract "Sources of this section"
+
+    - **[CODE 6]** `ozarland-academy/docs/skills/index.md:184-192`, `ozarland-academy/docs/skills/index.md:221`
 
 ## Agents
 
 An **agent** is an assistant that can use tools in a loop: read a file, run a command, read the result, decide the
 next step. The skills keep their rules when tools are available: never run a state-changing command, run read-only
 commands only when the user asks, and say which ones ran
-[CODE: `ozarland-academy/docs/skills/shared/evidence-and-safety.md:96-101`]. The [Safety rules](safety-rules.md) page
+[CODE 7]. The [Safety rules](safety-rules.md) page
 turns this into a setup for your team.
+
+??? abstract "Sources of this section"
+
+    - **[CODE 7]** `ozarland-academy/docs/skills/shared/evidence-and-safety.md:96-101`
 
 ## Worked example: the same question, two answers
 
@@ -92,7 +114,11 @@ turns this into a setup for your team.
 - **Without the skill**, a typical answer gives sensible checks but assumes the node crashed.
 - **With `openstack-incident-analysis`**, the answer starts from what the alert does not say: whether rabbit-03 left
   the cluster or the cluster is partitioned, because the runbook is only safe for the first case
-  [CODE: `ozarland-academy/docs/skills/index.md:174-177`].
+  [CODE 8].
+
+??? abstract "Sources of this section"
+
+    - **[CODE 8]** `ozarland-academy/docs/skills/index.md:174-177`
 
 ## Common mistakes
 
@@ -118,4 +144,4 @@ turns this into a setup for your team.
 ## Go further
 
 - [Operator skills](https://academy.ozarland.com/skills/) on OzarLand Academy.
-- Next page: [Tools for agents: MCP](tools-for-agents-mcp.md).
+- Next page: [Safety rules](safety-rules.md).

@@ -42,13 +42,20 @@ in degrees, question by question.
 
 ## Why companies bring AI home
 
-Two surveys of 2026 give the trend. VMware's Private Cloud Outlook 2026, from 1,800 IT decision-makers, finds that
-56 % run or plan to run AI inference on private cloud, that public cloud use for these workloads fell from 56 % to 41 %
-in a year, and that data protection and privacy (37 %) and security and control (36 %) are the main new requirements
-of AI [DOC: [VMware Private Cloud Outlook 2026](https://www.vmware.com/docs/private-cloud-outlook-2026)]. A Digital
-Realty survey of 2,131 IT decision-makers finds that half host their AI models in private clouds, that 32 % treat
-sovereign AI as a requirement and 54 % are exploring it, and that 40 % cite a lack of specialised infrastructure as a
-main barrier [DOC: [Virtualization Review on the Digital Realty survey](https://virtualizationreview.com/articles/2026/09/29/ai-infrastructure-tops-enterprise-ai-challenges-survey-finds.aspx)].
+Two surveys of 2026 give the trend.
+
+| Survey | Who answered | What it finds |
+|---|---|---|
+| VMware Private Cloud Outlook 2026 | 1,800 IT decision-makers | 56 % run or plan to run AI inference on private cloud |
+| | | Public cloud use for these workloads fell from 56 % to 41 % in a year |
+| | | Main new requirements of AI: data protection and privacy (37 %), security and control (36 %) |
+| Digital Realty | 2,131 IT decision-makers | Half host their AI models in private clouds |
+| | | 32 % treat sovereign AI as a requirement, 54 % are exploring it |
+| | | 40 % cite a lack of specialised infrastructure as a main barrier |
+
+Sources: [DOC: [VMware Private Cloud Outlook 2026](https://www.vmware.com/docs/private-cloud-outlook-2026)],
+[DOC: [Virtualization Review on the Digital Realty survey](https://virtualizationreview.com/articles/2026/09/29/ai-infrastructure-tops-enterprise-ai-challenges-survey-finds.aspx)].
+These are answers to surveys, as their authors publish them, not measurements of the market.
 
 The OpenInfra community, which develops OpenStack, has a Digital Sovereignty working group that started discussions
 on sovereign AI in 2026 [DOC: [OpenInfra newsletter, September 2026](https://openinfra.org/blog/openinfra-newsletter-september-2026/)].
@@ -68,26 +75,32 @@ on sovereign AI in 2026 [DOC: [OpenInfra newsletter, September 2026](https://ope
 - **The largest closed models.** Models that are only offered as a hosted service cannot run on your cloud. Check that
   an open-weight model is good enough for your tasks, in a pilot.
 - **Skills.** GPUs, drivers, inference servers and models are a new layer to run, with its own on-call.
-- **Supply, power and cooling.** Recent GPUs draw up to 1,400 W each ([Three GPU generations](../hardware/gpu-generations.md)).
+- **Supply, power and cooling.** Recent GPUs draw up to 1,400 W each ([Four GPUs, three generations](../hardware/gpu-generations.md)).
 - **Users.** A private platform is cheap per token only when it is busy ([The cost of a token](../run/cost-of-a-token.md)).
 
 ## A reference architecture
 
 ```mermaid
 flowchart TB
-    U["Users and applications<br/>(signed in through the company's identity provider)"] --> GW["AI gateway<br/>keys per team, quotas, budgets, logs"]
-    GW --> INF["Inference: vLLM, llm-d<br/>on GPU instances or Kubernetes workers"]
-    GW --> RAG["RAG: embedding model,<br/>vector index of your documents"]
-    AG["Agents"] --> MCP["MCP servers<br/>read-only tools"]
-    MCP --> OS
-    INF --> OS["OpenStack: Nova (GPUs), Neutron,<br/>Cinder, Swift or Ceph (models, data), Keystone (projects)"]
+    U["Your users and applications<br/>signed in with the company's accounts"] --> GW["Front door<br/>who may ask, how much, and a record of it"]
+    GW --> INF["The models<br/>answer on your GPUs"]
+    GW --> RAG["Your documents<br/>searched to ground the answers"]
+    AG["AI agents"] --> T["Tools, read-only"]
+    T --> OS
+    INF --> OS["Your OpenStack cloud<br/>GPUs, network, storage, separation between teams"]
     RAG --> OS
 ```
 
-Read it from the top: users never reach a model server directly; the gateway knows who asks
-([An AI gateway for many teams](../run/ai-gateway.md)); inference runs on GPUs Nova hands out
-([Serve a model](../run/serve-a-model.md), [Distributed inference](../run/distributed-inference.md)); agents get tools
-only through read-only MCP servers ([Tools for agents: MCP](../operators/tools-for-agents-mcp.md)).
+Read it from the top: users never reach a model directly; the front door knows who asks; the models run on GPUs your
+cloud hands out; agents get tools that can only read.
+
+| In the picture | What it is called | Where the site explains it |
+|---|---|---|
+| Front door | An AI gateway: keys per team, quotas, budgets, logs | [An AI gateway for many teams](../run/ai-gateway.md) |
+| The models | Inference servers (vLLM, llm-d) on GPU instances or Kubernetes workers | [Serve a model](../run/serve-a-model.md), [Distributed inference](../run/distributed-inference.md) |
+| Your documents | RAG: an embedding model and a vector index | [Ask your own runbooks](../operators/ask-your-runbooks.md) |
+| Tools, read-only | MCP servers with a read-only role | [Tools for agents: MCP](../operators/tools-for-agents-mcp.md) |
+| Your OpenStack cloud | Nova (GPUs), Neutron, Cinder, Swift or Ceph (models, data), Keystone (projects) | [GPUs in OpenStack](../gpus/index.md) |
 
 ## Regulation: what the infrastructure must keep
 

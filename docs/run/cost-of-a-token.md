@@ -71,7 +71,7 @@ and add what the price list does not show: where the data goes, and who controls
   quality holds.
 - **Thinking.** Turning it off where it does not help divides the tokens per answer.
 - **Life of the servers.** Four years is an assumption; a new GPU generation may make an older one uneconomic sooner
-  ([Three GPU generations](../hardware/gpu-generations.md)).
+  ([Four GPUs, three generations](../hardware/gpu-generations.md)).
 
 ## Common mistakes
 

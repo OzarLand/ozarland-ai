@@ -25,7 +25,11 @@ Version read: Nova `33.0.2` ([Sources](../reference/sources.md)).
 | PCI passthrough | `[pci] device_spec` and `[pci] alias` | A PCI device (a whole GPU, or a virtual function) | `CUSTOM_PCI_<vendor>_<product>` or a chosen class, when PCI tracking in Placement is on |
 | Mediated devices (mdev) | `[devices] enabled_mdev_types` | A mediated device created from a GPU | `VGPU`, or a `CUSTOM_` class per type |
 
-[CODE: `nova/nova/conf/pci.py:24`, `nova/nova/conf/pci.py:178`, `nova/nova/conf/devices.py:20`, `nova/nova/conf/devices.py:97-106`]
+[CODE 1]
+
+??? abstract "Sources of this section"
+
+    - **[CODE 1]** `nova/nova/conf/pci.py:24`, `nova/nova/conf/pci.py:178`, `nova/nova/conf/devices.py:20`, `nova/nova/conf/devices.py:97-106`
 
 ## The four ways, as Nova sees them
 
@@ -57,9 +61,10 @@ Dotted arrows: MIG is prepared on the host, under either vGPU way; Nova never se
 ## How to tell which way a host uses
 
 Nova's documentation gives the sign: after installing the NVIDIA driver, if no mdev is visible but virtual functions
-are present under a path like `/sys/bus/pci/devices/0000:25:00.4/nvidia`, the **kernel variant driver** is in use, most
+are present under a path like `/sys/bus/pci/devices/0000:25:00.4/nvidia`, the **kernel variant driver** (a
+vendor-specific version of the kernel's `vfio-pci` driver, which exposes each vGPU as a virtual function) is in use, most
 likely on Ubuntu Noble or RHEL 10; the host is then configured through PCI passthrough
-[CODE: `nova/doc/source/admin/virtual-gpu.rst:400-410`]. NVIDIA calls this the vendor-specific VFIO framework
+[CODE 2]. NVIDIA calls this the vendor-specific VFIO framework
 [DOC: [NVIDIA vGPU known issue](https://docs.nvidia.com/vgpu/latest/known-issues/bug-3856353-vendor-specific-vfio-vgpus-do-not-support-console-vnc.html)].
 
 Read-only checks on a compute node:
@@ -73,7 +78,12 @@ lspci -nnk -d 10de:
 ```
 
 `10de` is NVIDIA's PCI vendor ID. The first command is the one Nova's documentation uses to discover vGPU types
-[CODE: `nova/doc/source/admin/virtual-gpu.rst:219-241`].
+[CODE 3].
+
+??? abstract "Sources of this section"
+
+    - **[CODE 2]** `nova/doc/source/admin/virtual-gpu.rst:400-410`
+    - **[CODE 3]** `nova/doc/source/admin/virtual-gpu.rst:219-241`
 
 ## Why it matters
 

@@ -24,11 +24,11 @@ tags: [agents, mcp, tools, security, operations]
 MCP is an open protocol between AI applications and the systems they use. It names three roles: **hosts**, the AI
 applications; **clients**, the connectors inside a host; and **servers**, the services that offer context and
 capabilities. A server offers **tools** (functions the model can call), **resources** (data to read) and **prompts**
-(templates for users). Messages are JSON-RPC 2.0, and since the `2026-07-28` version each request is self-contained:
-the protocol is stateless [DOC: [MCP specification 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28)].
-
-MCP was given to the Agentic AI Foundation, under the Linux Foundation, in December 2025
+(templates for users) [DOC: [MCP specification 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28)].
+It is an open standard, governed by a foundation under the Linux Foundation since December 2025, not the product of
+one vendor
 [DOC: [Agentic AI Foundation, MCP update of July 2026](https://aaif.io/blog/mcp-graduates-to-enterprise-infrastructure-stateless-architecture-formal-governance-and-security)].
+For an operator, one word of this matters most: **tools**. Each tool is something the model can do on your systems.
 
 ```mermaid
 flowchart TB
@@ -60,7 +60,8 @@ that a mistake or a manipulation of the model cannot turn into a change, whateve
 
 ## Authorization: tokens for this server, scopes as small as possible
 
-For MCP over HTTP, the specification has an authorization framework based on OAuth. Its security best practices state
+When an MCP server is reached over the network, the specification says how users and applications prove who they
+are, with access tokens as on any web API. Its security best practices state
 that MCP servers "MUST NOT accept any tokens that were not explicitly issued for the MCP server": passing a user's
 token through to another API is forbidden. They recommend a minimal initial set of scopes, raised step by step when a
 privileged operation is first attempted, and warn against wildcard scopes such as `admin:*`
@@ -92,7 +93,10 @@ A team wants its assistant to answer "why are these VMs in ERROR?" with facts, n
 4. **Changes:** the assistant proposes the fix and its safety case; a person runs it
    ([Safety rules](safety-rules.md)).
 
-Building or running such a server is [NOT AVAILABLE: no maintainer lab; community feedback welcome].
+> [!IMPORTANT]
+> **Not tested here** [NOT AVAILABLE: no maintainer lab]. Building or running such a server has not been done by the
+> maintainers.
+> Reports from the community are welcome: [Contribute](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
 
 ## Common mistakes
 
