@@ -29,6 +29,23 @@ equivalent of CUDA is ROCm.
 | Framework | PyTorch and similar: run the model's maths | Inside the container |
 | Serving software | Loads the model, batches requests, exposes an API | Inside the container |
 
+```mermaid
+flowchart TB
+    APP["Serving software (vLLM...)"] --> FW["Framework (PyTorch...)"]
+    FW --> CUDA["CUDA runtime and libraries"]
+    CUDA --> TK["Container toolkit"]
+    TK --> GD["Guest driver"]
+    GD --> VG["GPU or vGPU seen by the VM"]
+    VG --> HD["Host driver or vGPU manager"]
+    HD --> HW["Physical GPU"]
+    classDef guest fill:#e2effb,stroke:#1f3a6b,color:#152a50
+    classDef host fill:#f3e3c3,stroke:#6b4220,color:#152a50
+    class APP,FW,CUDA,TK,GD guest
+    class HD,HW host
+```
+
+Blue layers live in the guest (your users' side), beige layers on the compute node (your side).
+
 ## Who installs what
 
 | | Passthrough | vGPU |
@@ -51,6 +68,20 @@ Each layer accepts a range of versions of the layer below:
 
 The safe habit is to fix one driver version per GPU host image, publish guest images that match it, and upgrade both
 on purpose.
+
+## Reading `nvidia-smi`
+
+`nvidia-smi` is the first command to run inside a GPU instance. Its summary table answers four questions:
+
+| Column | Question it answers |
+|---|---|
+| Driver Version and CUDA Version (top line) | Which driver is installed, and the newest CUDA version that driver supports |
+| Name and Bus-Id | Which GPU the VM got, and where it sits on the VM's PCI bus |
+| Memory-Usage | How much GPU memory is used: an inference server reserves most of it at start, by design |
+| GPU-Util | The share of time the GPU was busy: a first, rough sign of how loaded it is |
+
+The processes table at the bottom lists the programs using the GPU. In a VM with vGPU, the name is the vGPU type,
+not the physical card. The deeper metrics for monitoring are in [Operate it](../run/operate-it.md).
 
 ## Common mistakes
 

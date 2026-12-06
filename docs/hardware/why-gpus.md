@@ -37,6 +37,22 @@ time.
 A CPU is a few experts who can each solve any problem. A GPU is a stadium of people who each add two numbers when told
 to: useless for a complex task, unbeatable for a billion additions.
 
+```mermaid
+flowchart LR
+    subgraph CPU["CPU: a few powerful cores"]
+        C1["Core"]
+        C2["Core"]
+        C3["Core"]
+        RAM[("Server RAM<br/>large, slower")]
+    end
+    subgraph GPU["GPU: thousands of simple cores"]
+        G1["Thousands of cores<br/>same instruction,<br/>many numbers"]
+        TC["Tensor cores<br/>matrix multiply"]
+        HBM[("HBM<br/>small, very fast")]
+    end
+    CPU <-->|"PCIe"| GPU
+```
+
 ## Tensor cores and low precision
 
 Recent GPUs add **tensor cores**: units built only for multiplying small matrices, much faster than the general
@@ -66,6 +82,27 @@ Taking one common data-centre GPU as an example, the NVIDIA H100 SXM is given wi
 
 The compute figures (in TFLOPS) are also on the sheet, often for sparse low-precision maths that real models rarely
 reach. Compare GPUs on the same precision, and look at memory first.
+
+## Waiting for compute or waiting for memory
+
+Every operation on a GPU needs two things: numbers brought from memory, and arithmetic on them. Which one runs out
+first decides what limits the work:
+
+| Work | Arithmetic per number read | Limited by | Example |
+|---|---|---|---|
+| Decode for a few users | Low: each weight read is used for one or a few tokens | **Memory bandwidth** | A chat assistant at night |
+| Decode for a large batch | Higher: each weight read serves many requests | Moves towards compute | The same assistant at 10:00 |
+| Prefill of a long prompt | High: all tokens of the prompt in one pass | **Compute** | Summarising a 50-page document |
+| Training | High | **Compute**, then the links between GPUs | Fine-tuning a model |
+
+This is why two GPUs with the same compute figures can serve chat very differently, and why batching (many users in
+one pass) is the main lever of a serving platform: it turns memory-bound work into compute-bound work.
+
+## Power and cooling
+
+A GPU server is not an ordinary compute node. With eight GPUs of up to 700 W each, the GPUs alone draw several
+kilowatts, before the CPUs, memory and fans. Racks, power feeds and cooling are often the first limit of a GPU
+project, long before the budget for the cards: check with the data centre before you order.
 
 ## Common mistakes
 

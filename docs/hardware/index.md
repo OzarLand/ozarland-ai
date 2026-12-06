@@ -6,6 +6,8 @@ tags: [gpu, hardware, learning-path]
 
 # 2. The hardware
 
+<figure class="oz-scene"><img src="../assets/images/scenes/workshop-banner.webp" width="1400" height="350" alt="A workshop terrace with brass cabinets, gauges and tools, open on the sea."><figcaption>The workshop: brass machines and their cabinets, where the hardware is explained.</figcaption></figure>
+
 Most questions about hosting AI come down to two numbers: how much GPU memory a model needs, and how fast data moves to
 and between GPUs. This step teaches how to work them out, then how a GPU is shared and what software runs on it.
 

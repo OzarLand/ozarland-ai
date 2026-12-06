@@ -29,6 +29,21 @@ tags: [gpu, passthrough, vgpu, mig, time-slicing]
 There is also **time-slicing in containers**: several containers share one GPU that is already inside a server or a VM,
 with no isolation at all. It is a Kubernetes setting, not a way to give a GPU to VMs ([step 4](../run/index.md)).
 
+```mermaid
+flowchart TB
+    subgraph P["Passthrough"]
+        PG["Physical GPU"] --> PV["VM 1"]
+    end
+    subgraph T["Time-sliced vGPU"]
+        TG["Physical GPU<br/>memory split, cores in turns"] --> TV1["VM 1"] & TV2["VM 2"] & TV3["VM 3"]
+    end
+    subgraph M["MIG-backed vGPU"]
+        MG["Physical GPU"] --> MI1["MIG instance"] & MI2["MIG instance"]
+        MI1 --> MV1["VM 1"]
+        MI2 --> MV2["VM 2"]
+    end
+```
+
 ## Passthrough
 
 The hypervisor hands the physical device to the VM through the IOMMU (the unit that lets a device read and write only
@@ -64,6 +79,20 @@ down another, which makes MIG the strongest way to share a GPU between tenants.
 | Many small users (notebooks, small models) and live migration | vGPU |
 | Several tenants on one GPU with strict isolation | MIG-backed vGPU |
 | Several containers of one team inside one VM | Passthrough or vGPU to the VM, then time-slicing in Kubernetes |
+
+## What each tenant can feel
+
+Sharing is not only a question of memory. What a tenant notices depends on the way:
+
+| Effect | Passthrough | Time-sliced vGPU | MIG-backed vGPU |
+|---|---|---|---|
+| A neighbour runs a heavy job | Nothing | Slower: the cores are shared in turns | Nothing: cores and memory bandwidth are separate |
+| A neighbour's job crashes the GPU | No neighbour | The vendor's software isolates the VMs; check its release notes for your GPU | Contained in its instance |
+| Memory available | The whole GPU | The share fixed by the vGPU type | The size of the MIG instance |
+| Maintenance of the host | The VM restarts | Live migration possible, under conditions ([Lifecycle](../gpus/lifecycle.md)) | Same as vGPU |
+
+A common pattern follows: whole GPUs for the platforms that serve many users through one service, vGPUs for people
+who each need a small GPU of their own (notebooks, experiments, teaching).
 
 ## Common mistakes
 

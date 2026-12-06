@@ -37,6 +37,18 @@ Rule 3 follows skill rule 11, rule 6 follows rule 6, rule 7 follows rule 13
 `ozarland-academy/docs/skills/shared/evidence-and-safety.md:72-79`,
 `ozarland-academy/docs/skills/shared/evidence-and-safety.md:96-101`].
 
+```mermaid
+flowchart TB
+    Q["Question or alert"] --> RO["Read-only checks first"]
+    RO --> F["Facts and gaps, kept apart"]
+    F --> P["Proposed step with its safety case:<br/>blast radius, stop conditions, way back"]
+    P --> K{"State-changing?"}
+    K -->|no| RUN1["Run when asked, and list it"]
+    K -->|yes| H{"Named owner decides"}
+    H -->|"no, or not yet"| RO
+    H -->|yes| RUN2["The person runs it, then verifies"]
+```
+
 ## Setting up an agent
 
 If an agent gets tools, the safety comes from **what the tools allow**, not from what the agent promises.

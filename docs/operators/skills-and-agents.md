@@ -29,6 +29,15 @@ matches; this is background on the Agent Skills format
 The OzarLand skills use this open format, and their reference files are plain Markdown that people can read without
 any model [CODE: `ozarland-academy/docs/skills/index.md:13-17`, `ozarland-academy/docs/skills/index.md:349-353`].
 
+```mermaid
+flowchart LR
+    U["Your question"] --> A["Assistant reads the<br/>skills' descriptions"]
+    A -->|"matches"| S["Loads SKILL.md"]
+    S -->|"when needed"| R["Reads its reference files"]
+    R --> ANS["Answer that follows the method:<br/>checks first, status of each procedure,<br/>who decides"]
+    A -->|"no match"| G["Ordinary answer"]
+```
+
 ## The nine skills
 
 | Skill | Ask it when you need to |

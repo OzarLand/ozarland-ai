@@ -4,6 +4,7 @@
  *
  *   1. DOC evidence chip      [DOC]: stated by the vendor's or the project's documentation
  *   2. Learning blocks        "In one minute", "Check yourself"
+ *   3. Art direction          the book of ozarland.com: leather, parchment, corners, scenes
  */
 
 /* --------------------------------------------------------- 1. DOC chip */
@@ -33,4 +34,185 @@
 .md-typeset details.question,
 .md-typeset details.success {
   margin: 0.6em 0;
+}
+
+/* ------------------------------------------------ 3. Art direction of ozarland.com
+   The same book as https://ozarland.com/: a leather binding for the header and
+   the footer, a parchment page, brass and vine corners on the first summary of
+   a page, an ornamental divider between the sections, the painted scenes of
+   the island, and the closed book on its shelf above the footer. The images
+   are the ones of ozarland.com (site/assets/home) and of OzarLand Academy
+   (district banners). All of it is decoration: the text keeps its contrast
+   without any image. */
+
+/* Cover: leather, with a brass edge. */
+.md-header,
+.md-tabs {
+  background-image: url("../../assets/images/ornaments/leather-tile.webp");
+}
+
+.md-tabs {
+  border-bottom: 3px solid #c4904f;
+}
+
+/* Page: parchment, in the light scheme only (as on ozarland.com). */
+[data-md-color-scheme="default"] .md-main {
+  background-image: url("../../assets/images/ornaments/parchment-tile.webp");
+}
+
+/* Headings: the serif of the book. */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3 {
+  font-family: var(--portal-font-heading);
+}
+
+/* Between two sections: the ornamental divider of ozarland.com. */
+.md-typeset h2:not(:first-child)::before {
+  content: "";
+  display: block;
+  height: 2.2rem;
+  margin: 0.4rem 0 1rem;
+  background: url("../../assets/images/ornaments/divider.webp") center / min(100%, 36rem) auto no-repeat;
+}
+
+[data-md-color-scheme="slate"] .md-typeset h2:not(:first-child)::before {
+  filter: brightness(2.2);
+}
+
+/* The first summary of a page ("In one minute"): a plate with brass corners. */
+.md-content__inner > .admonition:first-of-type {
+  position: relative;
+  padding-bottom: 0.4rem;
+}
+
+.md-content__inner > .admonition:first-of-type::after {
+  content: "";
+  position: absolute;
+  right: 0.25rem;
+  bottom: 0.25rem;
+  width: 2.6rem;
+  height: 2.6rem;
+  background: url("../../assets/images/ornaments/corner.webp") 0 0 / contain no-repeat;
+  transform: rotate(180deg);
+  pointer-events: none;
+}
+
+/* Painted scenes. */
+.md-typeset figure.oz-scene {
+  margin: 1.2rem 0 1.6rem;
+  max-width: 100%;
+}
+
+.md-typeset figure.oz-scene img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #c4904f;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.4rem 1.2rem rgb(21 42 80 / 14%);
+}
+
+.md-typeset figure.oz-scene figcaption {
+  max-width: none;
+  margin-top: 0.5rem;
+  font-style: italic;
+  color: var(--portal-text-muted);
+}
+
+[data-md-color-scheme="slate"] .md-typeset figure.oz-scene img {
+  filter: brightness(0.88);
+}
+
+/* Home: a title page, the plate beside the great book. */
+.md-typeset .oz-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 1.4rem;
+  align-items: center;
+  margin: 0.4rem 0 1.6rem;
+}
+
+.md-typeset .oz-hero figure.oz-scene {
+  margin: 0;
+}
+
+.md-typeset .oz-plate {
+  position: relative;
+  background: var(--portal-surface);
+  border: 1px solid #c4904f;
+  border-radius: 0.5rem;
+  padding: 1.6rem 1.4rem 1.4rem 1.8rem;
+  box-shadow: 0 0.4rem 1.2rem rgb(21 42 80 / 12%);
+}
+
+.md-typeset .oz-plate::before,
+.md-typeset .oz-plate::after {
+  content: "";
+  position: absolute;
+  width: 3rem;
+  height: 3rem;
+  background: url("../../assets/images/ornaments/corner.webp") 0 0 / contain no-repeat;
+  pointer-events: none;
+}
+
+.md-typeset .oz-plate::before {
+  top: 0.25rem;
+  left: 0.25rem;
+}
+
+.md-typeset .oz-plate::after {
+  right: 0.25rem;
+  bottom: 0.25rem;
+  transform: rotate(180deg);
+}
+
+.md-typeset .oz-plate p:first-child {
+  margin-top: 0;
+}
+
+.md-typeset .oz-tagline {
+  font-family: var(--portal-font-heading);
+  font-size: 1rem;
+  font-style: italic;
+  font-weight: 600;
+  color: #6b4220;
+}
+
+[data-md-color-scheme="slate"] .md-typeset .oz-tagline {
+  color: #d9a865;
+}
+
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .oz-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .md-typeset .oz-hero figure.oz-scene {
+    order: -1;
+  }
+}
+
+/* Colophon: the closed book on its shelf, above the back cover. */
+.md-footer::before {
+  content: "";
+  position: static;
+  display: block;
+  -webkit-mask: none;
+  mask: none;
+  background-color: transparent;
+  height: clamp(6rem, 14vw, 13rem);
+  border-top: 3px solid #c4904f;
+  background: url("../../assets/images/scenes/colophon.webp") center / cover no-repeat;
+}
+
+.md-footer-meta {
+  background-image: url("../../assets/images/ornaments/leather-tile.webp");
+}
+
+@media print {
+  .md-footer::before,
+  .md-typeset h2:not(:first-child)::before,
+  .md-typeset figure.oz-scene {
+    display: none;
+  }
 }

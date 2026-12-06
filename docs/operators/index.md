@@ -6,6 +6,8 @@ tags: [agents, skills, rag, operations, safety, learning-path]
 
 # 5. AI for operators
 
+<figure class="oz-scene"><img src="../assets/images/scenes/lighthouse-banner.webp" width="1400" height="350" alt="A lighthouse on a green cape above a calm sea, with banners on the terrace."><figcaption>The lighthouse, which guides the operators without steering their ships.</figcaption></figure>
+
 AI is also a tool for the people who run the cloud. This step shows where it helps, where it is dangerous, and how to
 keep a human in charge of every change.
 

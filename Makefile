@@ -20,10 +20,14 @@ export PYTHONPATH := $(CURDIR)/tools
 
 .PHONY: docs-deps docs-build docs-serve docs-clean
 
+# Needs the network: PyPI, then the pinned Mermaid bundle (not committed;
+# tools/site/fetch_vendor.py checks its digest, as in OzarLand Academy).
 docs-deps:
 	$(PYTHON) -m pip install --requirement requirements-docs.txt
+	$(PYTHON) tools/site/fetch_vendor.py
 
 docs-build:
+	$(PYTHON) tools/site/fetch_vendor.py
 	$(PYTHON) -m zensical build --clean --strict
 
 docs-serve:

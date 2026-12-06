@@ -76,6 +76,21 @@ A host must be emptied for a kernel update, a firmware update of the GPUs, or a 
    resize), one instance at a time, checking each one is `ACTIVE` and its GPU visible in the guest.
 5. **Check the host is empty**, do the work, then enable the service again.
 
+```mermaid
+flowchart TB
+    D["Disable nova-compute on the host"] --> C{"Free GPUs of the same kind<br/>elsewhere for every instance?"}
+    C -->|no| STOP["Stop: add capacity or<br/>agree a longer window"]
+    C -->|yes| O["Window agreed with the owners"]
+    O --> L{"For each instance:<br/>live migration possible?"}
+    L -->|"yes: vGPU mdev, versions met"| LM["Live-migrate"]
+    L -->|"no"| CM["Cold-migrate, or stop<br/>at a checkpoint"]
+    LM --> V["Check: ACTIVE, GPU visible in the guest"]
+    CM --> V
+    V --> E{"Host empty?"}
+    E -->|no| L
+    E -->|yes| W["Do the work, check the GPUs,<br/>enable the service"]
+```
+
 The OzarLand skill `openstack-maintenance-planning` covers maintenance campaigns, including GPU instances
 ([Skills](https://academy.ozarland.com/skills/)).
 

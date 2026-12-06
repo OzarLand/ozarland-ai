@@ -6,12 +6,21 @@ tags: [ai, llm, gpu, openstack, learning-path]
 
 # Learn AI, then run it on OpenStack
 
+<div class="oz-hero" markdown>
+<div class="oz-plate" markdown>
+
+<p class="oz-tagline">The island's library has a new wing: AI, from the machine up.</p>
+
 OzarLand AI is a learning path for people who run infrastructure. It starts from zero (what a model is, why it
 needs a GPU) and ends where an OpenStack operator works every day: giving GPUs to instances, serving models on a
 private cloud, and using AI assistants safely on production.
 
 It is a space of [OzarLand](https://ozarland.com/), next to [OzarLand Academy](https://academy.ozarland.com/), which
 teaches how to deploy and operate OpenStack itself.
+
+</div>
+<figure class="oz-scene"><img src="assets/images/scenes/hero-great-book.webp" width="1280" height="800" alt="A young explorer in a blue cape and boots stands beside a great open book on a lectern, in a sunny library open on the sea."></figure>
+</div>
 
 > [!NOTE]
 > **In one minute**
@@ -26,6 +35,8 @@ teaches how to deploy and operate OpenStack itself.
 >   feedback from the community is welcome.
 
 ## The learning path
+
+<figure class="oz-scene"><img src="assets/images/scenes/chapters-map.webp" width="1200" height="675" loading="lazy" alt="An open parchment book shows an island with a continuous dotted route connecting circular markers."><figcaption>Five steps across the island, from the first idea of a model to AI that helps the operators.</figcaption></figure>
 
 <div class="grid cards" markdown>
 
@@ -68,6 +79,8 @@ teaches how to deploy and operate OpenStack itself.
 
 ## Who it is for
 
+<figure class="oz-scene"><img src="assets/images/scenes/community-scriptorium.webp" width="1200" height="800" loading="lazy" alt="Six OzarLand characters, including Noor in a wheelchair with an abacus, work around a map-covered table in a bright library."></figure>
+
 - **Infrastructure and OpenStack engineers** who are asked to "host AI" and want to understand what they host.
 - **Newcomers to AI** who prefer to learn it from the machine up rather than from the application down.
 - **Architects** who must choose between sharing GPUs and dedicating them, between virtual machines and bare metal.
@@ -76,6 +89,8 @@ No mathematics is needed beyond multiplication: the numbers that matter for infr
 users per GPU) are worked out on the page.
 
 ## Where to start
+
+<figure class="oz-scene"><img src="assets/images/scenes/author-desk.webp" width="1200" height="800" loading="lazy" alt="An open blank book, quill, inkwell, brass lantern and rolled maps sit on a writing desk beside a sea-facing window."></figure>
 
 1. [How to learn with this site](start/how-to-learn.md): how the pages are built and two reading paths.
 2. [Conventions](start/conventions.md): the evidence labels and the versions the pages read.

@@ -36,6 +36,24 @@ Version read: Nova `33.0.2` ([Sources](../reference/sources.md)).
 | **vGPU as SR-IOV virtual function** | Vendor vGPU manager with a kernel variant driver; virtual functions, no mdev | A vGPU, vendor guest driver | PCI passthrough of the virtual function |
 | **MIG-backed vGPU** | MIG instances, then vGPUs on them, through either of the two above | A vGPU on one MIG instance | Same as the vGPU way the host uses |
 
+```mermaid
+flowchart TB
+    GPU["Physical GPU on the compute node"]
+    GPU -->|"bound to vfio-pci"| W1["Whole GPU"]
+    GPU -->|"vGPU manager, mdev"| W2["Mediated devices"]
+    GPU -->|"vGPU manager, kernel variant driver"| W3["SR-IOV virtual functions"]
+    GPU -.->|"MIG instances first"| MIG["MIG instances"]
+    MIG -.-> W2
+    MIG -.-> W3
+    W1 -->|"[pci] device_spec + alias"| PT["Nova: PCI passthrough"]
+    W3 -->|"[pci] device_spec + alias"| PT
+    W2 -->|"[devices] enabled_mdev_types"| MD["Nova: mediated devices"]
+    PT --> VM["Guest with its GPU or vGPU"]
+    MD --> VM
+```
+
+Dotted arrows: MIG is prepared on the host, under either vGPU way; Nova never sees it.
+
 ## How to tell which way a host uses
 
 Nova's documentation gives the sign: after installing the NVIDIA driver, if no mdev is visible but virtual functions

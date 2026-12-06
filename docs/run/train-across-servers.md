@@ -25,6 +25,20 @@ before the next step. Inside one server, that exchange goes over NVLink; between
 much slower ([Linking GPUs](../hardware/linking-gpus.md)). If the exchange takes longer than the computation, GPUs wait.
 This is background.
 
+```mermaid
+sequenceDiagram
+    participant A as Server A (8 GPUs)
+    participant B as Server B (8 GPUs)
+    loop every training step
+        Note over A,B: compute on their own share of the data
+        A->>B: exchange results (all-reduce)
+        B->>A: exchange results (all-reduce)
+        Note over A,B: same averaged update applied everywhere
+    end
+```
+
+The exchange (*all-reduce*) happens at every step: its duration is paid as many times as there are steps.
+
 ## Three ways to give a fast network
 
 | Way | What the instance gets | Gives up |
