@@ -1,24 +1,26 @@
 ---
 title: "5. AI for operators"
-description: "Step 5 of OzarLand AI, being written: what AI assistants can and cannot do on a production cloud, the OzarLand operator skills, safety rules, and asking your own runbooks."
-tags: [agents, skills, rag, operations, learning-path]
+description: "Step 5 of OzarLand AI: what AI assistants can and cannot do on a production cloud, the OzarLand operator skills, safety rules for assistants and agents, and asking your own runbooks with RAG."
+tags: [agents, skills, rag, operations, safety, learning-path]
 ---
 
 # 5. AI for operators
 
+AI is also a tool for the people who run the cloud. This step shows where it helps, where it is dangerous, and how to
+keep a human in charge of every change.
+
 > [!NOTE]
-> **Being written.** This page says what the step will hold.
+> **In one minute**
+>
+> - Assistants are good at **reading and explaining**; they are dangerous when they **act** on production.
+> - Skills give an assistant a **method**; credentials and tools decide what it **can do**.
+> - RAG lets a model answer from **your runbooks**, with citations; it finds text, it does not validate it.
 
-**In one minute.** AI is also a tool for the people who run the cloud. This step shows where it helps, where it is
-dangerous, and how to keep a human in charge of every change.
+| Page | What you will understand | Reading time |
+|---|---|---|
+| [What assistants can and cannot do](what-assistants-can-do.md) | Reading versus acting, confident mistakes, secrets, hidden instructions. | 8 min |
+| [Skills and agents](skills-and-agents.md) | The nine OzarLand operator skills, their evaluation and their validation status. | 10 min |
+| [Safety rules](safety-rules.md) | Seven rules for a team, and how to set up an agent. | 8 min |
+| [Ask your own runbooks](ask-your-runbooks.md) | RAG step by step, and what keeps answers honest. | 10 min |
 
-## What this step will hold
-
-| Page | What you will understand |
-|---|---|
-| What assistants can and cannot do | Reading logs and explaining errors versus acting on production. |
-| Skills and agents | The [OpenStack operator skills](https://academy.ozarland.com/skills/) published by the academy, and how they are evaluated. |
-| Safety rules | Read-only first, change review, no destructive command without a human. |
-| Ask your own runbooks | Retrieval over your runbooks (RAG), explained step by step. |
-
-**Previous step:** [4. Run AI on OpenStack](../run/index.md).
+**Previous step:** [4. Run AI on OpenStack](../run/index.md). Back to the [start](../index.md).

@@ -15,6 +15,7 @@ a page named next to it. The list grows with the steps.
 |---|---|---|---|
 | `nova` | openstack/nova | `33.0.2` | Step 3 (OpenStack 2026.1) |
 | `kolla-ansible` | openstack/kolla-ansible | `22.2.0` | Steps 3 and 4 (OpenStack 2026.1) |
+| `ozarland-academy` | OzarLand/ozarland-academy | commit `21f28db` | Step 5 (operator skills) |
 
 OpenStack 2026.2 is read for the "What changes in 2026.2" boxes of step 3: Nova `34.0.0` is published; Kolla-Ansible
 2026.2 had no final release on 2026-12-06 (`23.0.0.0rc2`).
@@ -34,6 +35,7 @@ OpenStack 2026.2 is read for the "What changes in 2026.2" boxes of step 3: Nova 
 | [DCGM exporter metrics](https://docs.nvidia.com/datacenter/dcgm/latest/reference/dcgm-exporter-metrics.html) | Step 4, monitoring |
 | [Neutron SR-IOV guide](https://docs.openstack.org/neutron/latest/admin/config-sriov.html) | Step 4, training networks |
 | [NCCL environment variables](https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/env.html) | Step 4, training networks |
+| [Agent Skills overview](https://docs.anthropic.com/en/docs/agents-and-tools/agent-skills/overview) | Step 5, what a skill is |
 | [Nova 2026.2 release notes](https://docs.openstack.org/releasenotes/nova/2026.2.html) | Step 3, what changes in 2026.2 |
 | [Cyborg 2026.2 release notes](https://docs.openstack.org/releasenotes/cyborg/2026.2.html) | Step 3, Cyborg |
 | [NVIDIA Virtual GPU Software, Linux with KVM release notes](https://docs.nvidia.com/vgpu/latest/grid-vgpu-release-notes-generic-linux-kvm) | Steps 2 and 3, vGPU |
