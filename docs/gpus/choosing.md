@@ -32,6 +32,19 @@ flowchart TB
     TS --> Q4
     Q4 -->|yes| LM["vGPU as mediated device,<br/>with the libvirt, QEMU, kernel minimums<br/>and the vendor's support"]
     Q4 -->|no| PR["Planned restarts for maintenance"]
+%% narrow:
+%% flowchart TB
+%%     Q1(["Does one instance<br/>need a whole<br/>GPU or more?"])
+%%     Q1 -->|yes| PT["Whole GPU by<br/>PCI passthrough<br/>training,<br/>large models"]
+%%     Q1 -->|no| Q2(["Is a vGPU<br/>licence<br/>possible?"])
+%%     Q2 -->|no| SV["Whole GPUs<br/>shared by one<br/>serving platform<br/>or smaller cards"]
+%%     Q2 -->|yes| Q3(["Must users be<br/>isolated from<br/>each other's<br/>load?"])
+%%     Q3 -->|yes| MIG["MIG-backed<br/>vGPU"]
+%%     Q3 -->|no| TS["Time-sliced<br/>vGPU"]
+%%     MIG --> Q4(["Must instances<br/>move while<br/>running?"])
+%%     TS --> Q4
+%%     Q4 -->|yes| LM["vGPU as mediated<br/>device, with the<br/>libvirt, QEMU,<br/>kernel minimums<br/>and the vendor's<br/>support"]
+%%     Q4 -->|no| PR["Planned<br/>restarts for<br/>maintenance"]
 ```
 
 ## What each choice gives up

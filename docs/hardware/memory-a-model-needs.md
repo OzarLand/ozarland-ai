@@ -94,6 +94,12 @@ pie showData
     "KV cache" : 21
     "Activations and overhead" : 5
     "Free on an 80 GB GPU" : 38
+%% narrow:
+%% xychart-beta
+%%     title "GB of GPU memory: 8B model, 20 users"
+%%     x-axis ["Weights", "KV cache", "Overhead", "Free"]
+%%     y-axis "GB" 0 --> 40
+%%     bar [16, 21, 5, 38]
 ```
 
 The same users on a 70B model in BF16 need 140 GB of weights alone: at least two 80 GB GPUs, before the KV cache.

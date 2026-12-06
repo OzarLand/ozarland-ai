@@ -55,6 +55,16 @@ flowchart TB
     G -->|yes| B["Buy:<br/>sized from the pilot's figures"]
     G -->|no| W2["Wait, or stay on the pilot's<br/>capacity and test again"]
     P --> M
+%% narrow:
+%% flowchart TB
+%%     Q["Five questions<br/>answered"] --> U(["A defined use<br/>and an owner?"])
+%%     U -->|no| W["Wait:<br/>define the<br/>use first"]
+%%     U -->|yes| M(["Measured on<br/>your own tasks<br/>and users?"])
+%%     M -->|no| P["Pilot:<br/>a few GPU<br/>instances,<br/>a few weeks"]
+%%     M -->|yes| G(["Good enough,<br/>GPUs busy,<br/>team in place?"])
+%%     G -->|yes| B["Buy:<br/>sized from<br/>the pilot's<br/>figures"]
+%%     G -->|no| W2["Wait, or stay<br/>on the pilot<br/>and test again"]
+%%     P --> M
 ```
 
 | What you observe | Choose | Why |

@@ -49,6 +49,14 @@ flowchart TB
         NIC["Network cards<br/>for RDMA"] ---|"PCIe"| CPU
     end
     NIC ===|"InfiniBand or RoCE"| FAB["Fabric to the<br/>other GPU servers"]
+%% narrow:
+%% flowchart TB
+%%     subgraph SRV["One GPU server"]
+%%         NIC["Network cards<br/>for RDMA"] ---|"PCIe"| CPU["CPUs and RAM"]
+%%         CPU ---|"PCIe"| G["The GPUs"]
+%%         G --- SW["NVLink switches"]
+%%     end
+%%     NIC ===|"InfiniBand<br/>or RoCE"| FAB["Fabric to the<br/>other GPU servers"]
 ```
 
 Three paths, three speeds: NVLink between the GPUs of a server, PCIe between a GPU and the rest of the server, the
@@ -92,6 +100,21 @@ flowchart TB
         DA["GPU 1: whole model, data A"] <-->|"each training step"| DB["GPU 2: whole model, data B"]
     end
     TP ~~~ PP ~~~ DP
+%% narrow:
+%% flowchart TB
+%%     subgraph TP["Tensor parallelism"]
+%%         direction LR
+%%         TA["GPU 1:<br/>half of<br/>every layer"] <-->|"every<br/>layer"| TB2["GPU 2:<br/>other half"]
+%%     end
+%%     subgraph PP["Pipeline parallelism"]
+%%         direction LR
+%%         PA["GPU 1:<br/>layers<br/>1 to 40"] -->|"once<br/>per step"| PB["GPU 2:<br/>layers<br/>41 to 80"]
+%%     end
+%%     subgraph DP["Data parallelism"]
+%%         direction LR
+%%         DA["GPU 1:<br/>whole model,<br/>data A"] <-->|"each<br/>training<br/>step"| DB["GPU 2:<br/>whole model,<br/>data B"]
+%%     end
+%%     TP ~~~ PP ~~~ DP
 ```
 
 Large training runs combine the three: tensor parallelism inside a server, pipeline and data parallelism across

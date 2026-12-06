@@ -38,6 +38,15 @@ flowchart TB
     E1 --> S["Combined result"]
     E2 --> S
     S --> N["Next layer"]
+%% narrow:
+%% flowchart TB
+%%     T["Token"] --> R{"Router<br/>picks a few<br/>experts"}
+%%     R -->|"chosen"| E1["Expert 3"]
+%%     R -->|"chosen"| E2["Expert 17"]
+%%     R -. "not used" .-> E3["Experts<br/>1, 2, 4...<br/>(still in<br/>GPU memory)"]
+%%     E1 --> S["Combined result"]
+%%     E2 --> S
+%%     S --> N["Next layer"]
 ```
 
 "Expert" is a technical name: an expert is not a specialist of a subject that a person could name. The router learns

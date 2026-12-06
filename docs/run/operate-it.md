@@ -37,6 +37,12 @@ flowchart TB
         O1["GPUs free per class"] & O2["Instances in ERROR"] & O3["Host health"]
     end
     SVC --> GPUL --> OSL
+%% narrow:
+%% flowchart TB
+%%     SVC["Service (platform team)<br/>time to first token,<br/>requests waiting, errors"]
+%%     GPUL["GPU (inside the instance)<br/>memory used, utilisation,<br/>XID errors, temperature, power"]
+%%     OSL["OpenStack (operator)<br/>GPUs free per class,<br/>instances in ERROR, host health"]
+%%     SVC --> GPUL --> OSL
 ```
 
 Read from the top when users complain, from the bottom when a host alerts.

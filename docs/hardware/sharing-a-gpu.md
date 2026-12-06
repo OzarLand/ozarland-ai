@@ -42,6 +42,21 @@ flowchart LR
     subgraph P["Passthrough"]
         PG["Physical GPU"] --> PV["VM 1"]
     end
+%% narrow:
+%% flowchart TB
+%%     subgraph P["Passthrough"]
+%%         direction LR
+%%         PG["Physical<br/>GPU"] --> PV["VM 1"]
+%%     end
+%%     subgraph T["Time-sliced vGPU"]
+%%         direction LR
+%%         TG["Physical GPU<br/>memory split,<br/>cores in turns"] --> TV["VM 1, VM 2,<br/>VM 3"]
+%%     end
+%%     subgraph M["MIG-backed vGPU"]
+%%         direction LR
+%%         MG["Physical GPU<br/>cut into two<br/>MIG instances"] --> MV["VM 1, VM 2<br/>one instance each"]
+%%     end
+%%     P ~~~ T ~~~ M
 ```
 
 ## Passthrough

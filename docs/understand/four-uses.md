@@ -110,6 +110,12 @@ flowchart TB
     RAG["RAG<br/>brings your documents to it"] --> INF
     AG["Agents<br/>let it call tools"] --> INF
     TR["Training from scratch<br/>rare in a private cloud"] -.-> INF
+%% narrow:
+%% flowchart LR
+%%     FT["Fine-tuning<br/>adapts the model,<br/>now and then"] --> INF["Inference:<br/>a model served<br/>all day<br/>(steps 2 to 4)"]
+%%     RAG["RAG<br/>brings your<br/>documents to it"] --> INF
+%%     AG["Agents<br/>let it call tools"] --> INF
+%%     TR["Training from<br/>scratch<br/>rare in a<br/>private cloud"] -.-> INF
 ```
 
 ## Common mistakes
