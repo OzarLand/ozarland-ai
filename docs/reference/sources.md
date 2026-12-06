@@ -60,3 +60,11 @@ OpenStack 2026.2 is read for the "What changes in 2026.2" boxes of step 3: Nova 
 | [MCP specification 2026-07-28](https://modelcontextprotocol.io/specification/2026-07-28), [security best practices](https://modelcontextprotocol.io/specification/2026-07-28/basic/security_best_practices) | Step 5, MCP |
 | [Agentic AI Foundation: MCP update of July 2026](https://aaif.io/blog/mcp-graduates-to-enterprise-infrastructure-stateless-architecture-formal-governance-and-security) | Step 5, MCP governance and enterprise authorization |
 | [OWASP LLM01:2025 Prompt Injection](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) | Step 5, hidden instructions |
+| [OSI Open Source AI Definition 1.0](https://opensource.org/ai/open-source-ai-definition) | Step 1, open weights and licences |
+| [Llama 4 Scout model card](https://huggingface.co/meta-llama/Llama-4-Scout-17B-16E-Instruct) | Step 1, an example of a model licence |
+| [vLLM quickstart](https://docs.vllm.ai/en/latest/getting_started/quickstart/), [LiteLLM virtual keys](https://docs.litellm.ai/docs/proxy/virtual_keys) | Step 4, an AI gateway |
+| [VMware Private Cloud Outlook 2026](https://www.vmware.com/docs/private-cloud-outlook-2026) | For decision makers, private AI |
+| [Virtualization Review on the Digital Realty survey (2026-09-29)](https://virtualizationreview.com/articles/2026/09/29/ai-infrastructure-tops-enterprise-ai-challenges-survey-finds.aspx) | For decision makers, private and sovereign AI |
+| [OpenInfra newsletter, September 2026](https://openinfra.org/blog/openinfra-newsletter-september-2026/) | For decision makers, the Digital Sovereignty working group |
+| [AI Act Service Desk: enforcement for general-purpose AI models](https://ai-act-service-desk.ec.europa.eu/en/ai-act/faq/commissions-enforcement-powers-related-ai-act-obligations-providers-most-advanced-models) | For decision makers, AI Act dates |
+| [AI Act Explorer: Digital Omnibus on AI](https://artificialintelligenceact.eu/ai-act-explorer/digital-omnibus/) | For decision makers, Regulation (EU) 2026/1744 |

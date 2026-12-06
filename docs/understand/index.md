@@ -25,6 +25,7 @@ machine learning: no mathematics beyond multiplication, one idea per page.
 | [How a large language model answers](how-an-llm-answers.md) | Tokens, prefill and decode, dense and mixture-of-experts models, thinking models, the KV cache. | 15 min |
 | [Mixture of experts](mixture-of-experts.md) | Total and active parameters: memory, speed, and when the network matters. | 10 min |
 | [Models that think](models-that-think.md) | Thinking tokens, what they cost, when to turn them off. | 8 min |
+| [Open weights and licences](open-weights-and-licences.md) | Open weights, open source AI, and what to check in a model licence. | 8 min |
 | [Four uses, four infrastructures](four-uses.md) | Training, fine-tuning, RAG and agents, and what each needs. | 12 min |
 
 **Next step:** [2. The hardware](../hardware/index.md).

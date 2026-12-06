@@ -30,12 +30,17 @@ nav = [
     "start/how-to-learn.md",
     "start/conventions.md",
   ] },
+  { "For decision makers" = [
+    "decide/index.md",
+    "decide/private-and-sovereign-ai.md",
+  ] },
   { "1. Understand AI" = [
     "understand/index.md",
     "understand/what-is-a-model.md",
     "understand/how-an-llm-answers.md",
     "understand/mixture-of-experts.md",
     "understand/models-that-think.md",
+    "understand/open-weights-and-licences.md",
     "understand/four-uses.md",
   ] },
   { "2. The hardware" = [
@@ -62,6 +67,8 @@ nav = [
     "run/index.md",
     "run/serve-a-model.md",
     "run/size-a-platform.md",
+    "run/ai-gateway.md",
+    "run/cost-of-a-token.md",
     "run/kubernetes-for-ai.md",
     "run/distributed-inference.md",
     "run/gpus-in-kubernetes-with-dra.md",

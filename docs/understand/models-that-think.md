@@ -71,7 +71,8 @@ software, not of the GPU.
   and the throughput with them ([Size an inference platform](../run/size-a-platform.md)).
 - **Cap it.** A maximum number of tokens per request bounds the worst case; many applications also cap the thinking
   part.
-- **Charge for it.** When several teams share a platform, count tokens written, thinking included, per team.
+- **Charge for it.** When several teams share a platform, count tokens written, thinking included, per team
+  ([An AI gateway for many teams](../run/ai-gateway.md)).
 
 ## Common mistakes
 
@@ -96,4 +97,4 @@ software, not of the GPU.
 
 ## Go further
 
-- Next page: [Four uses, four infrastructures](four-uses.md).
+- Next page: [Open weights and licences](open-weights-and-licences.md).

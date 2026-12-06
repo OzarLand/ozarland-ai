@@ -31,6 +31,8 @@ teaches how to deploy and operate OpenStack itself.
 >   yourself ([How to learn with this site](start/how-to-learn.md)).
 > - **Every claim is sourced.** A statement you could act on says where it comes from
 >   ([Conventions](start/conventions.md)).
+> - **Deciding rather than configuring?** Start with [For decision makers](decide/index.md): five questions, and
+>   [private and sovereign AI on OpenStack](decide/private-and-sovereign-ai.md).
 > - **Five steps, all published.** The maintainers ran nothing on GPU hardware: pages say where a test is needed, and
 >   feedback from the community is welcome.
 
@@ -85,6 +87,8 @@ teaches how to deploy and operate OpenStack itself.
 - **Infrastructure and OpenStack engineers** who are asked to "host AI" and want to understand what they host.
 - **Newcomers to AI** who prefer to learn it from the machine up rather than from the application down.
 - **Architects** who must choose between sharing GPUs and dedicating them, between virtual machines and bare metal.
+- **Decision makers** who must say whether to run AI on their own cloud, for what and at what cost
+  ([For decision makers](decide/index.md)).
 
 No mathematics is needed beyond multiplication: the numbers that matter for infrastructure (memory, bandwidth, how many
 users per GPU) are worked out on the page.
