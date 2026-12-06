@@ -1,26 +1,29 @@
 ---
 title: "4. Run AI on OpenStack"
-description: "Step 4 of OzarLand AI, being written: serve a model on a GPU instance, size an inference platform, Kubernetes on GPU instances, storage, multi-server training, operations."
-tags: [inference, kubernetes, openstack, learning-path]
+description: "Step 4 of OzarLand AI: serve a model on a GPU instance, size an inference platform, Kubernetes on GPU instances, store models and data, train across servers, operate it."
+tags: [inference, kubernetes, openstack, training, operations, learning-path]
 ---
 
 # 4. Run AI on OpenStack
 
+With GPU instances in place, the questions become practical: how to serve a model to users, how many GPUs that
+takes, where to keep the models, how to train on several servers, and how to keep it all running.
+
 > [!NOTE]
-> **Being written.** This page says what the step will hold.
+> **In one minute**
+>
+> - An **inference server** (vLLM here) loads a model on the GPU and answers many users at once, through an
+>   OpenAI-compatible API.
+> - Size in three passes: memory (computed), throughput (measured), spare capacity (for failures and maintenance).
+> - Watch three layers: OpenStack, the GPU (XID errors first), and the service (latency, requests waiting).
 
-**In one minute.** With GPU instances in place, the next questions are practical: how to serve a model to users, how
-many GPUs that takes, where to store models, and how to keep it running.
-
-## What this step will hold
-
-| Page | What you will understand |
-|---|---|
-| Serve a model | An inference server on a GPU instance, end to end. |
-| Size an inference platform | From a number of users and a model to a number of GPUs. |
-| Kubernetes for AI | A Kubernetes cluster on GPU instances, the GPU operator in the guest, and the link with the OKD section of the academy. |
-| Store models and data | Object storage, Ceph and shared file systems for models and datasets. |
-| Train across servers | Fast networks between instances (SR-IOV, RDMA) and GPU servers as bare metal with Ironic. |
-| Operate it | Watching GPUs, maintenance windows and typical failures. |
+| Page | What you will understand | Reading time |
+|---|---|---|
+| [Serve a model](serve-a-model.md) | The pieces from GPU to HTTP, vLLM in one command, exposing it safely. | 10 min |
+| [Size an inference platform](size-a-platform.md) | Memory, throughput and spare, with a worked example. | 10 min |
+| [Kubernetes for AI](kubernetes-for-ai.md) | Two schedulers for one GPU, the GPU Operator, GPU node groups. | 10 min |
+| [Store models and data](store-models-and-data.md) | Block, object and shared storage, start time, a model catalogue. | 8 min |
+| [Train across servers](train-across-servers.md) | Why the network decides, SR-IOV, bare metal with Ironic, NCCL settings. | 10 min |
+| [Operate it](operate-it.md) | What to watch, typical failures, maintenance windows. | 10 min |
 
 **Previous step:** [3. GPUs in OpenStack](../gpus/index.md). **Next step:** [5. AI for operators](../operators/index.md).

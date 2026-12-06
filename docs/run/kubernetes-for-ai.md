@@ -1,0 +1,110 @@
+---
+title: "Kubernetes for AI"
+description: "A Kubernetes cluster on OpenStack GPU instances: why teams use it for AI, what the NVIDIA GPU Operator installs in the guest, how GPUs are requested by pods, and the link with the academy's OKD section."
+tags: [kubernetes, gpu-operator, okd, inference, gpu]
+---
+
+# Kubernetes for AI
+
+> [!NOTE]
+> **In one minute**
+>
+> - Many AI platforms run on **Kubernetes**: it restarts servers, spreads replicas and rolls out new models.
+> - On OpenStack, the Kubernetes worker nodes are **GPU instances**. Inside them, the **NVIDIA GPU Operator** installs
+>   what pods need to use the GPU.
+> - Two layers schedule GPUs: **Nova** gives GPUs to instances, **Kubernetes** gives them to pods. Keep them aligned.
+
+**Before you start.** [Serve a model](serve-a-model.md), [3. GPUs in OpenStack](../gpus/index.md). For Kubernetes on
+OpenStack in general, the academy's [OKD section](https://academy.ozarland.com/okd/).
+
+## Two schedulers, one GPU
+
+```text
+OpenStack (Nova)                 Kubernetes
+----------------                 ----------
+flavor gpu.l40s.1  ─► instance ─► worker node "gpu-worker-1"
+                                   advertises nvidia.com/gpu: 1
+                                        │
+                                   pod requests nvidia.com/gpu: 1 ─► runs on gpu-worker-1
+```
+
+Nova decides which host gives a GPU to the instance. Kubernetes decides which pod uses that GPU. A pod asking for a
+GPU waits in `Pending` if no worker node advertises a free one; the fix is on the OpenStack side (another GPU worker).
+
+## What the GPU Operator installs
+
+The NVIDIA GPU Operator manages, inside the Kubernetes nodes: the NVIDIA driver, the Kubernetes device plugin, the
+NVIDIA Container Toolkit, node labelling (GPU Feature Discovery) and DCGM-based monitoring
+[DOC: [About the NVIDIA GPU Operator](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/index.html)].
+Its common scenarios apply to bare metal or to **virtual machines with GPU passthrough**; if the driver is already in
+the image, it is installed with `driver.enabled=false`
+[DOC: [Installing the NVIDIA GPU Operator](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/getting-started.html)].
+Worker nodes on vGPU need the vGPU guest driver and its licence; NVIDIA documents that case separately.
+
+## A pod that uses a GPU
+
+```yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: vllm
+spec:
+  containers:
+    - name: vllm
+      image: vllm/vllm-openai:latest
+      args: ["--model", "Qwen/Qwen2.5-7B-Instruct"]
+      resources:
+        limits:
+          nvidia.com/gpu: 1
+```
+
+`nvidia.com/gpu` is the resource advertised by NVIDIA's device plugin. In production, a Deployment with several
+replicas and a Service in front replaces this single pod.
+
+## Building the cluster on OpenStack
+
+| Choice | What it means |
+|---|---|
+| A Kubernetes distribution installed on instances | Your tooling (Cluster API, OKD's installer, others) creates the instances, including GPU workers with GPU flavors. |
+| Magnum | OpenStack's container cluster service; off by default in Kolla-Ansible (`enable_magnum: false`) [CODE: `kolla-ansible/ansible/group_vars/all/magnum.yml:2`]. |
+
+Whichever you choose, put GPU workers in their **own node group**, with a GPU flavor, so the cluster can add GPU
+workers without touching the others. The academy's OKD section describes OKD on OpenStack and the OpenStack operators
+([OKD](https://academy.ozarland.com/okd/)).
+
+## Worked example: from Pending to Running
+
+A pod asks for `nvidia.com/gpu: 1` and stays `Pending`.
+
+1. `kubectl describe pod vllm`: the event says no node has enough `nvidia.com/gpu`.
+2. `kubectl describe node gpu-worker-1`: `nvidia.com/gpu` is 0 under Allocatable → the GPU Operator's pods are not
+   ready on that node; `kubectl get pods -n gpu-operator` shows which one.
+3. If all GPU workers are full, add one: a new instance with the GPU flavor, which Nova places on a host with a free
+   GPU ([Scheduling and capacity](../gpus/scheduling.md)).
+
+Running these steps on a real cluster is [NOT AVAILABLE: no maintainer lab; community feedback welcome].
+
+## Common mistakes
+
+- **GPU workers in the same node group as CPU workers.** Scaling then creates GPU instances for nothing, or none when
+  needed.
+- **Installing the driver twice** (in the image and by the Operator) without `driver.enabled=false`.
+- **Looking only at Kubernetes** when pods are `Pending`: the missing GPU may be a missing OpenStack instance.
+
+## Check yourself
+
+??? question "Which layer decides on which compute host a GPU worker runs?"
+
+    Nova, when the instance is created with a GPU flavor.
+
+??? question "Name three things the GPU Operator manages."
+
+    The NVIDIA driver, the device plugin, the NVIDIA Container Toolkit (also GPU Feature Discovery and DCGM monitoring).
+
+??? question "How does a pod ask for a GPU?"
+
+    With a resource limit `nvidia.com/gpu: 1`.
+
+## Go further
+
+- Next page: [Store models and data](store-models-and-data.md).
