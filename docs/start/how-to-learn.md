@@ -7,14 +7,14 @@ tags: [learning-path, method]
 # How to learn with this site
 
 Every page follows the same pattern, so you always know where you are in it. This page explains the pattern and
-suggests two reading paths.
+suggests three reading paths.
 
 > [!NOTE]
 > **In one minute**
 >
 > - Each page teaches **one idea** and opens with a short summary of it.
 > - Each page ends with **three questions** whose answers you can unfold.
-> - **Three reading paths:** the whole path in order (about six and a half hours), a short path of eight pages
+> - **Three reading paths:** the whole path in order (about seven hours), a short path of eight pages
 >   (about an hour and a half), or from step 3 if you already operate OpenStack.
 
 ## The parts of a page
@@ -24,10 +24,13 @@ suggests two reading paths.
 | **In one minute** | Three or four lines at the top: what you will understand, and why it matters to someone who runs infrastructure. |
 | **Before you start** | The pages to read first, with a link. Nothing else is assumed. |
 | **One idea per section** | Each section explains one thing, with a diagram or a comparison when the idea is abstract. |
-| **Worked example** | A calculation done step by step, or a command explained line by line. |
+| **Worked example** | A calculation done step by step, or a command explained line by line. A box **On the island** says where the example sits in [the case that runs through the site](the-island-case.md). |
 | **Common mistakes** | What people often believe, and what is true instead. |
 | **Check yourself** | Three questions. The answers are folded: try first, then open them. |
 | **Go further** | The sources of the page, and the next page of the path. |
+
+Each step ends with a **recap** page: what you can do now, five things to remember, and an exercise that uses the
+pages of the step together.
 
 Here is what a "Check yourself" question looks like:
 
@@ -40,8 +43,8 @@ Here is what a "Check yourself" question looks like:
 ## Three reading paths
 
 **From zero.** Read the five steps in order. Steps 1 and 2 need no knowledge of AI or of GPUs; step 3 assumes you know
-what a virtual machine is. With the reading times given on each step's first page, the whole path takes about six
-and a half hours: plan it over several sittings, one step at a time.
+what a virtual machine is. With the reading times given on each step's first page, the whole path takes about seven
+hours: plan it over several sittings, one step at a time.
 
 **The short path.** Eight pages, about an hour and a half, for the essentials of each step:
 

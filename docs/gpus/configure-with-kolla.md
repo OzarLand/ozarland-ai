@@ -172,6 +172,10 @@ Check the result on a GPU host, read-only: the rendered file is `/etc/kolla/nova
 
 ## Worked example: one rack of A100 hosts
 
+> [!TIP]
+> **On the island.** Jo deploys the island's cloud with Kolla-Ansible. These are the files Jo writes for the four
+> GPU hosts of [the island's case](../start/the-island-case.md).
+
 1. Inventory: a group `gpu-a100` with the four hosts, also members of `compute`.
 2. Hosts: IOMMU on, GPUs bound to `vfio-pci`, done by your OS tooling.
 3. `/etc/kolla/config/nova.conf`: the `a100` alias. `/etc/kolla/config/nova/nova-compute.conf`: the `device_spec`

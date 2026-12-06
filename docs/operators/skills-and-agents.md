@@ -129,9 +129,11 @@ turns this into a setup for your team.
 
 ## Check yourself
 
-??? question "What does a skill add to an assistant?"
+??? question "A colleague says: 'We installed the incident skill, so the agent can now fix incidents alone.' What is wrong with that sentence?"
 
-    A method and reference knowledge, loaded when the task matches; no new access to your systems.
+    A skill adds a method (what to check, in which order, when to stop), not new powers. What the agent can do is
+    set by its credentials and its tools. And no procedure in the skills is validated in production yet: a person
+    still decides and runs every change.
 
 ??? question "What do the evaluation scores measure?"
 

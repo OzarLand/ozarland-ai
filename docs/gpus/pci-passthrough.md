@@ -189,6 +189,10 @@ check it before the next tenant; providers carry the `HW_PCI_ONE_TIME_USE` trait
 
 ## Worked example: one A100 per instance
 
+> [!TIP]
+> **On the island.** [The island's assistant](../start/the-island-case.md) gets whole GPUs. Kest prepares the hosts,
+> each with four A100 of 80 GB, and Jo writes the Nova settings.
+
 Goal: hosts with four A100 each; flavors with one or two GPUs.
 
 1. **Host.** IOMMU on in the BIOS and on the kernel command line; check with `dmesg | grep -i -e DMAR -e IOMMU`.
@@ -212,10 +216,11 @@ Goal: hosts with four A100 each; flavors with one or two GPUs.
 
 ## Check yourself
 
-??? question "Which three configuration items must agree for a flavor to get a GPU?"
+??? question "On a new GPU host, `lspci` shows four A100, but instances with `pci_passthrough:alias=a100:1` never land on it. Which three pieces of configuration do you check?"
 
-    The device specification on the compute node, the alias (on the API nodes and the compute nodes), and the flavor
-    extra spec `pci_passthrough:alias`.
+    The **device specification** on that compute node: it must match the vendor and product IDs of the GPUs, or Nova
+    does not see them. The **alias** `a100`: the same on the API nodes and on the compute node. The **flavor**: it
+    must ask for that alias. Then the scheduler: `PciPassthroughFilter` must be in its filter list.
 
 ??? question "Why do boots fail on the compute node instead of being refused by the scheduler?"
 

@@ -61,7 +61,11 @@ flowchart TB
 
 ## Worked example: an internal assistant for operators
 
-A team wants a model for an internal assistant, used by 200 engineers, that may later be offered to customers.
+> [!TIP]
+> **On the island.** Ilyan, the librarian, does this check for [the island's assistant](../start/the-island-case.md)
+> before anyone downloads a model: it will serve the island first, and perhaps the neighbouring islands later.
+
+A team wants a model for an internal assistant, used by 300 people, that may later be offered to customers.
 
 1. **Shortlist** models that fit the GPUs ([How much memory a model needs](../hardware/memory-a-model-needs.md)).
 2. **Licence first:** an Apache 2.0 model can be served to customers without asking anyone; a model licence needs its
@@ -85,11 +89,14 @@ A team wants a model for an internal assistant, used by 200 engineers, that may 
 
     Information about the training data, the code to train and run the system, and the parameters (weights).
 
-??? question "Why record the licence and the version in the model catalogue?"
+??? question "The island wants to offer its assistant to the neighbouring islands, for a fee. Its model is under Apache 2.0. May it? And with a model whose licence allows non-commercial use only?"
 
-    Because a new release can change licence, and an audit must know which conditions applied to the version served.
+    With Apache 2.0, yes: the licence allows commercial use, and serving the model to others. With a licence limited
+    to non-commercial use, no: the island would need another model, or an agreement with the publisher. This is
+    why the licence and the version of each model are recorded in the catalogue: the question comes back each time
+    the use changes.
 
 ## Go further
 
 - [OSI Open Source AI Definition 1.0](https://opensource.org/ai/open-source-ai-definition).
-- Next step: [2. The hardware](../hardware/index.md), starting with [Why GPUs](../hardware/why-gpus.md).
+- Next: [Recap of step 1](recap.md), then [2. The hardware](../hardware/index.md).

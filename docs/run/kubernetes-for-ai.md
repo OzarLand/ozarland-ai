@@ -119,9 +119,11 @@ A pod asks for `nvidia.com/gpu: 1` and stays `Pending`.
 
     The NVIDIA driver, the device plugin, the NVIDIA Container Toolkit (also GPU Feature Discovery and DCGM monitoring).
 
-??? question "How does a pod ask for a GPU?"
+??? question "A cluster has three GPU workers, each an instance with one GPU. Four pods each ask for `nvidia.com/gpu: 1`. What happens to the fourth, and who can fix it?"
 
-    With a resource limit `nvidia.com/gpu: 1`.
+    It stays `Pending`: the three GPUs are taken. Kubernetes cannot create a GPU. Someone adds a fourth worker, an
+    instance with the GPU flavor, and Nova must find a host with a free GPU for it. If OpenStack has no free GPU,
+    the answer is in the capacity of the cloud, not in Kubernetes.
 
 ## Go further
 

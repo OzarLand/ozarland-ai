@@ -33,6 +33,11 @@ Count the tokens the GPUs produce, thinking tokens included ([Models that think]
 
 ## Worked example: one eight-GPU server
 
+> [!TIP]
+> **On the island.** The council asks what a token costs. This example takes a full server of eight GPUs; the [recap
+> of this step](recap.md) does the same calculation for the three GPUs of [the island's
+> assistant](../start/the-island-case.md).
+
 Assumptions, to replace with yours:
 
 | Assumption | Value |

@@ -97,9 +97,11 @@ limits; the ratio is what matters.
 
 ## Check yourself
 
-??? question "Which number of an MoE model tells you how many GPUs you need to hold it?"
+??? question "An MoE model has 60 billion parameters, 4 billion of them active, stored in 8 bits. How much memory do its weights need, and what is its top speed for one user on a GPU that reads 3,350 GB/s?"
 
-    The total number of parameters, multiplied by the bytes per parameter: every expert must be in GPU memory.
+    Memory follows the **total**: 60 × 10⁹ × 1 byte = 60 GB. Speed follows the **active** part: 4 GB are read for each
+    token, so at most 3,350 ÷ 4 ≈ 840 tokens per second. A dense model of the same 60 GB would stop near
+    3,350 ÷ 60 ≈ 56.
 
 ??? question "Why does gpt-oss-120b answer much faster than a dense model of 117 billion parameters?"
 

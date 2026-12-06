@@ -80,6 +80,10 @@ this page. Some teams run a model on their own GPUs for this reason; step 4 show
 
 ## Worked example: one rule saves a night
 
+> [!TIP]
+> **On the island.** Davi, the keeper of the lighthouse, wrote the rules of [the island's
+> assistant](../start/the-island-case.md): it guides, it does not steer. Here is one night where a rule mattered.
+
 An agent with a read-only role is asked: "VMs stuck in BUILD since 10 minutes."
 
 1. It runs `openstack server list --status BUILD` and `openstack compute service list` (read-only, listed).
@@ -105,9 +109,11 @@ An agent with a read-only role is asked: "VMs stuck in BUILD since 10 minutes."
 
     For example `transport_url`, `[database] connection`, `clouds.yaml`, Kolla `passwords.yml`, `OS_*` variables.
 
-??? question "Who decides an evacuation?"
+??? question "At 3 a.m. the assistant proposes `openstack server evacuate` for the instances of a host reported down. Which rules apply before anyone runs it?"
 
-    A named human owner with the authority to accept the consequence.
+    Read-only first: check whether the host is really dead, isolated, or only its nova-compute stopped. Then a
+    named person, the owner of the platform, decides the evacuation and runs it. The agent has no credential that
+    could do it alone.
 
 ## Go further
 

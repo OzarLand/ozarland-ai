@@ -213,9 +213,11 @@ The type name `nvidia-1000` is a placeholder: the real name comes from the host.
     A physical GPU serves one type at a time; instances already on the old type keep the GPU, and requests for the new
     type find no room.
 
-??? question "What does `max_instances` tell Nova?"
+??? question "A host has two L40S, each cut into four vGPUs of 12 GB. How many instances with `resources:VGPU=1` can it run? A team then asks for 24 GB vGPUs on that host: what do you answer?"
 
-    How many vGPUs of that type the GPU can create, which Nova cannot discover on SR-IOV GPUs.
+    Eight: four per physical GPU, and each physical GPU is its own provider in Placement. For 24 GB vGPUs, one
+    physical GPU must change type, because a GPU serves one type at a time. Do it on a GPU with no instance, or
+    better on an empty host: changing the type of a GPU that hosts instances breaks scheduling.
 
 ## Go further
 

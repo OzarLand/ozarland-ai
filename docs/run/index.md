@@ -28,6 +28,16 @@ takes, where to keep the models, how to train on several servers, and how to kee
 > [From one user to many](../understand/from-one-user-to-many.md) and
 > [How much memory a model needs](../hardware/memory-a-model-needs.md).
 
+**Where this step sits.** A question goes down these five layers; this step is the highlighted one
+([the whole picture](../index.md#the-whole-picture)).
+
+```mermaid
+flowchart LR
+    S5["5. Assistants<br/>for operators"] --> S4["4. The service<br/>that answers"] --> S1["1. The model"] --> S3["3. OpenStack<br/>gives the GPU"] --> S2["2. The GPU"]
+    classDef here fill:#f3e3c3,stroke:#6b4220,stroke-width:3px,color:#152a50
+    class S4 here
+```
+
 **The basics.** Enough for one model served to one company.
 
 | Page | What you will understand | Reading time |
@@ -47,5 +57,6 @@ takes, where to keep the models, how to train on several servers, and how to kee
 | [GPUs in Kubernetes with DRA](gpus-in-kubernetes-with-dra.md) | What DRA changes, the NVIDIA DRA driver, and Nova underneath. | 10 min |
 | [Distributed inference](distributed-inference.md) | Routing by KV cache, prefill and decode split, expert parallelism, llm-d. | 12 min |
 | [Train across servers](train-across-servers.md) | Why the network decides, SR-IOV, bare metal with Ironic, NCCL settings. | 10 min |
+| [Recap of step 4](recap.md) | The island's assistant from the council's request to a cost per token. | 10 min |
 
 **Previous step:** [3. GPUs in OpenStack](../gpus/index.md). **Next step:** [5. AI for operators](../operators/index.md).

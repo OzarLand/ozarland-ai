@@ -108,6 +108,10 @@ hosts.
 
 ## Worked example: one host, three kinds of instance
 
+> [!TIP]
+> **On the island.** Kest must empty a GPU host for a firmware update. The replicas of [the island's
+> assistant](../start/the-island-case.md) are of the second kind in the table: a whole GPU by passthrough.
+
 A host runs: two inference instances on vGPUs (L40S, same type everywhere, libvirt 10 and QEMU 9 on all hosts), one
 instance with a whole H100 by passthrough, one training instance with two H100s.
 
@@ -141,9 +145,11 @@ instance with a whole H100 by passthrough, one training instance with two H100s.
     libvirt 8.6.0, QEMU 8.1.0 and Linux 5.18 or newer, and a common vGPU type (or custom classes or traits that select
     it).
 
-??? question "What is often the best way to move a training job off a host?"
+??? question "A host with four A100 runs four one-GPU instances by passthrough. The other three hosts have 1, 0 and 2 free A100. Can you empty the host?"
 
-    Stop at a checkpoint and restart it elsewhere.
+    Not yet. Four instances must move, and only three A100 are free elsewhere. Three cold migrations would work and
+    the fourth would fail with NoValidHost. Free one more GPU first, or agree with an owner to stop one instance
+    during the work. Count the free GPUs of the same kind before you disable the host.
 
 ## Go further
 

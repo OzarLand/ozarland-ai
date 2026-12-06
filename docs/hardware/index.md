@@ -18,6 +18,16 @@ and between GPUs. This step teaches how to work them out, then how a GPU is shar
 > - Serving needs memory for the weights and for the KV cache of every request in flight.
 > - A GPU is given whole (passthrough), shared in turns (vGPU) or cut in isolated slices (MIG).
 
+**Where this step sits.** A question goes down these five layers; this step is the highlighted one
+([the whole picture](../index.md#the-whole-picture)).
+
+```mermaid
+flowchart LR
+    S5["5. Assistants<br/>for operators"] --> S4["4. The service<br/>that answers"] --> S1["1. The model"] --> S3["3. OpenStack<br/>gives the GPU"] --> S2["2. The GPU"]
+    classDef here fill:#f3e3c3,stroke:#6b4220,stroke-width:3px,color:#152a50
+    class S2 here
+```
+
 | Page | What you will understand | Reading time |
 |---|---|---|
 | [Why GPUs](why-gpus.md) | Parallel cores, HBM, tensor cores, and how to read a data sheet. | 10 min |
@@ -26,5 +36,6 @@ and between GPUs. This step teaches how to work them out, then how a GPU is shar
 | [Linking GPUs](linking-gpus.md) | Splitting a model, PCIe and NVLink, RDMA networks, and when they matter. | 10 min |
 | [Sharing a GPU](sharing-a-gpu.md) | Passthrough, time-sliced vGPU, MIG and MIG-backed vGPU compared. | 12 min |
 | [The software stack](software-stack.md) | Drivers, CUDA, containers, frameworks, and who installs what. | 8 min |
+| [Recap of step 2](recap.md) | What you can do now, five things to remember, and an exercise on the island's assistant. | 8 min |
 
 **Previous step:** [1. Understand AI](../understand/index.md). **Next step:** [3. GPUs in OpenStack](../gpus/index.md).

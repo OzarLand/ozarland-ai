@@ -67,6 +67,10 @@ can have both, one behind the other.
 
 ## Worked example: two teams, one GPU pool
 
+> [!TIP]
+> **On the island.** Maë keeps the register of identities. Team A is [the island's
+> assistant](../start/the-island-case.md); a second team now wants the same GPUs for a batch at night.
+
 A platform serves one chat model on four GPU instances. Team A runs an assistant for 300 people; team B runs a nightly
 batch that summarises tickets.
 
@@ -94,9 +98,10 @@ batch that summarises tickets.
 
     Teams, quotas in tokens, budgets, spend tracking, one place for logs, and routing of a model name to a server.
 
-??? question "Why count usage in tokens rather than requests?"
+??? question "In one night, team B sends 2,000 requests of 6,000 tokens each. In one day, team A sends 2,000 requests of 600 tokens each. Which team used the GPUs more, and what does it say about quotas?"
 
-    Because the cost of a request depends on its tokens: long contexts and thinking tokens cost much more.
+    Team B: 2,000 × 6,000 = 12 million tokens, against 1.2 million for team A. Ten times more work for the GPUs, for
+    the same number of requests. A quota in requests would treat the two teams alike: count in tokens.
 
 ??? question "How do you keep gateway teams and OpenStack projects consistent?"
 

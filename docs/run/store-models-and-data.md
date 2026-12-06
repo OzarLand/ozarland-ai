@@ -66,6 +66,10 @@ training framework.
 
 ## Worked example: a model catalogue
 
+> [!TIP]
+> **On the island.** Safa keeps the volumes of the island. This is the catalogue Safa sets up, so that every replica
+> of [the assistant](../start/the-island-case.md) loads the same checked files.
+
 A platform team serves four models to several teams.
 
 1. Object storage bucket `models`, one prefix per model and version, each with a `SHA256SUMS` file and the licence.
@@ -90,9 +94,10 @@ A platform team serves four models to several teams.
 
     In object storage, with its checksum and licence.
 
-??? question "Why does read speed matter for serving?"
+??? question "The weights of a model take 60 GB. The volume reads at 0.5 GB/s; a faster one reads at 3 GB/s. How long does a replica take to load in each case, and when does it matter?"
 
-    Every start or restart must load all the weights into GPU memory before answering.
+    60 ÷ 0.5 = 120 seconds, against 60 ÷ 3 = 20 seconds, for the reading alone. It matters each time a replica
+    starts: after a failure, after maintenance, or when replicas are added under load.
 
 ??? question "Which storage suits a dataset read by many training instances?"
 

@@ -19,6 +19,16 @@ machine learning: no mathematics beyond multiplication, one idea per page.
 >   writing their tokens in the same pass.
 > - Training, fine-tuning, RAG and agents are four different jobs, with four different infrastructures.
 
+**Where this step sits.** A question goes down these five layers; this step is the highlighted one
+([the whole picture](../index.md#the-whole-picture)).
+
+```mermaid
+flowchart LR
+    S5["5. Assistants<br/>for operators"] --> S4["4. The service<br/>that answers"] --> S1["1. The model"] --> S3["3. OpenStack<br/>gives the GPU"] --> S2["2. The GPU"]
+    classDef here fill:#f3e3c3,stroke:#6b4220,stroke-width:3px,color:#152a50
+    class S1 here
+```
+
 | Page | What you will understand | Reading time |
 |---|---|---|
 | [What a model is](what-is-a-model.md) | Parameters and weights, training versus inference, the size of a model. | 10 min |
@@ -28,5 +38,6 @@ machine learning: no mathematics beyond multiplication, one idea per page.
 | [Mixture of experts](mixture-of-experts.md) | Going deeper: total and active parameters, memory, speed, and when the network matters. | 10 min |
 | [Models that think](models-that-think.md) | Going deeper: thinking tokens, what they cost, when to turn them off. | 8 min |
 | [Open weights and licences](open-weights-and-licences.md) | Open weights, open source AI, and what to check in a model licence. | 8 min |
+| [Recap of step 1](recap.md) | What you can do now, five things to remember, and an exercise on the island's assistant. | 8 min |
 
 **Next step:** [2. The hardware](../hardware/index.md).

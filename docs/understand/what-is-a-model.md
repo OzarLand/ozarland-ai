@@ -67,6 +67,10 @@ Each parameter is stored as a number of a given precision:
 
 ## Worked example: the size of a model
 
+> [!TIP]
+> **On the island.** LUMO asks the first question of [the island's case](../start/the-island-case.md): how big is
+> the model the council wants? The first line of the table is the island's model.
+
 The size of a model's weights is simply:
 
 ```

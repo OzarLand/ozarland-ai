@@ -72,6 +72,10 @@ tools, which credentials, which commands are refused, and who approves.
 
 ## Worked example: an alert at night
 
+> [!TIP]
+> **On the island.** Ren is on watch when this alert arrives, and asks [the island's
+> assistant](../start/the-island-case.md).
+
 "nova-compute on compute-12 is down; VMs unreachable. Should I evacuate?"
 
 A useful answer, in this order:

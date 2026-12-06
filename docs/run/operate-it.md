@@ -85,7 +85,11 @@ Firmware and driver updates of GPU hosts are changes like any other: the OzarLan
 
 ## Worked example: a Monday-morning alert
 
-The time to first token of the company assistant triples at 9:00.
+> [!TIP]
+> **On the island.** Ren is the officer of the watch. One Monday, [the island's
+> assistant](../start/the-island-case.md) and its three replicas raise this alert.
+
+The time to first token of the island's assistant triples at 9:00.
 
 1. **Service:** requests waiting grow on one replica out of three; the other two are idle → the load balancer sends
    everything to one replica.
@@ -117,9 +121,11 @@ Start with few alerts that someone acts on, rather than many that everyone ignor
 
 ## Check yourself
 
-??? question "Which GPU metric best signals a driver or hardware fault?"
+??? question "The time to first token doubles. Requests waiting grow on all three replicas, the GPUs are busy, and there is no XID error. What is it, and what do you do?"
 
-    XID errors (`DCGM_FI_DEV_XID_ERRORS`).
+    Saturation, not a fault. No XID error rules out the driver and the hardware (XID errors are the signal for
+    those), and all replicas are loaded alike, so the balancing works. More requests arrive than the platform was
+    sized for: find who sends them, add a replica if the peak is real, and run the sizing again.
 
 ??? question "Why is 'GPU memory used' a poor saturation signal for an inference server?"
 

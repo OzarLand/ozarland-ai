@@ -117,9 +117,11 @@ groups, one flavor per kind of GPU, so that the attributes DRA sees match what N
 
 ## Check yourself
 
-??? question "What can a DRA claim say that `nvidia.com/gpu: 1` cannot?"
+??? question "A cluster has workers with an A100 of 80 GB and workers with an L40S of 48 GB. A pod must get an 80 GB GPU. Why is `nvidia.com/gpu: 1` not enough, and what does DRA change?"
 
-    Which device it needs, by class and attributes: a GPU model, an amount of memory, a MIG profile.
+    `nvidia.com/gpu: 1` is a number: any GPU satisfies it, so the pod may land on an L40S unless operators add node
+    labels and selectors by hand. A DRA claim describes the device it needs (its model, its memory), and the
+    scheduler picks a node whose GPU matches.
 
 ??? question "On OpenStack, who decides which physical GPU a Kubernetes worker gets?"
 

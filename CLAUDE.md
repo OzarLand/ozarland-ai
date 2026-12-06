@@ -17,6 +17,9 @@ Guidance for Claude Code sessions working in this repository.
   to him in French, in simple words.
 - The site teaches: one idea per page, the page parts of `docs/start/how-to-learn.md`, three "Check yourself"
   questions with folded answers (`??? question`).
+- One case runs through the site, the island's assistant (`docs/start/the-island-case.md`): worked examples that fit
+  it open with a `> [!TIP]` box starting with `**On the island.**`, and keep its figures. Each step ends with a
+  `recap.md` page. At least one of the three questions of a page is a calculation or a case, not recall.
 - Evidence labels: [CODE n] in the text (numbered per page), with its `repository/path:line` citation, in a tree of
   `docs/reference/sources.md`, in a folded `??? abstract "Sources of this section"` block at the end of the section;
   [DOC] with a link to the vendor or project page; [NOT AVAILABLE] with what is missing. Background carries no label.

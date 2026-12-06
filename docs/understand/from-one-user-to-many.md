@@ -59,6 +59,10 @@ not. The number of requests a GPU can serve at once is set by the memory left af
 
 ## Worked example: how many requests fit
 
+> [!TIP]
+> **On the island.** The council expects 60 requests at the busiest moment ([the island's
+> case](../start/the-island-case.md)). Noor counts how many one GPU can hold: keep the result in mind for step 4.
+
 An 8-billion-parameter model in BF16 on one 80 GB GPU, with the KV cache of
 [How much memory a model needs](../hardware/memory-a-model-needs.md#the-kv-cache): 128 KiB per token.
 

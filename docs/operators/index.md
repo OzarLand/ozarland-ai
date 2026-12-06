@@ -19,6 +19,16 @@ keep a human in charge of every change.
 >   a permission: start read-only, because text in logs and names can steer a model.
 > - RAG lets a model answer from **your runbooks**, with citations; it finds text, it does not validate it.
 
+**Where this step sits.** A question goes down these five layers; this step is the highlighted one
+([the whole picture](../index.md#the-whole-picture)).
+
+```mermaid
+flowchart LR
+    S5["5. Assistants<br/>for operators"] --> S4["4. The service<br/>that answers"] --> S1["1. The model"] --> S3["3. OpenStack<br/>gives the GPU"] --> S2["2. The GPU"]
+    classDef here fill:#f3e3c3,stroke:#6b4220,stroke-width:3px,color:#152a50
+    class S5 here
+```
+
 | Page | What you will understand | Reading time |
 |---|---|---|
 | [What assistants can and cannot do](what-assistants-can-do.md) | Reading versus acting, confident mistakes, secrets, hidden instructions. | 8 min |
@@ -27,5 +37,6 @@ keep a human in charge of every change.
 | [Tools for agents: MCP](tools-for-agents-mcp.md) | MCP servers, tools as permissions, authorization, a read-only server for on-call. | 10 min |
 | [Hidden instructions](hidden-instructions.md) | Prompt injection through names, logs and tickets, and the defences that hold. | 8 min |
 | [Ask your own runbooks](ask-your-runbooks.md) | RAG step by step, and what keeps answers honest. | 10 min |
+| [Recap of step 5](recap.md) | What you can do now, five things to remember, and an exercise on the island's assistant. | 8 min |
 
 **Previous step:** [4. Run AI on OpenStack](../run/index.md). Back to the [start](../index.md).
