@@ -32,6 +32,21 @@ numbers, the **parameters**, also called **weights**.
 | Size | Kilobytes to megabytes | Gigabytes to hundreds of gigabytes |
 | Changing its behaviour | Edit the code | Train it again, or give it different input |
 
+Training is a loop, repeated billions of times:
+
+```mermaid
+flowchart LR
+    EX["An example<br/>input and expected answer"] --> M["The model<br/>with its current weights"]
+    M --> PR["Its answer"]
+    PR --> CMP{"Compare with<br/>the expected answer"}
+    CMP -->|"the error"| ADJ["Adjust every weight<br/>a little, to reduce it"]
+    ADJ --> M
+```
+
+The comparison gives one number, the **error** (or *loss*). The adjustment step works out, for every weight, in which
+direction a small change would reduce that error, and moves each weight a little that way. Nobody writes the weights:
+they are what remains when the loop stops.
+
 ## Parameters: the numbers that hold what was learned
 
 Picture a mixing desk with billions of knobs. Each input (a sentence, an image) flows through the desk; every knob
@@ -79,6 +94,38 @@ it, with room to spare ([How much memory a model needs](../hardware/memory-a-mod
 
 Most private clouds will **serve** models (inference), sometimes **adapt** them (fine-tuning), and rarely train a large
 model from scratch ([Four uses, four infrastructures](four-uses.md)).
+
+## What a model file contains
+
+When you download an open model, you get a folder, not a program. On Hugging Face, the usual place to publish open
+models, the folder of a language model typically holds:
+
+| File | What it is | Why an operator cares |
+|---|---|---|
+| A configuration file (`config.json`) | The shape of the model: number of layers, of attention heads, size of each layer, context length | It gives the numbers needed to compute the KV cache ([How much memory a model needs](../hardware/memory-a-model-needs.md)) |
+| The tokenizer files | The vocabulary and the rules that cut text into tokens | The serving software needs them with the weights |
+| The weights, in several shards (`*.safetensors`) | The parameters, split into files of a few GB | Their total size is the first figure to check; they are read at every start |
+| A licence and a model card | What you may do with the model, how it was trained and evaluated | Read them before you serve the model to users |
+
+The code that runs these weights is not in the folder: it is in the serving software (step 4), which knows the
+architecture named in the configuration file. This is why the same weights can be served by several programs.
+
+## Layers: the order in which the knobs are turned
+
+The billions of parameters are not one flat list. They are grouped in **layers**, applied one after the other: the
+output of a layer is the input of the next. A large language model has a few dozen identical layers stacked, plus a
+layer at the entry that turns tokens into numbers and one at the exit that turns numbers back into a probability for
+every token of the vocabulary.
+
+```mermaid
+flowchart LR
+    T["Tokens of the text"] --> E["Entry layer<br/>tokens to numbers"]
+    E --> L1["Layer 1"] --> L2["Layer 2"] --> LD["..."] --> LN["Layer N"]
+    LN --> O["Exit layer<br/>probability of each next token"]
+```
+
+For infrastructure, two consequences: every layer must be read for every token produced, and a model can be cut
+between GPUs layer by layer or inside each layer ([Linking GPUs](../hardware/linking-gpus.md)).
 
 ## Common mistakes
 

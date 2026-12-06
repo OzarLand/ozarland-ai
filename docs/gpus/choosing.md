@@ -19,19 +19,19 @@ tags: [gpu, decision, pci-passthrough, vgpu, mig, design]
 
 ## The decision path
 
-```text
-1. Does one instance need the memory of a whole GPU (or several)?
-      yes ─► whole GPU by PCI passthrough            (training, large models)
-      no  ─► 2.
-2. Is a vGPU licence possible (budget, vendor support)?
-      no  ─► whole GPU, smaller cards, or more users per instance (one serving platform for many)
-      yes ─► 3.
-3. Do the users need isolated memory bandwidth and faults (one noisy user must not slow the others)?
-      yes ─► MIG-backed vGPU                         (on GPUs with MIG)
-      no  ─► time-sliced vGPU
-4. Must instances move while running for maintenance?
-      yes ─► vGPU as mediated device, with the libvirt/QEMU/kernel minimums, and the vendor's support for your GPU
-      no  ─► any of the above, with planned restarts
+```mermaid
+flowchart TB
+    Q1{"Does one instance need<br/>a whole GPU or more?"}
+    Q1 -->|yes| PT["Whole GPU by PCI passthrough<br/>training, large models"]
+    Q1 -->|no| Q2{"Is a vGPU licence possible?"}
+    Q2 -->|no| SV["Whole GPUs shared by one serving platform<br/>or smaller cards"]
+    Q2 -->|yes| Q3{"Must users be isolated<br/>from each other's load?"}
+    Q3 -->|yes| MIG["MIG-backed vGPU"]
+    Q3 -->|no| TS["Time-sliced vGPU"]
+    MIG --> Q4{"Must instances move<br/>while running?"}
+    TS --> Q4
+    Q4 -->|yes| LM["vGPU as mediated device,<br/>with the libvirt, QEMU, kernel minimums<br/>and the vendor's support"]
+    Q4 -->|no| PR["Planned restarts for maintenance"]
 ```
 
 ## What each choice gives up

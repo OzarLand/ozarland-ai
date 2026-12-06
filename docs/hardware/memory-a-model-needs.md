@@ -74,7 +74,30 @@ Serve the 8B model above in BF16, for 20 users at once, with up to 8,000 tokens 
 3. Activations and overhead: say 5 GB.
 4. Total: about 41 GB. It fits on one 80 GB GPU, with room for more users.
 
+```mermaid
+pie showData
+    title GB of GPU memory, 8B model, 20 users, 8,000 tokens each
+    "Weights (BF16)" : 16
+    "KV cache" : 20
+    "Activations and overhead" : 5
+    "Free on an 80 GB GPU" : 39
+```
+
 The same users on a 70B model in BF16 need 140 GB of weights alone: at least two 80 GB GPUs, before the KV cache.
+
+## What serving software does to these numbers
+
+Serving software has tricks that change the KV cache part, the one that grows with users:
+
+| Technique | What it does | Effect on memory |
+|---|---|---|
+| Paged KV cache | Stores the cache in small blocks allocated as tokens arrive, instead of reserving the longest context for every request | Little memory wasted; more requests fit. Introduced by vLLM's PagedAttention ([paper](https://arxiv.org/abs/2309.06180)) |
+| Prefix caching | Shares the cache of a common beginning (a long system prompt, the same documents) between requests | The shared part is stored once |
+| KV cache quantization | Stores keys and values in 8 bits instead of 16 | Halves the cache, with a possible small loss of quality |
+| Limiting the context | Caps the tokens per request (`--max-model-len` in vLLM) | Bounds the worst case |
+
+They change the result of the worked example, not the method: compute the weights, then what is left for the cache,
+then measure ([Size an inference platform](../run/size-a-platform.md)).
 
 ## Fine-tuning and training
 

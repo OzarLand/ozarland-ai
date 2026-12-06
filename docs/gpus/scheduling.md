@@ -19,18 +19,14 @@ Version read: Nova `33.0.2` ([Sources](../reference/sources.md)).
 
 ## Two passes
 
-```text
-flavor:  vcpus 16, ram 128 GB, resources:VGPU=1, trait:CUSTOM_L40S=required
-   │
-   ▼
-Placement: "which providers have VCPU 16, MEMORY_MB 131072 and one VGPU,
-            under a tree that has the trait CUSTOM_L40S?"   -> allocation candidates
-   │
-   ▼
-Scheduler filters: compute up? image fits? PCI device free and on the right NUMA node?  -> hosts
-   │
-   ▼
-Weighers sort the hosts, the first one is claimed.
+```mermaid
+flowchart TB
+    F["Flavor<br/>VCPU 16, RAM 128 GB,<br/>resources:VGPU=1,<br/>trait:CUSTOM_L40S=required"] --> P
+    P["Placement<br/>which providers have the resources,<br/>in a tree with the trait?"] -->|"allocation candidates"| FI
+    FI["Scheduler filters<br/>compute up? image fits?<br/>PCI device free, right NUMA node?"] -->|"hosts that pass"| W
+    W["Weighers sort the hosts"] --> C["First host claimed:<br/>allocation written in Placement"]
+    P -.->|"empty list"| NV["NoValidHost"]
+    FI -.->|"no host passes"| NV
 ```
 
 What Placement knows: resource classes (`VGPU`, `CUSTOM_PCI_10DE_20B5`, your `CUSTOM_` classes), inventories, traits

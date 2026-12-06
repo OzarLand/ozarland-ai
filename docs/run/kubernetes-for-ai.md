@@ -19,13 +19,16 @@ OpenStack in general, the academy's [OKD section](https://academy.ozarland.com/o
 
 ## Two schedulers, one GPU
 
-```text
-OpenStack (Nova)                 Kubernetes
-----------------                 ----------
-flavor gpu.l40s.1  ─► instance ─► worker node "gpu-worker-1"
-                                   advertises nvidia.com/gpu: 1
-                                        │
-                                   pod requests nvidia.com/gpu: 1 ─► runs on gpu-worker-1
+```mermaid
+flowchart LR
+    subgraph OS["OpenStack: Nova places GPUs on instances"]
+        F["Flavor gpu.l40s.1"] --> I["Instance on a<br/>host with a free GPU"]
+    end
+    subgraph K8S["Kubernetes: places pods on nodes"]
+        N["Worker node gpu-worker-1<br/>advertises nvidia.com/gpu: 1"]
+        P["Pod asks for<br/>nvidia.com/gpu: 1"] --> N
+    end
+    I -->|"joins the cluster"| N
 ```
 
 Nova decides which host gives a GPU to the instance. Kubernetes decides which pod uses that GPU. A pod asking for a

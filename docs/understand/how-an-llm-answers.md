@@ -39,6 +39,17 @@ answer, the serving software repeats a loop:
 
 An answer of 500 tokens is 500 turns of this loop. Each turn runs the whole model.
 
+```mermaid
+flowchart LR
+    TXT["Text so far<br/>prompt + tokens already written"] --> MOD["Run the whole model"]
+    MOD --> PROB["Probability of<br/>every possible next token"]
+    PROB --> PICK["Pick one token"]
+    PICK --> END{"End token<br/>or length limit?"}
+    END -->|no| APP["Append it to the text"]
+    APP --> TXT
+    END -->|yes| ANS["The answer"]
+```
+
 ## Two phases: prefill and decode
 
 Serving software splits the work in two phases, and they stress the GPU differently:
@@ -50,6 +61,22 @@ Serving software splits the work in two phases, and they stress the GPU differen
 
 This is why users see a short wait before the first word (prefill, the **time to first token**), then words arriving
 at a steady pace (decode, **tokens per second**).
+
+```mermaid
+sequenceDiagram
+    participant U as User
+    participant S as Serving software
+    participant G as GPU
+    U->>S: prompt of 2,000 tokens
+    S->>G: prefill: all 2,000 tokens in one pass
+    G-->>S: first token
+    S-->>U: first word (time to first token)
+    loop one pass per token
+        S->>G: decode: read every weight, write one token
+        G-->>S: next token
+        S-->>U: next word
+    end
+```
 
 ## Worked example: why bandwidth sets the speed
 
@@ -77,6 +104,30 @@ To avoid recomputing the whole conversation at every turn of the loop, the model
 token already processed: the **KV cache** (keys and values of its attention layers). It grows by a fixed amount per
 token, for every user being served. A long context, or many users at once, can need more GPU memory for the KV cache
 than for the weights themselves ([How much memory a model needs](../hardware/memory-a-model-needs.md)).
+
+## Picking a token: why the same question gets different answers
+
+Step 3 of the loop, "pick one token", is a choice the serving software makes, with settings the application sends
+with each request:
+
+| Setting | What it does | Effect |
+|---|---|---|
+| Temperature | Sharpens or flattens the probabilities before picking | 0 always takes the most likely token: the same answer every time. Higher values give more varied answers |
+| Top-p (nucleus) | Picks only among the most likely tokens whose probabilities add up to p | Cuts off unlikely tokens, even at a high temperature |
+| Maximum tokens | Stops the loop after a number of tokens | Caps the length, the time and the cost of an answer |
+
+For operations work (explaining a log, writing a runbook), applications usually ask for a low temperature: the same
+question then gives the same answer, which is easier to check.
+
+## Batching, seen from the GPU
+
+During decode, one user alone leaves most of the GPU's compute idle: the GPU waits for the weights to arrive from
+memory. Serving software therefore runs the next token of **many requests in the same pass**: the weights are read
+once, and used for all of them. Requests join and leave the batch at every turn of the loop (*continuous batching*),
+so a short answer does not wait for a long one to finish.
+
+The price is memory: each request in the batch has its own KV cache. The number of requests a GPU can serve at once is
+set by the memory left after the weights, which is why step 2 computes both.
 
 ## Common mistakes
 

@@ -49,6 +49,20 @@ Kolla merges, in this order, its template and your files into each nova-compute'
 The API and scheduler services follow the same pattern, without the last line
 [CODE: `kolla-ansible/ansible/roles/nova/tasks/config.yml:57-68`].
 
+```mermaid
+flowchart LR
+    T["Kolla's template<br/>nova.conf.j2"] --> M{"merge_configs<br/>later files win"}
+    G["global.conf"] --> M
+    N["nova.conf"] --> M
+    S["nova/nova-compute.conf"] --> M
+    H["nova/&lt;host&gt;/nova.conf"] --> M
+    HS["nova/&lt;host&gt;/nova-compute.conf"] --> M
+    M --> R["/etc/kolla/nova-compute/nova.conf<br/>on that host"]
+```
+
+Each source is rendered as a Jinja template before the merge; a key set in a later file replaces the same key of an
+earlier one.
+
 **Only the GPU hosts.** There is no per-group directory, but the override files are rendered as Jinja templates
 [CODE: `kolla-ansible/ansible/action_plugins/merge_configs.py:164-177`], so a condition on the inventory groups works:
 

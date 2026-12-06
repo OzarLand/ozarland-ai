@@ -27,12 +27,23 @@ RAG gives it the text to answer from, and lets you check where each answer came 
 
 ## The four steps
 
-```text
-             once, and at every runbook change                         at every question
-             ---------------------------------                         -----------------
-runbooks ─► 1. chunks ─► 2. embeddings ─► index          question ─► embedding ─► 3. search ─► top chunks
-                                                                                               │
-                                                         4. prompt = rules + chunks + question ─► model ─► answer + citations
+```mermaid
+flowchart LR
+    subgraph Once["Once, and at every runbook change"]
+        RB["Runbooks"] --> C["1. Chunks<br/>title, status, date kept"]
+        C --> E["2. Embeddings"]
+        E --> IX[("Index")]
+    end
+    subgraph Each["At every question"]
+        Q["Question"] --> QE["Embedding of<br/>the question"]
+        QE --> S["3. Search<br/>vectors + keywords"]
+        IX --> S
+        S --> TOP["Closest chunks"]
+        TOP --> P["4. Prompt<br/>rules + chunks + question"]
+        Q --> P
+        P --> M["Model"]
+        M --> A["Answer<br/>with citations"]
+    end
 ```
 
 1. **Chunks.** Cut each runbook into passages of a few hundred words, along its headings, keeping the title, the

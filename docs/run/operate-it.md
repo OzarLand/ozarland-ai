@@ -25,6 +25,22 @@ tags: [operations, monitoring, dcgm, prometheus, maintenance, troubleshooting]
 | GPU | Memory used and free, utilisation, temperature, power, XID errors | DCGM exporter in the guest (or on bare metal), `nvidia-smi` |
 | Service | Time to first token, tokens per second, requests waiting, errors | The inference server's metrics |
 
+```mermaid
+flowchart TB
+    subgraph SVC["Service (platform team)"]
+        S1["Time to first token"] & S2["Requests waiting"] & S3["Errors"]
+    end
+    subgraph GPUL["GPU (inside the instance)"]
+        G1["Memory used"] & G2["Utilisation"] & G3["XID errors"] & G4["Temperature, power"]
+    end
+    subgraph OSL["OpenStack (operator)"]
+        O1["GPUs free per class"] & O2["Instances in ERROR"] & O3["Host health"]
+    end
+    SVC --> GPUL --> OSL
+```
+
+Read from the top when users complain, from the bottom when a host alerts.
+
 The DCGM exporter publishes, by default, among others: `DCGM_FI_DEV_GPU_UTIL`, `DCGM_FI_DEV_FB_USED`,
 `DCGM_FI_DEV_FB_FREE`, `DCGM_FI_DEV_GPU_TEMP`, `DCGM_FI_DEV_POWER_USAGE` and `DCGM_FI_DEV_XID_ERRORS`
 [DOC: [DCGM exporter metrics](https://docs.nvidia.com/datacenter/dcgm/latest/reference/dcgm-exporter-metrics.html)].
@@ -73,6 +89,18 @@ The time to first token of the company assistant triples at 9:00.
 3. **Fix:** restore the balancing; no OpenStack change needed.
 
 The scenario is an illustration ([NOT AVAILABLE: no maintainer platform; community feedback welcome]).
+
+## A first set of alerts
+
+| Alert | Why | Who acts |
+|---|---|---|
+| XID errors on a GPU | Driver or hardware fault, often before a crash | Platform team, then operator if the host is at fault |
+| Requests waiting above a threshold for several minutes | Users wait: add a replica or find the imbalance | Platform team |
+| Free GPUs of a class below the spare kept | The next failure or maintenance will hurt | Operator |
+| GPU temperature or power at its limit | The GPU slows itself down | Operator, with the data centre |
+| Licence not obtained (vGPU) | The guest runs degraded | Operator (licence server) and image owner |
+
+Start with few alerts that someone acts on, rather than many that everyone ignores.
 
 ## Common mistakes
 

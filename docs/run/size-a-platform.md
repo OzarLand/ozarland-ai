@@ -28,6 +28,14 @@ tags: [inference, sizing, capacity, gpu, kv-cache]
 | What answer speed is acceptable? | Throughput per user |
 | What happens if one GPU host fails? | Spare replicas |
 
+```mermaid
+flowchart LR
+    IN["Model, precision,<br/>peak concurrent requests,<br/>context length"] --> P1["Pass 1: memory<br/>GPUs per replica<br/>(computed)"]
+    P1 --> P2["Pass 2: throughput<br/>requests per replica<br/>(measured)"]
+    P2 --> P3["Pass 3: replicas<br/>+ spare for failure<br/>and maintenance"]
+    P3 --> OUT["Number of GPUs,<br/>spread over hosts"]
+```
+
 "500 users" usually means a few dozen requests in flight at the same moment. Ask for the peak of **concurrent
 requests**, or measure it on a pilot.
 
@@ -75,6 +83,19 @@ on 80 GB GPUs.
 
 The figure of 35 is an assumption for the example: measure your own
 ([NOT AVAILABLE: no maintainer measurement; community feedback welcome]).
+
+## Inputs that move the result most
+
+| Change | Effect on the number of GPUs |
+|---|---|
+| Context per request doubled | KV cache doubled: fewer requests per replica, sometimes more GPUs per replica |
+| 4-bit weights instead of BF16 | Weights divided by four: more memory for the cache, sometimes one GPU instead of two; check the quality on your tasks |
+| A model twice as large | Weights doubled, and usually slower tokens: both passes get worse |
+| Peak concurrency doubled | Replicas roughly doubled, once memory and throughput per replica are fixed |
+| A faster GPU generation | More throughput per replica; memory per GPU decides whether the replica shape changes |
+
+Re-run the three passes whenever one of these inputs changes: model, precision, context and peak are product decisions,
+and each one has a cost in GPUs.
 
 ## Common mistakes
 

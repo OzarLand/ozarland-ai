@@ -42,11 +42,12 @@ version, so fast starts make the whole platform easier to operate.
 
 ## A simple pattern for serving
 
-```text
-object storage (reference)          GPU instance
-models/qwen2.5-7b-instruct/  ──►    volume /srv/models (local cache)  ──►  inference server
-          ▲                          filled once, at first start
-          └── uploaded once, after checks (licence, checksum)
+```mermaid
+flowchart LR
+    SRC["Model published<br/>by its authors"] -->|"checked once:<br/>licence, checksum"| OBJ[("Object storage<br/>reference copy")]
+    OBJ -->|"first start only"| VOL[("Volume /srv/models<br/>cache of one server")]
+    VOL -->|"every start"| SRV["Inference server"]
+    SRV --> GPU["GPU memory"]
 ```
 
 - **One reference copy**, uploaded once, with its checksum and licence noted.

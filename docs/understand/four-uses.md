@@ -48,6 +48,15 @@ and puts the relevant passages into the prompt.
 3. At question time, the question is turned into a vector, the closest passages are found, and they are given to the
    LLM with the question.
 
+```mermaid
+flowchart LR
+    Q["Question"] --> EMB["Embedding model"]
+    EMB --> IDX[("Vector index<br/>of your documents")]
+    IDX -->|"closest passages"| LLM["LLM"]
+    Q --> LLM
+    LLM --> A["Answer from<br/>your documents"]
+```
+
 - **Compute:** inference only, for the LLM and the embedding model.
 - **Storage:** the documents and the vector index.
 - **Security:** the index holds copies of your documents. Who can query it must match who could read the originals.
@@ -56,6 +65,16 @@ and puts the relevant passages into the prompt.
 
 A model that can call tools (run a command, read a file, query an API) and decide the next step from the result, over
 several turns.
+
+```mermaid
+flowchart LR
+    G["Goal given<br/>by a person"] --> M["Model decides<br/>the next step"]
+    M -->|"call a tool"| T["Tool<br/>command, file, API"]
+    T -->|"result"| M
+    M -->|"done"| R["Report to the person"]
+```
+
+Each turn of this loop is a model call, with a context that grows with every tool result.
 
 - **Compute:** inference, but many calls per task, with long and growing contexts.
 - **Network:** access to the systems the tools act on.
@@ -70,6 +89,22 @@ several turns.
 | Fine-tuning | One to a few, for days | High | Rarely needed | Leaking training data |
 | RAG | One or more, all day | Model + KV cache | Not needed | Exposing documents |
 | Agents | One or more, all day | Model + long contexts | Not needed | Actions on real systems |
+
+## They combine
+
+Real projects mix the four. A company assistant is often an LLM **served** for everyone, with **RAG** over internal
+documents, and sometimes **agents** for a few tasks; a team may **fine-tune** a small model for one job, such as
+classifying tickets. For the infrastructure, the common base is the same: **inference**, all day, on GPUs that must not
+run out of memory. Training from scratch remains the exception.
+
+```mermaid
+flowchart TB
+    INF["Inference: a model served all day<br/>(steps 2 to 4)"]
+    FT["Fine-tuning<br/>adapts the model, now and then"] --> INF
+    RAG["RAG<br/>brings your documents to it"] --> INF
+    AG["Agents<br/>let it call tools"] --> INF
+    TR["Training from scratch<br/>rare in a private cloud"] -.-> INF
+```
 
 ## Common mistakes
 

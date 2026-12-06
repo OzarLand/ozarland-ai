@@ -39,6 +39,21 @@ linked by the fastest path available.
 For a virtual machine this matters: giving a VM two GPUs that are linked by NVLink is not the same as giving it two
 GPUs that only share PCIe. Which GPUs a VM gets is a scheduling question ([step 3](../gpus/index.md)).
 
+```mermaid
+flowchart TB
+    subgraph SRV["One GPU server"]
+        CPU["CPUs and RAM"]
+        SW["NVLink switches"]
+        G1["GPU"] & G2["GPU"] & G3["GPU"] & G4["GPU"] --- SW
+        CPU ---|"PCIe"| G1 & G2 & G3 & G4
+        NIC["Network cards<br/>for RDMA"] ---|"PCIe"| CPU
+    end
+    NIC ===|"InfiniBand or RoCE"| FAB["Fabric to the<br/>other GPU servers"]
+```
+
+Three paths, three speeds: NVLink between the GPUs of a server, PCIe between a GPU and the rest of the server, the
+RDMA network between servers.
+
 ## Between servers: RDMA networks
 
 Training across servers moves large amounts of data between GPUs of different machines. Two technologies are common:
@@ -59,6 +74,36 @@ card must then be given to the VM itself, usually as an SR-IOV virtual function 
 | Serving a model larger than one server | Fast RDMA network between the servers that hold it |
 | Fine-tuning with LoRA | Usually none |
 | Training or full fine-tuning across servers | Critical: often as many fast network ports as GPUs |
+
+## The three ways to split, drawn
+
+```mermaid
+flowchart TB
+    subgraph TP["Tensor parallelism"]
+        direction LR
+        TA["GPU 1: half of every layer"] <-->|"every layer"| TB2["GPU 2: other half"]
+    end
+    subgraph PP["Pipeline parallelism"]
+        direction LR
+        PA["GPU 1: layers 1 to 40"] -->|"once per step"| PB["GPU 2: layers 41 to 80"]
+    end
+    subgraph DP["Data parallelism"]
+        direction LR
+        DA["GPU 1: whole model, data A"] <-->|"each training step"| DB["GPU 2: whole model, data B"]
+    end
+    TP ~~~ PP ~~~ DP
+```
+
+Large training runs combine the three: tensor parallelism inside a server, pipeline and data parallelism across
+servers. For serving, tensor parallelism inside one server is the common case.
+
+## Why a VM's GPUs should be neighbours
+
+When a VM gets two GPUs for one model, the traffic of tensor parallelism goes between them at every layer of every
+token. Two GPUs on the same NVLink fabric exchange it many times faster than two GPUs that talk only through PCIe and
+the CPUs. In OpenStack, nothing in a flavor says "these two GPUs must be NVLink neighbours": the safe design is to give
+whole servers' worth of GPUs to such VMs, or to describe the pairs with traits in Placement
+([Scheduling and capacity](../gpus/scheduling.md)).
 
 ## Common mistakes
 

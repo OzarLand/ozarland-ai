@@ -30,6 +30,15 @@ tags: [assistants, agents, operations, safety, llm]
 
 All of these produce **text a human reads**. Nothing changes on the platform.
 
+```mermaid
+flowchart LR
+    E["Evidence you choose to share<br/>logs, configs, outputs<br/>(secrets redacted)"] --> AS["Assistant<br/>explains, lists checks,<br/>drafts the plan"]
+    AS --> H{"A person who<br/>owns the platform"}
+    H -->|"runs read-only checks"| E
+    H -->|"decides and runs<br/>the change"| P["Production"]
+    AS -. "never" .-> P
+```
+
 ## Where it is dangerous
 
 A language model predicts likely text ([How an LLM answers](../understand/how-an-llm-answers.md)). That is background,

@@ -19,13 +19,13 @@ tags: [inference, vllm, serving, gpu, openstack]
 
 ## The pieces, from the hardware up
 
-```text
-user ──HTTP──► inference server (vLLM, in a container)
-                   │ loads the model weights from disk or object storage
-                   ▼
-               CUDA + NVIDIA guest driver (inside the instance)
-                   ▼
-               GPU given by Nova (passthrough or vGPU)
+```mermaid
+flowchart TB
+    U["Users and applications"] -->|"HTTPS, OpenAI-compatible API"| LB["Proxy or load balancer<br/>TLS, keys"]
+    LB --> S["Inference server (vLLM)<br/>in a container"]
+    ST[("Volume or object storage<br/>model weights")] -->|"loaded at start"| S
+    S --> D["CUDA and NVIDIA guest driver<br/>inside the instance"]
+    D --> G["GPU given by Nova<br/>passthrough or vGPU"]
 ```
 
 | Layer | Who provides it | Note |

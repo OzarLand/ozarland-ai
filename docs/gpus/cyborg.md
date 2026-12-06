@@ -27,14 +27,21 @@ for accelerators, and a flavor points to it with `accel:device_profile`
 (ARQs), waits until Cyborg has bound them, then attaches the devices.
 [DOC: [Cyborg documentation](https://docs.openstack.org/cyborg/latest/)]
 
-```text
-flavor: accel:device_profile = gpu-a100
-   │
-nova-api ──► Cyborg: create ARQs from the profile
-   │
-scheduler ─► Placement (Cyborg's inventory)
-   │
-nova-compute ─► Cyborg: bind ARQs on this host ─► attach the device to the guest
+```mermaid
+sequenceDiagram
+    participant API as nova-api
+    participant CY as Cyborg
+    participant SCH as nova-scheduler
+    participant PL as Placement
+    participant CMP as nova-compute
+    Note over API: flavor with accel:device_profile = gpu-a100
+    API->>CY: create accelerator requests (ARQs) from the profile
+    SCH->>PL: find a host with the accelerators (Cyborg's inventory)
+    PL-->>SCH: allocation candidates
+    SCH->>CMP: build the instance on the chosen host
+    CMP->>CY: bind the ARQs on this host
+    CY-->>CMP: bound (device ready)
+    CMP->>CMP: attach the device to the guest
 ```
 
 ## What it costs in 2026.1

@@ -74,10 +74,13 @@ Since Stein, the compute node is the root resource provider (CPU, memory, disk) 
 provider** named `<host>_pci_<address>`, carrying the `VGPU` inventory
 [CODE: `nova/doc/source/admin/virtual-gpu.rst:244-300`]:
 
-```text
-compute-07                       VCPU 48, MEMORY_MB 65442, DISK_GB 49
- ├─ compute-07_pci_0000_84_00_0  VGPU 16
- └─ compute-07_pci_0000_85_00_0  VGPU 16
+```mermaid
+flowchart TB
+    ROOT["compute-07 (root provider)<br/>VCPU 48, MEMORY_MB 65442, DISK_GB 49"]
+    G1["compute-07_pci_0000_84_00_0<br/>VGPU 16"]
+    G2["compute-07_pci_0000_85_00_0<br/>VGPU 16"]
+    ROOT --> G1
+    ROOT --> G2
 ```
 
 ```console

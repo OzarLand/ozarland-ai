@@ -19,12 +19,20 @@ Version read: Nova `33.0.2` ([Sources](../reference/sources.md)).
 
 ## The chain, in one picture
 
-```text
-compute node                      controllers                       user
-------------                      -----------                       ----
-[pci] device_spec  ->  device is  [pci] alias       ->  alias has   flavor
-"this GPU may be       tracked    "a100 = vendor 10de,   a name      pci_passthrough:alias = a100:1
- handed out"                       product 20b5"                     -> instance gets one A100
+```mermaid
+flowchart LR
+    subgraph CN["Compute node"]
+        DS["[pci] device_spec<br/>this GPU may be handed out"]
+    end
+    subgraph CT["Controllers and compute nodes"]
+        AL["[pci] alias<br/>a100 = vendor 10de, product 20b5"]
+    end
+    subgraph US["User"]
+        FL["Flavor<br/>pci_passthrough:alias = a100:1"]
+    end
+    DS -->|"device tracked"| AL
+    AL -->|"name requested"| FL
+    FL --> IN["Instance with one A100"]
 ```
 
 Each link fails in its own way. A device not matched by `device_spec` is invisible to Nova. An alias missing on the
