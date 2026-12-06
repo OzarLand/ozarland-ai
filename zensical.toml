@@ -55,7 +55,15 @@ nav = [
     "gpus/choosing.md",
     "gpus/cyborg.md",
   ] },
-  { "4. Run AI on OpenStack" = ["run/index.md"] },
+  { "4. Run AI on OpenStack" = [
+    "run/index.md",
+    "run/serve-a-model.md",
+    "run/size-a-platform.md",
+    "run/kubernetes-for-ai.md",
+    "run/store-models-and-data.md",
+    "run/train-across-servers.md",
+    "run/operate-it.md",
+  ] },
   { "5. AI for operators" = ["operators/index.md"] },
   { "Reference" = [
     "reference/glossary.md",

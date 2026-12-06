@@ -14,7 +14,7 @@ a page named next to it. The list grows with the steps.
 | Short name | Repository | Tag | Read by |
 |---|---|---|---|
 | `nova` | openstack/nova | `33.0.2` | Step 3 (OpenStack 2026.1) |
-| `kolla-ansible` | openstack/kolla-ansible | `22.2.0` | Step 3 (OpenStack 2026.1) |
+| `kolla-ansible` | openstack/kolla-ansible | `22.2.0` | Steps 3 and 4 (OpenStack 2026.1) |
 
 OpenStack 2026.2 is read for the "What changes in 2026.2" boxes of step 3: Nova `34.0.0` is published; Kolla-Ansible
 2026.2 had no final release on 2026-12-06 (`23.0.0.0rc2`).
@@ -28,6 +28,12 @@ OpenStack 2026.2 is read for the "What changes in 2026.2" boxes of step 3: Nova 
 | [Nova: Filtering hosts by isolating aggregates](https://docs.openstack.org/nova/latest/reference/isolate-aggregates.html) | Step 3, keeping GPU hosts for GPU instances |
 | [Kolla-Ansible: Nova guide](https://docs.openstack.org/kolla-ansible/latest/reference/compute/nova-guide.html) | Step 3, provider configuration |
 | [Cyborg documentation](https://docs.openstack.org/cyborg/latest/) | Step 3, Cyborg |
+| [vLLM quickstart](https://docs.vllm.ai/en/latest/getting_started/quickstart/), [online serving](https://docs.vllm.ai/en/latest/serving/online_serving/), [Docker](https://docs.vllm.ai/en/latest/deployment/docker/) | Step 4, serving a model |
+| [Red Hat AI Inference: key vLLM server arguments](https://docs.redhat.com/en/documentation/red_hat_ai_inference/3.4/html/vllm_server_arguments/key-server-arguments-server-arguments) | Step 4, vLLM options |
+| [About the NVIDIA GPU Operator](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/index.html), [installing it](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/getting-started.html) | Step 4, Kubernetes |
+| [DCGM exporter metrics](https://docs.nvidia.com/datacenter/dcgm/latest/reference/dcgm-exporter-metrics.html) | Step 4, monitoring |
+| [Neutron SR-IOV guide](https://docs.openstack.org/neutron/latest/admin/config-sriov.html) | Step 4, training networks |
+| [NCCL environment variables](https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/env.html) | Step 4, training networks |
 | [Nova 2026.2 release notes](https://docs.openstack.org/releasenotes/nova/2026.2.html) | Step 3, what changes in 2026.2 |
 | [Cyborg 2026.2 release notes](https://docs.openstack.org/releasenotes/cyborg/2026.2.html) | Step 3, Cyborg |
 | [NVIDIA Virtual GPU Software, Linux with KVM release notes](https://docs.nvidia.com/vgpu/latest/grid-vgpu-release-notes-generic-linux-kvm) | Steps 2 and 3, vGPU |

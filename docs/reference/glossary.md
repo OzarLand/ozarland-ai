@@ -73,6 +73,10 @@ Agent
 :   A model that can call tools (run a command, read a file, query an API) to reach a goal over several steps. On a
     production cloud, what it is allowed to call is the main question.
 
+Inference server
+:   The program that loads a model on the GPU and answers requests over HTTP, batching many users together. vLLM is
+    one ([Serve a model](../run/serve-a-model.md)).
+
 ## Hardware
 
 GPU
@@ -111,6 +115,14 @@ vGPU
 MIG (Multi-Instance GPU)
 :   A feature of some NVIDIA data-centre GPUs that cuts one GPU into isolated instances, each with its own memory and
     cores. Unlike time-sharing, one instance cannot slow down another.
+
+XID error
+:   An error the NVIDIA driver reports for a driver or hardware fault on a GPU. It is the first GPU signal to alert on
+    ([Operate it](../run/operate-it.md)).
+
+NCCL
+:   NVIDIA's library for exchanges between GPUs, used by training frameworks. Its settings choose which network the
+    exchanges use ([Train across servers](../run/train-across-servers.md)).
 
 IOMMU
 :   The part of a server that controls which memory a device may read and write. It must be on for a device to be given
