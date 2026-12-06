@@ -31,7 +31,7 @@ MCP was given to the Agentic AI Foundation, under the Linux Foundation, in Decem
 [DOC: [Agentic AI Foundation, MCP update of July 2026](https://aaif.io/blog/mcp-graduates-to-enterprise-infrastructure-stateless-architecture-formal-governance-and-security)].
 
 ```mermaid
-flowchart LR
+flowchart TB
     P["Operator"] --> H["AI application (host)<br/>with its model"]
     H --> C1["MCP client"]
     H --> C2["MCP client"]

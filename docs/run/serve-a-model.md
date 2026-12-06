@@ -90,7 +90,7 @@ Two choices in this example are deliberate:
 - **The model is small and openly licensed.** Qwen3-8B has 8.2 billion parameters, about 16 GB in BF16, under the
   Apache 2.0 licence [DOC: [Qwen3-8B model card](https://huggingface.co/Qwen/Qwen3-8B)]: it fits on one data-centre
   GPU with room for the KV cache. It is a *thinking* model by default, so expect longer answers than its size suggests
-  ([How a large language model answers](../understand/how-an-llm-answers.md#models-that-think-before-they-answer)).
+  ([Models that think](../understand/models-that-think.md)).
 
 Running this exact sequence is [NOT AVAILABLE: no maintainer lab; community feedback welcome].
 

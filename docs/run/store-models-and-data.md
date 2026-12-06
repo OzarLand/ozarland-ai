@@ -43,7 +43,7 @@ version, so fast starts make the whole platform easier to operate.
 ## A simple pattern for serving
 
 ```mermaid
-flowchart LR
+flowchart TB
     SRC["Model published<br/>by its authors"] -->|"checked once:<br/>licence, checksum"| OBJ[("Object storage<br/>reference copy")]
     OBJ -->|"first start only"| VOL[("Volume /srv/models<br/>cache of one server")]
     VOL -->|"every start"| SRV["Inference server"]

@@ -35,7 +35,7 @@ numbers, the **parameters**, also called **weights**.
 Training is a loop, repeated billions of times:
 
 ```mermaid
-flowchart LR
+flowchart TB
     EX["An example<br/>input and expected answer"] --> M["The model<br/>with its current weights"]
     M --> PR["Its answer"]
     PR --> CMP{"Compare with<br/>the expected answer"}
@@ -118,7 +118,7 @@ layer at the entry that turns tokens into numbers and one at the exit that turns
 every token of the vocabulary.
 
 ```mermaid
-flowchart LR
+flowchart TB
     T["Tokens of the text"] --> E["Entry layer<br/>tokens to numbers"]
     E --> L1["Layer 1"] --> L2["Layer 2"] --> LD["..."] --> LN["Layer N"]
     LN --> O["Exit layer<br/>probability of each next token"]

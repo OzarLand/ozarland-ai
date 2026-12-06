@@ -28,7 +28,7 @@ RAG gives it the text to answer from, and lets you check where each answer came 
 ## The four steps
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph Once["Once, and at every runbook change"]
         RB["Runbooks"] --> C["1. Chunks<br/>title, status, date kept"]
         C --> E["2. Embeddings"]

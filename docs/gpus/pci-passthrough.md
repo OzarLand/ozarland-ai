@@ -20,7 +20,7 @@ Version read: Nova `33.0.2` ([Sources](../reference/sources.md)).
 ## The chain, in one picture
 
 ```mermaid
-flowchart LR
+flowchart TB
     subgraph CN["Compute node"]
         DS["[pci] device_spec<br/>this GPU may be handed out"]
     end

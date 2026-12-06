@@ -31,7 +31,7 @@ tags: [assistants, agents, operations, safety, llm]
 All of these produce **text a human reads**. Nothing changes on the platform.
 
 ```mermaid
-flowchart LR
+flowchart TB
     E["Evidence you choose to share<br/>logs, configs, outputs<br/>(secrets redacted)"] --> AS["Assistant<br/>explains, lists checks,<br/>drafts the plan"]
     AS --> H{"A person who<br/>owns the platform"}
     H -->|"runs read-only checks"| E

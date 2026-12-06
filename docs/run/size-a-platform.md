@@ -29,7 +29,7 @@ tags: [inference, sizing, capacity, gpu, kv-cache]
 | What happens if one GPU host fails? | Spare replicas |
 
 ```mermaid
-flowchart LR
+flowchart TB
     IN["Model, precision,<br/>peak concurrent requests,<br/>context length"] --> P1["Pass 1: memory<br/>GPUs per replica<br/>(computed)"]
     P1 --> P2["Pass 2: throughput<br/>requests per replica<br/>(measured)"]
     P2 --> P3["Pass 3: replicas<br/>+ spare for failure<br/>and maintenance"]

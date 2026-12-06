@@ -30,7 +30,7 @@ A mixture-of-experts model replaces part of each layer by many smaller blocks of
 for that token. The next token may go to other experts.
 
 ```mermaid
-flowchart LR
+flowchart TB
     T["Token"] --> R{"Router<br/>picks a few experts"}
     R -->|"chosen"| E1["Expert 3"]
     R -->|"chosen"| E2["Expert 17"]

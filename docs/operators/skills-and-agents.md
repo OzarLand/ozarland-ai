@@ -30,7 +30,7 @@ The OzarLand skills use this open format, and their reference files are plain Ma
 any model [CODE: `ozarland-academy/docs/skills/index.md:13-17`, `ozarland-academy/docs/skills/index.md:349-353`].
 
 ```mermaid
-flowchart LR
+flowchart TB
     U["Your question"] --> A["Assistant reads the<br/>skills' descriptions"]
     A -->|"matches"| S["Loads SKILL.md"]
     S -->|"when needed"| R["Reads its reference files"]
