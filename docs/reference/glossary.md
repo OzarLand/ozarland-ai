@@ -112,6 +112,22 @@ MIG (Multi-Instance GPU)
 :   A feature of some NVIDIA data-centre GPUs that cuts one GPU into isolated instances, each with its own memory and
     cores. Unlike time-sharing, one instance cannot slow down another.
 
+IOMMU
+:   The part of a server that controls which memory a device may read and write. It must be on for a device to be given
+    safely to a virtual machine ([PCI passthrough in Nova](../gpus/pci-passthrough.md)).
+
+VFIO (`vfio-pci`)
+:   The Linux framework, and its driver, that hands a device to QEMU. A GPU given whole to a guest is bound to
+    `vfio-pci` instead of the vendor driver.
+
+SR-IOV and virtual function (VF)
+:   SR-IOV lets one PCI device appear as several, called virtual functions. Recent NVIDIA GPUs deliver vGPUs as virtual
+    functions ([How a GPU reaches a guest](../gpus/four-ways.md)).
+
+Mediated device (mdev)
+:   A virtual device created by a host driver from a physical one, such as a vGPU cut from a GPU. Nova creates them
+    from the types listed in `[devices] enabled_mdev_types` ([Virtual GPUs in Nova](../gpus/vgpu.md)).
+
 ## OpenStack
 
 Nova
@@ -125,3 +141,19 @@ Placement
 Flavor
 :   The size of an instance: CPUs, memory, disk, and extra requirements such as a GPU. Users get a GPU by choosing a
     flavor that asks for one.
+
+Resource provider and resource class
+:   In Placement, a resource provider is something that has resources (a host, or one GPU of a host); a resource class
+    is a kind of resource (`VCPU`, `VGPU`, `CUSTOM_PCI_10DE_20B5`). A flavor asks for amounts of classes.
+
+Trait
+:   A label on a resource provider, such as `CUSTOM_GPU_A100`. Flavors can require or forbid traits, which is how you
+    pick a GPU model or keep GPU hosts for GPU instances ([Scheduling and capacity](../gpus/scheduling.md)).
+
+PCI alias
+:   A name, set in Nova's configuration, for a kind of PCI device. A flavor asks for devices by alias, for example
+    `pci_passthrough:alias = a100:1`.
+
+Cyborg
+:   The OpenStack accelerator service, which discovers devices and hands them to Nova through device profiles. For GPUs
+    it is optional ([Cyborg or Nova alone](../gpus/cyborg.md)).
