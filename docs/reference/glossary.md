@@ -14,7 +14,8 @@ with the steps.
 
 Model
 :   A program whose behaviour is learned from data instead of written by hand. For infrastructure, a model is mostly a
-    large file of numbers that must be loaded into memory before it can answer.
+    large file of numbers that must be loaded into memory before it can answer
+    ([What a model is](../understand/what-is-a-model.md)).
 
 Parameter (weight)
 :   One of the numbers a model learned; a model has billions of them. The number of parameters, multiplied by the size
@@ -37,19 +38,36 @@ Large language model (LLM)
 
 Token
 :   The piece of text a language model reads and writes, often part of a word. Speed and cost are counted in tokens per
-    second.
+    second ([How a large language model answers](../understand/how-an-llm-answers.md)).
+
+Prefill and decode
+:   The two phases of answering: reading the whole prompt at once (prefill), then writing the answer one token at a time
+    (decode). Prefill is limited by compute, decode by memory bandwidth.
 
 Context window
 :   The number of tokens a model can take into account at once: the question, the documents given to it and its own
     answer. A longer context needs more GPU memory while the model runs.
 
+KV cache
+:   What a language model keeps in GPU memory for every token already processed, so that it does not recompute it. It
+    grows with the context and the number of users, and can outgrow the weights
+    ([How much memory a model needs](../hardware/memory-a-model-needs.md#the-kv-cache)).
+
 Quantization
 :   Storing each parameter with fewer bits (for example 8 or 4 instead of 16). The model then needs less GPU memory,
     usually with a small loss of quality.
 
+LoRA
+:   A way to fine-tune a model by training a small set of extra parameters instead of all of them. It needs far less
+    GPU memory than a full fine-tuning.
+
+Embedding
+:   A list of numbers that represents the meaning of a text; texts with close meanings get close embeddings. RAG uses
+    embeddings to find the passages that match a question.
+
 RAG (retrieval-augmented generation)
 :   Giving a model the passages of your own documents that match a question, before it answers. It lets a model answer
-    from your runbooks without being trained on them.
+    from your runbooks without being trained on them ([Four uses](../understand/four-uses.md)).
 
 Agent
 :   A model that can call tools (run a command, read a file, query an API) to reach a goal over several steps. On a
@@ -59,11 +77,27 @@ Agent
 
 GPU
 :   A processor made of thousands of small cores that run the same operation on many numbers at once. The calculations
-    of a model are of that kind, so they run much faster on a GPU than on a CPU.
+    of a model are of that kind, so they run much faster on a GPU than on a CPU ([Why GPUs](../hardware/why-gpus.md)).
+
+HBM (high-bandwidth memory)
+:   The memory stacked next to a data-centre GPU, read at several terabytes per second. Its bandwidth sets the speed of
+    decoding.
 
 GPU memory (VRAM)
 :   The memory on the GPU board itself, separate from the server's RAM. A model must fit in it, which makes it the first
     limit to check.
+
+NVLink
+:   NVIDIA's direct link between GPUs, much faster than PCIe. It matters when one model is split over several GPUs
+    ([Linking GPUs](../hardware/linking-gpus.md)).
+
+Tensor parallelism
+:   Splitting every layer of a model over several GPUs, which then exchange data at every layer. It needs the fastest
+    links between those GPUs.
+
+RDMA
+:   Remote direct memory access: a network card reads or writes another machine's memory without its CPU. Training
+    across servers relies on it, over InfiniBand or RoCE.
 
 Passthrough
 :   Giving a whole physical device, such as a GPU, to one virtual machine. The guest drives it directly, with almost no
@@ -71,7 +105,8 @@ Passthrough
 
 vGPU
 :   A slice of a physical GPU presented to a virtual machine as a GPU of its own, by the vendor's driver on the host.
-    Several guests share one physical GPU.
+    Several guests share one physical GPU, in turns (time-sliced) or on MIG instances (MIG-backed)
+    ([Sharing a GPU](../hardware/sharing-a-gpu.md)).
 
 MIG (Multi-Instance GPU)
 :   A feature of some NVIDIA data-centre GPUs that cuts one GPU into isolated instances, each with its own memory and
