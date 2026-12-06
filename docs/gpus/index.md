@@ -20,6 +20,16 @@ Kolla-Ansible 22.2.0), with boxes on what changes in 2026.2 ([Sources](../refere
 > - Placement counts the GPUs; flavors ask for them; traits and aggregates keep GPU hosts for GPU instances.
 > - Cold operations work; **live migration** has conditions. Plan maintenance around free GPUs of the same kind.
 
+**Where this step sits.** A question goes down these five layers; this step is the highlighted one
+([the whole picture](../index.md#the-whole-picture)).
+
+```mermaid
+flowchart LR
+    S5["5. Assistants<br/>for operators"] --> S4["4. The service<br/>that answers"] --> S1["1. The model"] --> S3["3. OpenStack<br/>gives the GPU"] --> S2["2. The GPU"]
+    classDef here fill:#f3e3c3,stroke:#6b4220,stroke-width:3px,color:#152a50
+    class S3 here
+```
+
 | Page | What you will understand | Reading time |
 |---|---|---|
 | [How a GPU reaches a guest](four-ways.md) | The two Nova mechanisms and the four ways, and how to tell which one a host uses. | 8 min |
@@ -30,6 +40,7 @@ Kolla-Ansible 22.2.0), with boxes on what changes in 2026.2 ([Sources](../refere
 | [Lifecycle of a GPU instance](lifecycle.md) | Live and cold migration, resize, evacuation, suspend, and draining a GPU host. | 12 min |
 | [Choose for the context](choosing.md) | A decision path and three scenarios. | 8 min |
 | [Cyborg or Nova alone](cyborg.md) | What Cyborg adds, what it blocks in 2026.1, what 2026.2 changes. | 10 min |
+| [Recap of step 3](recap.md) | What you can do now, five things to remember, and an exercise on the island's GPU hosts. | 8 min |
 
 Nothing here was run by the maintainers on GPU hardware: pages say so where a test is needed, and feedback from the
 community is welcome ([How to learn](../start/how-to-learn.md#what-this-site-does-not-do)).

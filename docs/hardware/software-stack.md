@@ -109,4 +109,4 @@ not the physical card. The deeper metrics for monitoring are in [Operate it](../
 
 ## Go further
 
-- Next step: [3. GPUs in OpenStack](../gpus/index.md).
+- Next: [Recap of step 2](recap.md), then [3. GPUs in OpenStack](../gpus/index.md).

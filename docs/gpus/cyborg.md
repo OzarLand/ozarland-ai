@@ -130,4 +130,4 @@ separate aggregates.
 ## Go further
 
 - Cyborg: [documentation](https://docs.openstack.org/cyborg/latest/).
-- Back to [Choose for the context](choosing.md), or on to [step 4](../run/index.md).
+- Back to [Choose for the context](choosing.md), or on to the [Recap of step 3](recap.md), then [step 4](../run/index.md).

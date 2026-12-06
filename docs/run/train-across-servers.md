@@ -74,6 +74,10 @@ A job that silently falls back to the slow interface is the most common surprise
 
 ## Worked example: a 4-instance training job
 
+> [!TIP]
+> **On the island.** The island does not train [its assistant](../start/the-island-case.md). This example is for the
+> day a team wants to adapt a larger model: Linh lays the training network.
+
 Four instances, each with 8 GPUs (flavor with `pci_passthrough:alias=h100:8`) and two ports: an ordinary port for
 management, an SR-IOV port on the training network.
 
@@ -112,11 +116,13 @@ Ironic then enrols the GPU servers like any bare-metal node; the GPUs, NVLink an
 
     Security groups, and transparent live migration (the port is detached during it).
 
-??? question "Which NCCL setting do you read first when a job is slow?"
+??? question "A training job on four instances is hardly faster than on one. Each instance has a management port and an SR-IOV port. What do you read first, and what do you expect to find?"
 
-    `NCCL_DEBUG=INFO`, to see which network and transport NCCL chose.
+    The output of `NCCL_DEBUG=INFO`, which says which network and transport NCCL chose. A common finding is that the
+    job talks over the management port instead of the SR-IOV port: `NCCL_IB_HCA` is not set to the RDMA device of
+    the SR-IOV port, or that device is not visible in the guest.
 
 ## Go further
 
 - Ironic: [documentation](https://docs.openstack.org/ironic/latest/).
-- Next step: [5. AI for operators](../operators/index.md).
+- Next: [Recap of step 4](recap.md), then [5. AI for operators](../operators/index.md).

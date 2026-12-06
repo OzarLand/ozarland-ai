@@ -103,9 +103,12 @@ traffic need the same fast ports and the same placement care.
 
 ## Check yourself
 
-??? question "Which of the three techniques needs no special network?"
+??? question "The island's assistant runs three replicas of an 8B model, one GPU each, and every question starts with the same long instructions. Which of the three techniques could help, and which are not needed?"
 
-    Routing by KV cache: it only chooses which replica gets a request.
+    Routing by KV cache could help: a request goes to a replica that already holds its prefix, and the prefill is
+    skipped. It needs no special network. Splitting prefill and decode, and expert parallelism, are for models
+    larger than one server or for much heavier traffic: not needed here. Independent replicas behind a load
+    balancer remain a sound choice.
 
 ??? question "What moves between the prefill pool and the decode pool?"
 

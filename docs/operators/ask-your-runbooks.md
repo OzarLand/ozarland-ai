@@ -76,6 +76,10 @@ offers `/v1/embeddings` and `/v1/chat/completions`, such as vLLM, serves both ki
 
 ## Worked example: "How do we recover a Galera node that is non-Primary?"
 
+> [!TIP]
+> **On the island.** This is the council's request itself ([the island's case](../start/the-island-case.md)): an
+> answer from the island's runbooks, which Ilyan keeps, with its sources.
+
 1. Search returns three chunks: the Galera recovery runbook (section "Decide: single node or cluster"), its
    "Must not do" list, and a post-mortem from last year.
 2. The prompt asks for an answer from these passages only, with citations.
@@ -96,9 +100,12 @@ offers `/v1/embeddings` and `/v1/chat/completions`, such as vLLM, serves both ki
 
 ## Check yourself
 
-??? question "What does retrieval add to a model?"
+??? question "Ren asks the island's assistant how to rotate Fernet keys. The island has no runbook on it. What should a well-built assistant answer?"
 
-    The passages of your own documents relevant to the question, so the model answers from them and cites them.
+    That the passages it found do not answer the question. The prompt asks for an answer from the retrieved
+    passages only, with citations: without a passage to cite, there is nothing to claim. An answer from the
+    model's general memory, presented as the island's procedure, would be the failure retrieval is there to
+    prevent.
 
 ??? question "Why combine keyword search with embeddings?"
 
@@ -110,4 +117,5 @@ offers `/v1/embeddings` and `/v1/chat/completions`, such as vLLM, serves both ki
 
 ## Go further
 
-- Back to the [start of the path](../index.md), or to the academy's [Operator skills](https://academy.ozarland.com/skills/).
+- Next: [Recap of step 5](recap.md), the last page of the path.
+- The academy's [Operator skills](https://academy.ozarland.com/skills/).

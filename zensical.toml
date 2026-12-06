@@ -28,6 +28,7 @@ nav = [
   { "Home" = [
     "index.md",
     "start/how-to-learn.md",
+    "start/the-island-case.md",
     "start/conventions.md",
   ] },
   { "For decision makers" = [
@@ -45,6 +46,7 @@ nav = [
     "understand/mixture-of-experts.md",
     "understand/models-that-think.md",
     "understand/open-weights-and-licences.md",
+    "understand/recap.md",
   ] },
   { "2. The hardware" = [
     "hardware/index.md",
@@ -54,6 +56,7 @@ nav = [
     "hardware/linking-gpus.md",
     "hardware/sharing-a-gpu.md",
     "hardware/software-stack.md",
+    "hardware/recap.md",
   ] },
   { "3. GPUs in OpenStack" = [
     "gpus/index.md",
@@ -65,6 +68,7 @@ nav = [
     "gpus/lifecycle.md",
     "gpus/choosing.md",
     "gpus/cyborg.md",
+    "gpus/recap.md",
   ] },
   { "4. Run AI on OpenStack" = [
     "run/index.md",
@@ -78,6 +82,7 @@ nav = [
     "run/gpus-in-kubernetes-with-dra.md",
     "run/distributed-inference.md",
     "run/train-across-servers.md",
+    "run/recap.md",
   ] },
   { "5. AI for operators" = [
     "operators/index.md",
@@ -87,6 +92,7 @@ nav = [
     "operators/tools-for-agents-mcp.md",
     "operators/hidden-instructions.md",
     "operators/ask-your-runbooks.md",
+    "operators/recap.md",
   ] },
   { "Reference" = [
     "reference/glossary.md",

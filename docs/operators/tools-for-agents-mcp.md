@@ -83,6 +83,10 @@ would a script that runs as you.
 
 ## Worked example: an MCP server for the on-call team
 
+> [!TIP]
+> **On the island.** Ren's team wants [the island's assistant](../start/the-island-case.md) to look at the cloud
+> itself, not only at the runbooks. Davi asks for read-only tools first.
+
 A team wants its assistant to answer "why are these VMs in ERROR?" with facts, not guesses.
 
 1. **Tools:** `server_show`, `server_list --status ERROR`, `compute_service_list`, `instance_action_list`,
@@ -109,10 +113,11 @@ A team wants its assistant to answer "why are these VMs in ERROR?" with facts, n
 
 ## Check yourself
 
-??? question "What are the three roles of MCP?"
+??? question "The on-call team asks to add a `server_reboot` tool to its read-only MCP server, 'for convenience'. What changes?"
 
-    Hosts (the AI applications), clients (connectors inside a host) and servers (services that offer tools, resources
-    and prompts).
+    Everything: a tool is a permission. The agent could then reboot any server its credential reaches, including
+    when a text it reads steers it. The server would need a role that can write, and each call a person's consent.
+    Keep the read-only server as it is; a reboot stays an action a person decides and runs.
 
 ??? question "Why give an OpenStack MCP server a reader role, even if the assistant is told never to change anything?"
 
