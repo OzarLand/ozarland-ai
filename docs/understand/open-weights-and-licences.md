@@ -62,8 +62,8 @@ flowchart TB
 ## Worked example: an internal assistant for operators
 
 > [!TIP]
-> **On the island.** Ilyan, the librarian, does this check for [the island's assistant](../start/the-island-case.md)
-> before anyone downloads a model: it will serve the island first, and perhaps the neighbouring islands later.
+> **The city case.** Ilyan does this check for [the city's assistant](../start/the-city-case.md)
+> before anyone downloads a model: it will serve the city first, and perhaps the neighbouring cities later.
 
 A team wants a model for an internal assistant, used by 300 people, that may later be offered to customers.
 
@@ -89,10 +89,10 @@ A team wants a model for an internal assistant, used by 300 people, that may lat
 
     Information about the training data, the code to train and run the system, and the parameters (weights).
 
-??? question "The island wants to offer its assistant to the neighbouring islands, for a fee. Its model is under Apache 2.0. May it? And with a model whose licence allows non-commercial use only?"
+??? question "The city wants to offer its assistant to the neighbouring cities, for a fee. Its model is under Apache 2.0. May it? And with a model whose licence allows non-commercial use only?"
 
     With Apache 2.0, yes: the licence allows commercial use, and serving the model to others. With a licence limited
-    to non-commercial use, no: the island would need another model, or an agreement with the publisher. This is
+    to non-commercial use, no: the city would need another model, or an agreement with the publisher. This is
     why the licence and the version of each model are recorded in the catalogue: the question comes back each time
     the use changes.
 

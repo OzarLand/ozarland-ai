@@ -77,8 +77,8 @@ offers `/v1/embeddings` and `/v1/chat/completions`, such as vLLM, serves both ki
 ## Worked example: "How do we recover a Galera node that is non-Primary?"
 
 > [!TIP]
-> **On the island.** This is the council's request itself ([the island's case](../start/the-island-case.md)): an
-> answer from the island's runbooks, which Ilyan keeps, with its sources.
+> **The city case.** This is the council's request itself ([the city case](../start/the-city-case.md)): an
+> answer from the city's runbooks, which Ilyan maintains, with its sources.
 
 1. Search returns three chunks: the Galera recovery runbook (section "Decide: single node or cluster"), its
    "Must not do" list, and a post-mortem from last year.
@@ -100,11 +100,11 @@ offers `/v1/embeddings` and `/v1/chat/completions`, such as vLLM, serves both ki
 
 ## Check yourself
 
-??? question "Ren asks the island's assistant how to rotate Fernet keys. The island has no runbook on it. What should a well-built assistant answer?"
+??? question "Ren asks the city's assistant how to rotate Fernet keys. The city has no runbook on it. What should a well-built assistant answer?"
 
     That the passages it found do not answer the question. The prompt asks for an answer from the retrieved
     passages only, with citations: without a passage to cite, there is nothing to claim. An answer from the
-    model's general memory, presented as the island's procedure, would be the failure retrieval is there to
+    model's general memory, presented as the city's procedure, would be the failure retrieval is there to
     prevent.
 
 ??? question "Why combine keyword search with embeddings?"

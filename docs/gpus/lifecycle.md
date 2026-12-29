@@ -109,8 +109,8 @@ hosts.
 ## Worked example: one host, three kinds of instance
 
 > [!TIP]
-> **On the island.** Kest must empty a GPU host for a firmware update. The replicas of [the island's
-> assistant](../start/the-island-case.md) are of the second kind in the table: a whole GPU by passthrough.
+> **The city case.** Karim must empty a GPU host for a firmware update. The replicas of [the city's
+> assistant](../start/the-city-case.md) are of the second kind in the table: a whole GPU by passthrough.
 
 A host runs: two inference instances on vGPUs (L40S, same type everywhere, libvirt 10 and QEMU 9 on all hosts), one
 instance with a whole H100 by passthrough, one training instance with two H100s.

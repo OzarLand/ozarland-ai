@@ -92,10 +92,10 @@ Firmware and driver updates of GPU hosts are changes like any other: the OzarLan
 ## Worked example: a Monday-morning alert
 
 > [!TIP]
-> **On the island.** Ren is the officer of the watch. One Monday, [the island's
-> assistant](../start/the-island-case.md) and its three replicas raise this alert.
+> **The city case.** Ren is on call. One Monday, [the city's
+> assistant](../start/the-city-case.md) and its three replicas raise this alert.
 
-The time to first token of the island's assistant triples at 9:00.
+The time to first token of the city's assistant triples at 9:00.
 
 1. **Service:** requests waiting grow on one replica out of three; the other two are idle → the load balancer sends
    everything to one replica.

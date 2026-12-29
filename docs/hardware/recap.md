@@ -1,6 +1,6 @@
 ---
 title: "Recap of step 2: what you know about the hardware"
-description: "Recap of step 2 of OzarLand AI: what you can do now, five things to remember about GPUs and their memory, and an exercise on the island's assistant."
+description: "Recap of step 2 of OzarLand AI: what you can do now, five things to remember about GPUs and their memory, and an exercise on the city's assistant."
 tags: [gpu, memory, recap, learning-path]
 ---
 
@@ -11,7 +11,7 @@ tags: [gpu, memory, recap, learning-path]
 >
 > - Step 2 gave you two numbers to read on any GPU: **its memory** (does the model fit?) and **its memory bandwidth** (how fast does it answer?).
 > - Serving memory is a sum: **weights + KV cache of every request + overhead.**
-> - The exercise below checks whether the island's assistant fits on one GPU when its use grows.
+> - The exercise below checks whether the city's assistant fits on one GPU when its use grows.
 
 **Before you start.** The pages of [step 2](index.md). This page is a summary: the explanations and the evidence are on the pages it
 links to.
@@ -34,11 +34,11 @@ links to.
 | 4 | **Inside a server, NVLink; between servers, an RDMA network.** Serving a model that fits in one server rarely needs the network | [Linking GPUs](linking-gpus.md) |
 | 5 | **Whole GPU, shared in turns, or cut in slices:** passthrough, time-sliced vGPU, MIG | [Sharing a GPU](sharing-a-gpu.md) |
 
-## Bring it together: the island's case
+## Bring it together: the city case
 
 The first trial of the assistant, with 20 requests at once, used about 42 GB
 ([worked example](memory-a-model-needs.md#worked-example-does-it-fit-on-one-80-gb-gpu)). The trial goes well, and two
-things change ([the island's case](../start/the-island-case.md)): 30 requests at once, and whole runbooks pasted into the questions, so up
+things change ([the city case](../start/the-city-case.md)): 30 requests at once, and whole runbooks pasted into the questions, so up
 to 16,000 tokens per request. Noor counts again, for the same 8B model in BF16 on one 80 GB GPU.
 
 ## Check yourself
@@ -59,7 +59,7 @@ to 16,000 tokens per request. Noor counts again, for the same 8B model in BF16 o
 
     Context length is a product decision with a price in GPUs.
 
-??? question "Should the island cut its GPUs into vGPUs or MIG slices for this assistant?"
+??? question "Should the city cut its GPUs into vGPUs or MIG slices for this assistant?"
 
     No. One copy of the model with its requests already uses most of a GPU, so there is nothing left to share. The
     instance gets the whole GPU by passthrough, and the sharing between people happens in the serving software,
@@ -68,4 +68,4 @@ to 16,000 tokens per request. Noor counts again, for the same 8B model in BF16 o
 ## Go further
 
 - Next step: [3. GPUs in OpenStack](../gpus/index.md).
-- [The island's case](../start/the-island-case.md): the figures and the people.
+- [The city case](../start/the-city-case.md): the figures and the people.

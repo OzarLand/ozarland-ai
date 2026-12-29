@@ -6,8 +6,6 @@ tags: [inference, kubernetes, openstack, training, operations, learning-path]
 
 # 4. Run AI on OpenStack
 
-<figure class="oz-scene"><img src="../assets/images/scenes/harbour-banner.webp" width="1400" height="350" alt="A harbour with a tall ship at the quay and a stone gate under banners."><figcaption>The harbour, where models are loaded and served to the island.</figcaption></figure>
-
 With GPU instances in place, the questions become practical: how to serve a model to users, how many GPUs that
 takes, where to keep the models, how to train on several servers, and how to keep it all running.
 
@@ -57,6 +55,6 @@ flowchart LR
 | [GPUs in Kubernetes with DRA](gpus-in-kubernetes-with-dra.md) | What DRA changes, the NVIDIA DRA driver, and Nova underneath. | 10 min |
 | [Distributed inference](distributed-inference.md) | Routing by KV cache, prefill and decode split, expert parallelism, llm-d. | 12 min |
 | [Train across servers](train-across-servers.md) | Why the network decides, SR-IOV, bare metal with Ironic, NCCL settings. | 10 min |
-| [Recap of step 4](recap.md) | The island's assistant from the council's request to a cost per token. | 10 min |
+| [Recap of step 4](recap.md) | The city's assistant from the council's request to a cost per token. | 10 min |
 
 **Previous step:** [3. GPUs in OpenStack](../gpus/index.md). **Next step:** [5. AI for operators](../operators/index.md).

@@ -190,7 +190,7 @@ check it before the next tenant; providers carry the `HW_PCI_ONE_TIME_USE` trait
 ## Worked example: one A100 per instance
 
 > [!TIP]
-> **On the island.** [The island's assistant](../start/the-island-case.md) gets whole GPUs. Kest prepares the hosts,
+> **The city case.** [The city's assistant](../start/the-city-case.md) gets whole GPUs. Karim prepares the hosts,
 > each with four A100 of 80 GB, and Jo writes the Nova settings.
 
 Goal: hosts with four A100 each; flavors with one or two GPUs.

@@ -1,6 +1,6 @@
 ---
 title: "Recap of step 1: what you know about models"
-description: "Recap of step 1 of OzarLand AI: what you can do now, five things to remember about models, and an exercise on the island's assistant that uses them together."
+description: "Recap of step 1 of OzarLand AI: what you can do now, five things to remember about models, and an exercise on the city's assistant that uses them together."
 tags: [ai, llm, recap, learning-path]
 ---
 
@@ -11,7 +11,7 @@ tags: [ai, llm, recap, learning-path]
 >
 > - Step 1 gave you the words: **weights, tokens, KV cache, batching,** and the four uses of AI.
 > - Two calculations are enough to judge a model before hosting it: **its size,** and **its top speed for one user.**
-> - The exercise below applies both to the island's assistant.
+> - The exercise below applies both to the city's assistant.
 
 **Before you start.** The pages of [step 1](index.md). This page is a summary: the explanations and the evidence are on the pages it
 links to.
@@ -35,12 +35,12 @@ links to.
 | 4 | **Four uses, four infrastructures.** Most private clouds serve models and add retrieval (RAG); few train | [Four uses, four infrastructures](four-uses.md) |
 | 5 | **Open weights are not always open source.** The licence says who may use the model, and for what | [Open weights and licences](open-weights-and-licences.md) |
 
-## Bring it together: the island's case
+## Bring it together: the city case
 
-The council wants an assistant that answers from the island's runbooks ([the island's case](../start/the-island-case.md)). LUMO brings
-three questions back from the library. Answer each one before you unfold it.
+The council wants an assistant that answers from the city's runbooks ([the city case](../start/the-city-case.md)). Three
+questions come first. Answer each one before you unfold it.
 
-The island's GPU reads its memory at 3,350 GB/s and has 80 GB of memory. Two models are on the table: the model of 8
+The city's GPU reads its memory at 3,350 GB/s and has 80 GB of memory. Two models are on the table: the model of 8
 billion parameters in BF16, and a model of 70 billion parameters stored in 4 bits (half a byte per parameter).
 
 ## Check yourself
@@ -56,7 +56,7 @@ billion parameters in BF16, and a model of 70 billion parameters stored in 4 bit
     is at best half as fast for each person. These are upper limits, not measurements: the real speed is measured in
     step 4.
 
-??? question "The council asks whether the model must be trained on the island's runbooks. What do you answer?"
+??? question "The council asks whether the model must be trained on the city's runbooks. What do you answer?"
 
     No. The request is to answer from the runbooks and to cite them: that is retrieval (RAG), not training. The
     model is served as it is, and the right passages are put in front of it with each question. No training
@@ -65,4 +65,4 @@ billion parameters in BF16, and a model of 70 billion parameters stored in 4 bit
 ## Go further
 
 - Next step: [2. The hardware](../hardware/index.md), starting with [Why GPUs](../hardware/why-gpus.md).
-- [The island's case](../start/the-island-case.md): the figures and the people.
+- [The city case](../start/the-city-case.md): the figures and the people.

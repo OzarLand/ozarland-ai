@@ -6,8 +6,6 @@ tags: [gpu, nova, placement, kolla-ansible, vgpu, pci-passthrough, learning-path
 
 # 3. GPUs in OpenStack
 
-<figure class="oz-scene"><img src="../assets/images/scenes/citadel-banner.webp" width="1400" height="350" alt="A white citadel with banners and waterfalls on a hill above the sea."><figcaption>The citadel above the harbour: the cloud that hands out the GPUs.</figcaption></figure>
-
 This step is for the people who run the cloud. It explains how Nova gives a GPU to an instance, how to configure it
 with Kolla-Ansible, and what it changes for scheduling and maintenance. It reads OpenStack 2026.1 (Nova 33.0.2,
 Kolla-Ansible 22.2.0), with boxes on what changes in 2026.2 ([Sources](../reference/sources.md)).
@@ -40,7 +38,7 @@ flowchart LR
 | [Lifecycle of a GPU instance](lifecycle.md) | Live and cold migration, resize, evacuation, suspend, and draining a GPU host. | 12 min |
 | [Choose for the context](choosing.md) | A decision path and three scenarios. | 8 min |
 | [Cyborg or Nova alone](cyborg.md) | What Cyborg adds, what it blocks in 2026.1, what 2026.2 changes. | 10 min |
-| [Recap of step 3](recap.md) | What you can do now, five things to remember, and an exercise on the island's GPU hosts. | 8 min |
+| [Recap of step 3](recap.md) | What you can do now, five things to remember, and an exercise on the city's GPU hosts. | 8 min |
 
 Nothing here was run by the maintainers on GPU hardware: pages say so where a test is needed, and feedback from the
 community is welcome ([How to learn](../start/how-to-learn.md#what-this-site-does-not-do)).

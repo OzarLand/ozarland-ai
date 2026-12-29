@@ -1,6 +1,6 @@
 ---
 title: "Recap of step 3: what you know about GPUs in OpenStack"
-description: "Recap of step 3 of OzarLand AI: what you can do now, five things to remember about GPUs in Nova and Kolla-Ansible, and an exercise on the island's GPU hosts."
+description: "Recap of step 3 of OzarLand AI: what you can do now, five things to remember about GPUs in Nova and Kolla-Ansible, and an exercise on the city's GPU hosts."
 tags: [openstack, nova, gpu, recap, learning-path]
 ---
 
@@ -11,7 +11,7 @@ tags: [openstack, nova, gpu, recap, learning-path]
 >
 > - Step 3 showed how Nova gives a GPU to an instance: **PCI passthrough** or **mediated devices**, counted in **Placement**, asked for by a **flavor**.
 > - With Kolla-Ansible it is plain Nova configuration in **override files**; the drivers stay on the host.
-> - The exercise below prepares the island's GPU hosts and plans their first maintenance.
+> - The exercise below prepares the city's GPU hosts and plans their first maintenance.
 
 **Before you start.** The pages of [step 3](index.md). It reads OpenStack 2026.1, like the whole step. This page is a summary: the explanations and the evidence are on the pages it
 links to.
@@ -35,10 +35,10 @@ links to.
 | 4 | **Kolla-Ansible 22.2.0 has no GPU switch, and does not add `PciPassthroughFilter`.** Both go in override files | [Configure with Kolla-Ansible](configure-with-kolla.md) |
 | 5 | **Maintenance of a GPU host is mostly a planned stop and restart,** and it needs free GPUs of the same kind elsewhere | [Lifecycle of a GPU instance](lifecycle.md) |
 
-## Bring it together: the island's case
+## Bring it together: the city case
 
-The island has four GPU hosts, each with four A100 of 80 GB: 16 GPUs. The assistant needs three instances with one
-whole GPU each ([the island's case](../start/the-island-case.md)). Kest prepares the hosts, Jo writes the configuration.
+The city has four GPU hosts, each with four A100 of 80 GB: 16 GPUs. The assistant needs three instances with one
+whole GPU each ([the city case](../start/the-city-case.md)). Karim prepares the hosts, Jo writes the configuration.
 
 > [!IMPORTANT]
 > **Not tested here** [NOT AVAILABLE: no maintainer lab]. The answers below follow the pages of this step, which are
@@ -47,7 +47,7 @@ whole GPU each ([the island's case](../start/the-island-case.md)). Kest prepares
 
 ## Check yourself
 
-??? question "Which mechanism does the island use, and which pieces of configuration does Jo write?"
+??? question "Which mechanism does the city use, and which pieces of configuration does Jo write?"
 
     PCI passthrough: one whole GPU per instance. Jo writes a **device specification** on the GPU hosts (which
     devices may be handed out), an **alias** `a100` that names them, and a **flavor** that asks for one
@@ -61,7 +61,7 @@ whole GPU each ([the island's case](../start/the-island-case.md)). Kest prepares
     memory and the free GPUs become unusable
     ([Scheduling and capacity](scheduling.md#keep-gpu-hosts-for-gpu-instances)).
 
-??? question "Kest must empty one GPU host for a firmware update. It runs one of the three instances of the assistant. What is the plan?"
+??? question "Karim must empty one GPU host for a firmware update. It runs one of the three instances of the assistant. What is the plan?"
 
     Live migration is refused for a passed-through GPU, so the instance stops and restarts: a cold migration, in a
     window agreed with the people of the watch. The destination needs one free A100. During the move the two other
@@ -71,4 +71,4 @@ whole GPU each ([the island's case](../start/the-island-case.md)). Kest prepares
 ## Go further
 
 - Next step: [4. Run AI on OpenStack](../run/index.md).
-- [The island's case](../start/the-island-case.md): the figures and the people.
+- [The city case](../start/the-city-case.md): the figures and the people.

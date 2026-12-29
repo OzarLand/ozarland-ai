@@ -6,8 +6,6 @@ tags: [gpu, hardware, learning-path]
 
 # 2. The hardware
 
-<figure class="oz-scene"><img src="../assets/images/scenes/workshop-banner.webp" width="1400" height="350" alt="A workshop terrace with brass cabinets, gauges and tools, open on the sea."><figcaption>The workshop: brass machines and their cabinets, where the hardware is explained.</figcaption></figure>
-
 Most questions about hosting AI come down to two numbers: how much GPU memory a model needs, and how fast data moves to
 and between GPUs. This step teaches how to work them out, then how a GPU is shared and what software runs on it.
 
@@ -36,6 +34,6 @@ flowchart LR
 | [Linking GPUs](linking-gpus.md) | Splitting a model, PCIe and NVLink, RDMA networks, and when they matter. | 10 min |
 | [Sharing a GPU](sharing-a-gpu.md) | Passthrough, time-sliced vGPU, MIG and MIG-backed vGPU compared. | 12 min |
 | [The software stack](software-stack.md) | Drivers, CUDA, containers, frameworks, and who installs what. | 8 min |
-| [Recap of step 2](recap.md) | What you can do now, five things to remember, and an exercise on the island's assistant. | 8 min |
+| [Recap of step 2](recap.md) | What you can do now, five things to remember, and an exercise on the city's assistant. | 8 min |
 
 **Previous step:** [1. Understand AI](../understand/index.md). **Next step:** [3. GPUs in OpenStack](../gpus/index.md).

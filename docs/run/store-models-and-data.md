@@ -67,8 +67,8 @@ training framework.
 ## Worked example: a model catalogue
 
 > [!TIP]
-> **On the island.** Safa keeps the volumes of the island. This is the catalogue Safa sets up, so that every replica
-> of [the assistant](../start/the-island-case.md) loads the same checked files.
+> **The city case.** Safa looks after storage. This is the catalogue Safa sets up, so that every replica
+> of [the assistant](../start/the-city-case.md) loads the same checked files.
 
 A platform team serves four models to several teams.
 
