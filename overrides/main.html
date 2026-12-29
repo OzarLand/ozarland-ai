@@ -7,6 +7,12 @@
 -#}
 {% extends "base.html" %}
 
+{#- The bar of the path, above the header of the site. -#}
+{% block header %}
+  {% include "partials/bar.html" %}
+  {{ super() }}
+{% endblock %}
+
 {% block extrahead %}
   {{ super() }}
   {% if page and page.content and '<pre class="mermaid">' in page.content %}

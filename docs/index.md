@@ -13,8 +13,8 @@ OzarLand AI is a learning path for people who run infrastructure. It starts from
 needs a GPU) and ends where an OpenStack operator works every day: giving GPUs to instances, serving models on a
 private cloud, and using AI assistants safely on production.
 
-It is a space of [OzarLand](https://ozarland.com/), next to [OzarLand Academy](https://academy.ozarland.com/), which
-teaches how to deploy and operate OpenStack itself.
+It is a subject of the last stage, [Advanced](https://ozarland.com/advanced/), of the path of OzarLand. The stages before
+it teach how to deploy and operate OpenStack itself.
 
 </div>
 <figure class="oz-scene"><img src="assets/images/scenes/network.webp" width="1600" height="900" alt="Dozens of operators at their desks in the dark, seen from above and linked by lines of light."></figure>
