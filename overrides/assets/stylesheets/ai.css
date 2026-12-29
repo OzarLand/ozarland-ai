@@ -5,6 +5,7 @@
  *   1. DOC evidence chip      [DOC]: stated by the vendor's or the project's documentation
  *   2. Learning blocks        "In one minute", "Check yourself"
  *   3. Home                   the first screen
+ *   4. Header                 the logo is in the bar of the path, above
  */
 
 /* --------------------------------------------------------- 1. DOC chip */
@@ -77,4 +78,10 @@
   .md-typeset figure.oz-scene {
     display: none;
   }
+}
+
+/* ------------------------------------------------------------ 4. Header */
+
+.md-header .md-logo {
+  display: none;
 }

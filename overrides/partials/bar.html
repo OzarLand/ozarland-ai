@@ -1,0 +1,18 @@
+{#-
+  The bar of the path of OzarLand, the same at the top of its five sites: this site is a subject of the last stage.
+  Its style, assets/stylesheets/bar.css, is a copy of site/assets/bar.css of OzarLand/ozarland.
+-#}
+{% set oz_links %}<a href="https://ozarland.com/understand/"><span>1</span>Understand</a>
+<a href="https://ozarland.com/use/"><span>2</span>Use</a>
+<a href="https://ozarland.com/deploy/"><span>3</span>Deploy</a>
+<a href="https://ozarland.com/operate/"><span>4</span>Operate</a>
+<a href="https://ozarland.com/repair/"><span>5</span>Repair</a>
+<a href="https://ozarland.com/advanced/" aria-current="true"><span>6</span>Advanced</a>{% endset %}
+<header class="ozb">
+  <div class="ozb__row">
+    <a class="ozb__brand" href="https://ozarland.com/"><img src="{{ 'assets/images/favicon.svg' | url }}" alt="" width="30" height="30">OzarLand</a>
+    <nav class="ozb__stages" aria-label="Stages of the path">{{ oz_links }}</nav>
+    <div class="ozb__side"><a href="https://ozarland.com/search/">Search</a><a class="ozb__incident" href="https://ozarland.com/incident/">Incident</a></div>
+  </div>
+  <details class="ozb__pick"><summary>Stage 6 of 6: Advanced</summary><nav aria-label="All the stages">{{ oz_links }}</nav></details>
+</header>

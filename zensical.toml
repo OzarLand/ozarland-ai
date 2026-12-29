@@ -20,7 +20,7 @@ docs_dir = "docs"
 site_dir = "site"
 use_directory_urls = true
 
-extra_css = ["assets/stylesheets/portal.css", "assets/stylesheets/ai.css"]
+extra_css = ["assets/stylesheets/portal.css", "assets/stylesheets/bar.css", "assets/stylesheets/ai.css"]
 
 # The learning path, in five steps. A step that is not written yet has one
 # page, its index, that says what it will hold.
