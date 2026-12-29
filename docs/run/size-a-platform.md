@@ -70,13 +70,13 @@ replicas = ceil( peak concurrent requests / capacity of one replica ) + spare
 Spare is at least one replica if a GPU host can fail or be drained; more if GPU hosts hold several replicas each.
 Remember that maintenance of GPU instances means restarts ([Lifecycle](../gpus/lifecycle.md)).
 
-## Worked example: the island's assistant
+## Worked example: the city's assistant
 
 > [!TIP]
-> **On the island.** This is the centre of [the island's case](../start/the-island-case.md). Noor, who keeps the
+> **The city case.** This is the centre of [the city case](../start/the-city-case.md). Noor, who follows the
 > inventory, turns the council's request into a number of GPUs.
 
-The assistant of the island: an 8-billion-parameter model in BF16, peak of 60 concurrent requests, up to 8,000 tokens
+The assistant of the city: an 8-billion-parameter model in BF16, peak of 60 concurrent requests, up to 8,000 tokens
 each, on 80 GB GPUs.
 
 1. **Memory per replica.** Weights 16 GB; KV cache at 128 KiB per token × 8,000 × 60 ≈ 63 GB; overhead 5 GB. Total
@@ -112,7 +112,7 @@ and each one has a cost in GPUs.
 
 ## Check yourself
 
-??? question "Same model and GPUs as the island's assistant, but the peak is 100 requests, and the measurement gives 35 requests per replica. How many replicas, and does one replica still fit on one GPU?"
+??? question "Same model and GPUs as the city's assistant, but the peak is 100 requests, and the measurement gives 35 requests per replica. How many replicas, and does one replica still fit on one GPU?"
 
     ceil(100 ÷ 35) = 3, plus 1 spare = 4 replicas. Memory of one replica: 16 GB of weights, 35 requests × about 1 GB
     of KV cache ≈ 37 GB, 5 GB of overhead: about 58 GB, under the 72 GB usable. The KV cache is the part that

@@ -6,10 +6,8 @@ tags: [ai, llm, gpu, openstack, learning-path]
 
 # Learn AI, then run it on OpenStack
 
-<div class="oz-hero" markdown>
-<div class="oz-plate" markdown>
-
-<p class="oz-tagline">The island's library has a new wing: AI, from the machine up.</p>
+<div class="oz-home" markdown>
+<div markdown>
 
 OzarLand AI is a learning path for people who run infrastructure. It starts from zero (what a model is, why it
 needs a GPU) and ends where an OpenStack operator works every day: giving GPUs to instances, serving models on a
@@ -19,7 +17,7 @@ It is a space of [OzarLand](https://ozarland.com/), next to [OzarLand Academy](h
 teaches how to deploy and operate OpenStack itself.
 
 </div>
-<figure class="oz-scene"><img src="assets/images/scenes/hero-great-book.webp" width="1280" height="800" alt="A young explorer in a blue cape and boots stands beside a great open book on a lectern, in a sunny library open on the sea."></figure>
+<figure class="oz-scene"><img src="assets/images/scenes/network.webp" width="1600" height="900" alt="Dozens of operators at their desks in the dark, seen from above and linked by lines of light."></figure>
 </div>
 
 > [!NOTE]
@@ -46,7 +44,7 @@ teaches how to deploy and operate OpenStack itself.
 | Deciding, not configuring | [For decision makers](decide/index.md) | half an hour |
 
 Three pages help all along: [How to learn with this site](start/how-to-learn.md),
-[the island's case](start/the-island-case.md), which runs through every step, and
+[the city case](start/the-city-case.md), which runs through every step, and
 [Conventions](start/conventions.md), for the evidence labels and the versions.
 
 ## The whole picture
@@ -82,8 +80,6 @@ gave a GPU to. Step 5 looks at the first box: what happens when the one who asks
 operators.
 
 ## The learning path
-
-<figure class="oz-scene"><img src="assets/images/scenes/chapters-map.webp" width="1200" height="675" loading="lazy" alt="An open parchment book shows an island with a continuous dotted route connecting circular markers."><figcaption>Five steps across the island, from the first idea of a model to AI that helps the operators.</figcaption></figure>
 
 <div class="grid cards" markdown>
 

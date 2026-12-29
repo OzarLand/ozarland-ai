@@ -6,8 +6,6 @@ tags: [ai, llm, learning-path]
 
 # 1. Understand AI
 
-<figure class="oz-scene"><img src="../assets/images/scenes/library-banner.webp" width="1400" height="350" alt="A white library with a domed observatory and a telescope on a terrace above the sea."><figcaption>The library of the island, with its observatory: where the first ideas of AI are read.</figcaption></figure>
-
 Before hosting AI, it helps to know what it is made of. This step explains it for someone who knows servers but not
 machine learning: no mathematics beyond multiplication, one idea per page.
 
@@ -38,6 +36,6 @@ flowchart LR
 | [Mixture of experts](mixture-of-experts.md) | Going deeper: total and active parameters, memory, speed, and when the network matters. | 10 min |
 | [Models that think](models-that-think.md) | Going deeper: thinking tokens, what they cost, when to turn them off. | 8 min |
 | [Open weights and licences](open-weights-and-licences.md) | Open weights, open source AI, and what to check in a model licence. | 8 min |
-| [Recap of step 1](recap.md) | What you can do now, five things to remember, and an exercise on the island's assistant. | 8 min |
+| [Recap of step 1](recap.md) | What you can do now, five things to remember, and an exercise on the city's assistant. | 8 min |
 
 **Next step:** [2. The hardware](../hardware/index.md).

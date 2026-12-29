@@ -17,9 +17,11 @@ Guidance for Claude Code sessions working in this repository.
   to him in French, in simple words.
 - The site teaches: one idea per page, the page parts of `docs/start/how-to-learn.md`, three "Check yourself"
   questions with folded answers (`??? question`).
-- One case runs through the site, the island's assistant (`docs/start/the-island-case.md`): worked examples that fit
-  it open with a `> [!TIP]` box starting with `**On the island.**`, and keep its figures. Each step ends with a
+- One case runs through the site, the city's assistant (`docs/start/the-city-case.md`): worked examples that fit
+  it open with a `> [!TIP]` box starting with `**The city case.**`, and keep its figures. Each step ends with a
   `recap.md` page. At least one of the three questions of a page is a calculation or a case, not recall.
+- The style is the one of `docs/brand/README.md` in OzarLand/ozarland. No island, no mascot, no fictional world, in
+  pictures or in words. `overrides/assets/stylesheets/portal.css` is the file of OzarLand Academy, copied as it is.
 - Diagrams must fit the text column without sideways scrolling, at 1280 px and on a phone. On a phone a
   left-to-right flowchart is drawn top to bottom; when that is not enough, the diagram carries its own phone version:
   a `%% narrow:` line followed by that version, each line starting with `%% `

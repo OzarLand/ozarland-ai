@@ -24,7 +24,7 @@ suggests three reading paths.
 | **In one minute** | Three or four lines at the top: what you will understand, and why it matters to someone who runs infrastructure. |
 | **Before you start** | The pages to read first, with a link. Nothing else is assumed. |
 | **One idea per section** | Each section explains one thing, with a diagram or a comparison when the idea is abstract. |
-| **Worked example** | A calculation done step by step, or a command explained line by line. A box **On the island** says where the example sits in [the case that runs through the site](the-island-case.md). |
+| **Worked example** | A calculation done step by step, or a command explained line by line. A box **The city case** says where the example sits in [the case that runs through the site](the-city-case.md). |
 | **Common mistakes** | What people often believe, and what is true instead. |
 | **Check yourself** | Three questions. The answers are folded: try first, then open them. |
 | **Go further** | The sources of the page, and the next page of the path. |

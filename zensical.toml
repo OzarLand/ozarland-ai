@@ -28,7 +28,7 @@ nav = [
   { "Home" = [
     "index.md",
     "start/how-to-learn.md",
-    "start/the-island-case.md",
+    "start/the-city-case.md",
     "start/conventions.md",
   ] },
   { "For decision makers" = [

@@ -84,7 +84,7 @@ would a script that runs as you.
 ## Worked example: an MCP server for the on-call team
 
 > [!TIP]
-> **On the island.** Ren's team wants [the island's assistant](../start/the-island-case.md) to look at the cloud
+> **The city case.** Ren's team wants [the city's assistant](../start/the-city-case.md) to look at the cloud
 > itself, not only at the runbooks. Davi asks for read-only tools first.
 
 A team wants its assistant to answer "why are these VMs in ERROR?" with facts, not guesses.

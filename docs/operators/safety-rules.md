@@ -81,8 +81,8 @@ this page. Some teams run a model on their own GPUs for this reason; step 4 show
 ## Worked example: one rule saves a night
 
 > [!TIP]
-> **On the island.** Davi, the keeper of the lighthouse, wrote the rules of [the island's
-> assistant](../start/the-island-case.md): it guides, it does not steer. Here is one night where a rule mattered.
+> **The city case.** Davi, in charge of security, wrote the rules of [the city's
+> assistant](../start/the-city-case.md): it advises, it does not act. Here is one night where a rule mattered.
 
 An agent with a read-only role is asked: "VMs stuck in BUILD since 10 minutes."
 

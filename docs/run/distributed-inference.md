@@ -103,7 +103,7 @@ traffic need the same fast ports and the same placement care.
 
 ## Check yourself
 
-??? question "The island's assistant runs three replicas of an 8B model, one GPU each, and every question starts with the same long instructions. Which of the three techniques could help, and which are not needed?"
+??? question "The city's assistant runs three replicas of an 8B model, one GPU each, and every question starts with the same long instructions. Which of the three techniques could help, and which are not needed?"
 
     Routing by KV cache could help: a request goes to a replica that already holds its prefix, and the prefill is
     skipped. It needs no special network. Splitting prefill and decode, and expert parallelism, are for models

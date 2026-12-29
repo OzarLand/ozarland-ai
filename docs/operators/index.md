@@ -6,8 +6,6 @@ tags: [agents, skills, rag, operations, safety, learning-path]
 
 # 5. AI for operators
 
-<figure class="oz-scene"><img src="../assets/images/scenes/lighthouse-banner.webp" width="1400" height="350" alt="A lighthouse on a green cape above a calm sea, with banners on the terrace."><figcaption>The lighthouse, which guides the operators without steering their ships.</figcaption></figure>
-
 AI is also a tool for the people who run the cloud. This step shows where it helps, where it is dangerous, and how to
 keep a human in charge of every change.
 
@@ -37,6 +35,6 @@ flowchart LR
 | [Tools for agents: MCP](tools-for-agents-mcp.md) | MCP servers, tools as permissions, authorization, a read-only server for on-call. | 10 min |
 | [Hidden instructions](hidden-instructions.md) | Prompt injection through names, logs and tickets, and the defences that hold. | 8 min |
 | [Ask your own runbooks](ask-your-runbooks.md) | RAG step by step, and what keeps answers honest. | 10 min |
-| [Recap of step 5](recap.md) | What you can do now, five things to remember, and an exercise on the island's assistant. | 8 min |
+| [Recap of step 5](recap.md) | What you can do now, five things to remember, and an exercise on the city's assistant. | 8 min |
 
 **Previous step:** [4. Run AI on OpenStack](../run/index.md). Back to the [start](../index.md).

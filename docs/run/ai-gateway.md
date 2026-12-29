@@ -75,8 +75,8 @@ can have both, one behind the other.
 ## Worked example: two teams, one GPU pool
 
 > [!TIP]
-> **On the island.** Maë keeps the register of identities. Team A is [the island's
-> assistant](../start/the-island-case.md); a second team now wants the same GPUs for a batch at night.
+> **The city case.** Maë manages identities. Team A is [the city's
+> assistant](../start/the-city-case.md); a second team now wants the same GPUs for a batch at night.
 
 A platform serves one chat model on four GPU instances. Team A runs an assistant for 300 people; team B runs a nightly
 batch that summarises tickets.

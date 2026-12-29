@@ -75,8 +75,8 @@ A job that silently falls back to the slow interface is the most common surprise
 ## Worked example: a 4-instance training job
 
 > [!TIP]
-> **On the island.** The island does not train [its assistant](../start/the-island-case.md). This example is for the
-> day a team wants to adapt a larger model: Linh lays the training network.
+> **The city case.** The city does not train [its assistant](../start/the-city-case.md). This example is for the
+> day a team wants to adapt a larger model: Linh builds the training network.
 
 Four instances, each with 8 GPUs (flavor with `pci_passthrough:alias=h100:8`) and two ports: an ordinary port for
 management, an SR-IOV port on the training network.

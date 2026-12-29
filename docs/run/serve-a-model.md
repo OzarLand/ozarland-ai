@@ -63,7 +63,7 @@ Three options matter first [DOC: [Red Hat AI Inference, key vLLM server argument
 ## Worked example: an 8B model on one GPU instance
 
 > [!TIP]
-> **On the island.** This is the first replica of [the island's assistant](../start/the-island-case.md): the 8B
+> **The city case.** This is the first replica of [the city's assistant](../start/the-city-case.md): the 8B
 > model, with requests limited to about 8,000 tokens.
 
 ```console

@@ -77,7 +77,7 @@ With long contexts and many users, the KV cache becomes larger than the weights.
 ## Worked example: does it fit on one 80 GB GPU?
 
 > [!TIP]
-> **On the island.** Before opening [the assistant](../start/the-island-case.md) to everyone, the island tries it
+> **The city case.** Before opening [the assistant](../start/the-city-case.md) to everyone, the city tries it
 > with a first group: 20 requests at once. Noor counts the memory.
 
 Serve the 8B model above in BF16, for 20 users at once, with up to 8,000 tokens each:
