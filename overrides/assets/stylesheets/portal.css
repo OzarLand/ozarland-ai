@@ -1672,59 +1672,8 @@ a.portal-cta--primary:hover {
   filter: brightness(1.12);
 }
 
-/* Text beside an illustration. */
-.oz-split {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 18rem;
-  gap: 1.6rem;
-  align-items: center;
-  max-width: 56rem;
-}
-
-.oz-split > div > :is(p, ol) {
-  max-width: 44rem;
-}
-
-.oz-split--reverse {
-  grid-template-columns: 15rem minmax(0, 1fr);
-}
-
-.oz-split--reverse > img {
-  order: -1;
-}
-
-.oz-split__art {
-  width: 100%;
-  height: auto;
-  border: 0.05rem solid var(--portal-border);
-  border-radius: 0.2rem;
-}
-
-@media screen and (max-width: 44.9375em) {
-  .oz-split,
-  .oz-split--reverse {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .oz-split__art {
-    max-width: 20rem;
-    margin: 0 auto;
-  }
-
-  .oz-split--reverse > img {
-    order: 0;
-  }
-}
-
 /* Cards with an icon. */
 .md-typeset .oz-cards > ul > li {
-}
-
-.oz-icon {
-  display: block;
-  width: 2.2rem;
-  height: 2.2rem;
-  margin-bottom: 0.4rem;
 }
 
 /* Learning path: numbered markers. */
@@ -1828,39 +1777,13 @@ a.portal-cta--primary:hover {
 }
 
 /* The first heading of the landing page sits in a split block: no rule above it. */
-.md-container:has(> .oz-hero) .md-typeset > .oz-split:first-of-type h2 {
-  padding-top: 0;
-  margin-top: 1.2rem;
-  border-top: 0;
-}
-
 /* Section illustration (index page of a section, planned release, not-found
    page): a wide band cut from the painted image. */
-.md-typeset .oz-section-art {
-  max-width: 44rem;
-  margin: 1rem 0 1.4rem;
-}
-
-.md-typeset .oz-section-art img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 12 / 5;
-  object-fit: cover;
-  border: 0.05rem solid var(--portal-border);
-  border-radius: 0.2rem;
-}
-
 /* Keyboard focus. */
 .oz-hero a:focus-visible,
 a.portal-cta:focus-visible {
   outline: 0.1rem solid var(--portal-accent);
   outline-offset: 0.1rem;
-}
-
-.oz-icon[src] {
-  width: 2.4rem;
-  height: 2.4rem;
 }
 
 /* ------------------------------------------------- 15. Learning journey
@@ -2041,7 +1964,7 @@ a.portal-cta:focus-visible {
 
 [dir] .md-typeset ol.oz-stages > li.oz-stage {
   display: grid;
-  grid-template-columns: 14rem minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.2rem;
   align-items: start;
   padding: 1rem;
@@ -2055,22 +1978,11 @@ a.portal-cta:focus-visible {
   border-top-color: var(--portal-green-fg);
 }
 
-.oz-stage__art {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: 0.2rem;
-}
-
 @media screen and (max-width: 44.9375em) {
   [dir] .md-typeset ol.oz-stages > li.oz-stage {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .oz-stage__art {
-    aspect-ratio: 12 / 5;
-  }
 }
 
 .md-typeset .oz-stage__eyebrow {
@@ -2160,17 +2072,6 @@ a.portal-cta:focus-visible {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
-}
-
-[dir] .md-typeset ol.oz-stages > li.oz-stage {
-  grid-template-columns: 14rem minmax(0, 1fr) 4rem;
-}
-
-@media screen and (max-width: 44.9375em) {
-  [dir] .md-typeset ol.oz-stages > li.oz-stage {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
 }
 
 .md-typeset .guide > :is(.admonition-title, summary)::before {
@@ -2484,20 +2385,6 @@ a.portal-cta:focus-visible {
 }
 
 /* Banner of a section index page; thin strip on its other pages. */
-.md-typeset .oz-banner {
-  max-width: 56rem;
-  margin: 0 0 1.2rem;
-}
-
-.md-typeset .oz-banner img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 0.1rem solid var(--portal-border-strong);
-  border-bottom: 0.2rem solid var(--portal-border);
-  border-radius: 0.2rem;
-}
-
 /* Links: visited links and the focus ring. */
 .md-content .md-typeset a:visited:not(.portal-cta, .oz-step, .oz-level, .md-content__button) {
   color: var(--oz-link-visited);
@@ -3053,56 +2940,73 @@ a.portal-cta:focus-visible {
   border-radius: 0.2rem;
 }
 
-.oz-academy-hero .oz-hero__inner {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 30rem);
-}
-
-.oz-academy-hero .oz-hero__art img {
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
-  border-radius: 0.2rem;
-}
-
-/* Learning path: five stops joined by a vertical trail. The order and the
-   rail stay the same on every width: no horizontally scrolling journey. */
+/* Learning path: the stops on one line, a ring each. */
 .md-typeset ol.oz-trail {
-  position: relative;
-  display: grid;
-  gap: 0.9rem;
-  max-width: 50rem;
+  max-width: 56rem;
   padding: 0;
   margin: 1.2rem 0 0;
   list-style: none;
 }
 
-.md-typeset ol.oz-trail::before {
-  position: absolute;
-  top: 1.6rem;
-  bottom: 1.6rem;
-  left: 1.6rem;
-  content: "";
-  border-left: 0.2rem dashed var(--portal-border);
-}
-
 [dir] .md-typeset .oz-stop {
   position: relative;
-  display: grid;
-  grid-template-columns: 3.2rem minmax(0, 1fr);
-  gap: 1rem;
-  align-items: start;
-  padding: 0;
+  padding: 0 0 0 1.9rem;
   margin: 0;
 }
 
+.oz-stop::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0.35rem;
+  width: 0.15rem;
+  content: "";
+  background-color: var(--portal-accent);
+}
+
+.oz-stop:first-child::before {
+  top: 1.4rem;
+}
+
+.oz-stop:last-child::before {
+  bottom: calc(100% - 1.4rem);
+}
+
+.oz-stop::after {
+  position: absolute;
+  top: 1.05rem;
+  left: 0;
+  box-sizing: border-box;
+  width: 0.85rem;
+  height: 0.85rem;
+  content: "";
+  background-color: var(--portal-bg);
+  border: 0.18rem solid var(--portal-accent);
+  border-radius: 50%;
+}
+
 .md-typeset .oz-stop__body {
-  padding: 0.6rem 1rem 0.7rem;
-  background-color: var(--portal-surface);
-  border: 0.05rem solid var(--portal-border);
-  border-radius: 0.2rem;
+  display: grid;
+  grid-template-columns: 7rem 13rem minmax(0, 1fr);
+  gap: 0.1rem 1.4rem;
+  align-items: baseline;
+  padding: 0.9rem 0;
+  border-bottom: 0.05rem solid var(--portal-border);
 }
 
 .md-typeset .oz-stop__body > p {
-  margin: 0.2rem 0;
+  margin: 0;
+}
+
+.md-typeset .oz-stop__body > .oz-stop__step {
+  font-size: 0.8rem;
+  color: var(--portal-accent);
+}
+
+@media screen and (max-width: 59.9375em) {
+  .md-typeset .oz-stop__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .oz-stop__step {
@@ -3121,12 +3025,6 @@ a.portal-cta:focus-visible {
   font-weight: 600;
 }
 
-.md-typeset .oz-stop--planned .oz-stop__body {
-  background-color: transparent;
-  border-style: dashed;
-  border-top-style: solid;
-}
-
 /* The book: a separate route, set apart from the trail. */
 .md-typeset .oz-book {
   max-width: 50rem;
@@ -3135,14 +3033,6 @@ a.portal-cta:focus-visible {
   background-color: var(--portal-surface);
   border: 0.05rem solid var(--portal-border);
   border-radius: 0.2rem;
-}
-
-.oz-book__band {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 1;
-  object-fit: cover;
 }
 
 .md-typeset .oz-book__text {
@@ -3173,9 +3063,6 @@ a.portal-cta:focus-visible {
   text-decoration: underline;
 }
 
-.oz-module-hero .oz-plate {
-}
-
 .oz-module-hero .oz-hero__inner {
   grid-template-columns: minmax(0, 1fr) auto;
 }
@@ -3184,25 +3071,6 @@ a.portal-cta:focus-visible {
   display: flex;
   gap: 0.6rem;
   align-items: center;
-}
-
-.oz-band {
-  display: block;
-  width: 100%;
-  height: auto;
-  margin: 1rem 0 0;
-  aspect-ratio: 4 / 1;
-  object-fit: cover;
-  border: 0.05rem solid var(--portal-border);
-  border-radius: 0.2rem;
-}
-
-@media screen and (max-width: 60em) {
-  .oz-academy-hero .oz-hero__inner,
-  .oz-module-hero .oz-hero__inner {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
 }
 
 /* Next stop and the book, at the end of a module home. */
@@ -3233,23 +3101,13 @@ a.portal-cta:focus-visible {
   text-decoration: underline;
 }
 
-/* State pages (coming soon, page not found): the image beside a plain
-   heading and its explanation; stacked on phones. */
+/* State pages (coming soon, page not found). */
 .md-typeset .oz-state {
   display: grid;
-  grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
   gap: 1.4rem;
   align-items: center;
   max-width: 50rem;
   margin: 0.4rem 0 1.4rem;
-}
-
-.oz-state__art {
-  display: block;
-  width: 100%;
-  height: auto;
-  border: 0.05rem solid var(--portal-border);
-  border-radius: 0.2rem;
 }
 
 .md-typeset .oz-state h1 {
@@ -3288,9 +3146,6 @@ a.portal-cta:focus-visible {
   gap: 0.6rem;
   align-items: center;
   margin: 0.4rem 0 0;
-}
-
-.md-typeset .oz-module-head .oz-band {
 }
 
 /* Navigation back home (overrides/partials/header.html, nav.html, path.html).
@@ -3561,4 +3416,79 @@ a.portal-cta:focus-visible {
 /* A home page is dark for everyone: nothing to switch there. */
 .md-header:has(~ .md-container .oz-home) [data-md-component="palette"] {
   display: none;
+}
+
+/* The first screen of the Academy home: the data hall behind the title. */
+.portal-hero.oz-academy-hero {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 0;
+}
+
+.oz-academy-hero__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 70%;
+}
+
+.portal-hero.oz-academy-hero::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  content: "";
+  background: linear-gradient(to top, #04101e 4%, #04101ed9 50%, #04101e33 95%);
+}
+
+.oz-academy-hero .portal-hero__inner {
+  position: relative;
+  z-index: 2;
+  padding-top: 8rem;
+  padding-bottom: 2rem;
+}
+
+.oz-academy-hero .portal-hero__title {
+  max-width: 16em;
+}
+
+/* The path: a cyan line, one ring per stop. */
+.oz-stop__summary {
+  color: var(--portal-text-muted);
+}
+
+/* State of the stages of the learning journey. */
+.md-typeset ul.oz-marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  padding: 0;
+  margin: 0.8rem 0;
+  list-style: none;
+}
+
+[dir] .md-typeset ul.oz-marks > li {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  margin: 0;
+}
+
+.oz-mark::before {
+  box-sizing: border-box;
+  width: 0.8rem;
+  height: 0.8rem;
+  content: "";
+  border: 0.1rem solid var(--portal-border);
+  border-radius: 50%;
+}
+
+.oz-mark.is-progress::before {
+  border-color: var(--portal-accent);
+}
+
+.oz-mark.is-complete::before {
+  background-color: var(--portal-accent);
+  border-color: var(--portal-accent);
 }
