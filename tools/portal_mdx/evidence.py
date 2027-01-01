@@ -1,8 +1,8 @@
 """Evidence chips.
 
 The corpus labels every statement with ``[CODE]`` (shown by the sources) or
-``[NOT AVAILABLE]`` (the sources do not establish it); the OKD module also uses
-``[LAB]`` (recorded on its lab, with the date of the run). OzarLand AI adds
+``[NOT AVAILABLE]`` (the sources do not establish it); ``[LAB]`` marks what
+was recorded on a lab, with the date of the run. OzarLand AI adds
 ``[DOC]`` (stated by the vendor's or the project's documentation, linked
 nearby). This extension renders exactly those four bracket tokens as chips::
 

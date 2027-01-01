@@ -1,7 +1,7 @@
 ---
 title: "Kubernetes for AI"
-description: "A Kubernetes cluster on OpenStack GPU instances: why teams use it for AI, what the NVIDIA GPU Operator installs in the guest, how GPUs are requested by pods, and the link with the academy's OKD section."
-tags: [kubernetes, gpu-operator, okd, inference, gpu]
+description: "A Kubernetes cluster on OpenStack GPU instances: why teams use it for AI, what the NVIDIA GPU Operator installs in the guest, and how pods request GPUs."
+tags: [kubernetes, gpu-operator, inference, gpu]
 ---
 
 # Kubernetes for AI
@@ -14,8 +14,7 @@ tags: [kubernetes, gpu-operator, okd, inference, gpu]
 >   what pods need to use the GPU.
 > - Two layers schedule GPUs: **Nova** gives GPUs to instances, **Kubernetes** gives them to pods. Keep them aligned.
 
-**Before you start.** [Serve a model](serve-a-model.md), [3. GPUs in OpenStack](../gpus/index.md). For Kubernetes on
-OpenStack in general, the academy's [OKD section](https://academy.ozarland.com/okd/).
+**Before you start.** [Serve a model](serve-a-model.md), [3. GPUs in OpenStack](../gpus/index.md).
 
 ## Two schedulers, one GPU
 
@@ -76,12 +75,11 @@ The device plugin still works; DRA is where GPU scheduling in Kubernetes is goin
 
 | Choice | What it means |
 |---|---|
-| A Kubernetes distribution installed on instances | Your tooling (Cluster API, OKD's installer, others) creates the instances, including GPU workers with GPU flavors. |
+| A Kubernetes distribution installed on instances | Your tooling (Cluster API and others) creates the instances, including GPU workers with GPU flavors. |
 | Magnum | OpenStack's container cluster service; off by default in Kolla-Ansible (`enable_magnum: false`) [CODE 1]. |
 
 Whichever you choose, put GPU workers in their **own node group**, with a GPU flavor, so the cluster can add GPU
-workers without touching the others. The academy's OKD section describes OKD on OpenStack and the OpenStack operators
-([OKD](https://academy.ozarland.com/okd/)).
+workers without touching the others.
 
 ??? abstract "Sources of this section"
 
