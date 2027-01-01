@@ -50,14 +50,9 @@ The exchange (*all-reduce*) happens at every step: its duration is paid as many 
 The Neutron facts: a port with `--vnic-type direct` gets a virtual function; security groups are not supported with
 SR-IOV; direct ports are detached before a live migration and attached again after
 [DOC: [Neutron SR-IOV guide](https://docs.openstack.org/neutron/latest/admin/config-sriov.html)]. In Kolla-Ansible,
-`enable_neutron_sriov` and `enable_ironic` are off by default
-[CODE 1].
+`enable_neutron_sriov` and `enable_ironic` are off by default.
 Remember the trap of Kolla's SR-IOV list if the same hosts pass GPUs through
 ([Configure with Kolla-Ansible](../gpus/configure-with-kolla.md#the-sr-iov-trap)).
-
-??? abstract "Sources of this section"
-
-    - **[CODE 1]** `kolla-ansible/ansible/group_vars/all/neutron.yml:5`, `kolla-ansible/ansible/group_vars/all/ironic.yml:2`
 
 ## NCCL: tell it which network to use
 
@@ -87,9 +82,9 @@ management, an SR-IOV port on the training network.
 4. Read the NCCL output: it must report the RDMA transport, not sockets.
 
 > [!IMPORTANT]
-> **Not tested here** [NOT AVAILABLE: no maintainer lab]. Whether RDMA works through your NICs' virtual functions
+> **Not tested by us.** Whether RDMA works through your NICs' virtual functions
 > depends on the NIC, its firmware and the fabric; running it has not been done by the maintainers.
-> Reports from the community are welcome: [Contribute](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
+> Tried it? [Tell us](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
 
 ## When to choose bare metal
 
@@ -126,3 +121,9 @@ Ironic then enrols the GPU servers like any bare-metal node; the GPUs, NVLink an
 
 - Ironic: [documentation](https://docs.openstack.org/ironic/latest/).
 - Next: [Recap of step 4](recap.md), then [5. AI for operators](../operators/index.md).
+
+??? abstract "Sources of this page"
+
+    The files and lines read, section by section. The trees are in [Sources](../reference/sources.md).
+
+    - **Three ways to give a fast network:** `kolla-ansible/ansible/group_vars/all/neutron.yml:5`, `kolla-ansible/ansible/group_vars/all/ironic.yml:2`

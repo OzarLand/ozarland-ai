@@ -19,8 +19,7 @@ tags: [safety, agents, operations, credentials, change-review]
 
 ## Seven rules for a team
 
-These rules adapt the rules of the OzarLand operator skills
-[CODE 1] into a setup for people and tools.
+These rules adapt the rules of the OzarLand operator skills into a setup for people and tools.
 
 | # | Rule | In practice |
 |---|---|---|
@@ -32,8 +31,7 @@ These rules adapt the rules of the OzarLand operator skills
 | 6 | **A named human decides** | Stopping APIs, purging queues, resetting cluster nodes, evacuating, deleting, editing the database, mass restarts: an owner with the authority accepts the consequence. |
 | 7 | **The agent never runs state-changing commands** | It proposes; the human runs. Read-only commands only when asked, and listed. |
 
-Rules 3, 6 and 7 are taken almost word for word from the skills' own rules
-[CODE 2].
+Rules 3, 6 and 7 are taken almost word for word from the skills' own rules.
 
 ```mermaid
 flowchart TB
@@ -46,11 +44,6 @@ flowchart TB
     H -->|"no, or not yet"| RO
     H -->|yes| RUN2["The person runs it, then verifies"]
 ```
-
-??? abstract "Sources of this section"
-
-    - **[CODE 1]** `ozarland-academy/docs/skills/shared/evidence-and-safety.md:36-107`
-    - **[CODE 2]** `ozarland-academy/docs/skills/shared/evidence-and-safety.md:52-57`, `ozarland-academy/docs/skills/shared/evidence-and-safety.md:72-79`, `ozarland-academy/docs/skills/shared/evidence-and-safety.md:96-101`
 
 ## Setting up an agent
 
@@ -118,3 +111,9 @@ An agent with a read-only role is asked: "VMs stuck in BUILD since 10 minutes."
 ## Go further
 
 - Next page: [Tools for agents: MCP](tools-for-agents-mcp.md).
+
+??? abstract "Sources of this page"
+
+    The files and lines read, section by section. The trees are in [Sources](../reference/sources.md).
+
+    - **Seven rules for a team:** `ozarland-academy/docs/skills/shared/evidence-and-safety.md:36-107`, `ozarland-academy/docs/skills/shared/evidence-and-safety.md:52-57`, `ozarland-academy/docs/skills/shared/evidence-and-safety.md:72-79`, `ozarland-academy/docs/skills/shared/evidence-and-safety.md:96-101`

@@ -24,8 +24,8 @@ vendors publish, not measurements.
 |---|---|---|---|---|
 | GPU memory | 80 GB | 288 GB HBM3e | 288 GB HBM3E | 288 GB HBM4 |
 | Memory bandwidth | 3.35 TB/s | 8 TB/s | 8 TB/s | 22 TB/s |
-| Power | Up to 700 W | Up to 1,400 W | 1,400 W (typical board power) | [NOT AVAILABLE: not on the page read] |
-| Lowest precision in hardware | 8 bits (FP8) | 4 bits (NVFP4) | 4 bits (MXFP4) | [NOT AVAILABLE: not on the page read] |
+| Power | Up to 700 W | Up to 1,400 W | 1,400 W (typical board power) | not published |
+| Lowest precision in hardware | 8 bits (FP8) | 4 bits (NVFP4) | 4 bits (MXFP4) | not published |
 
 Sources: [DOC: [NVIDIA H100](https://www.nvidia.com/en-us/data-center/h100/)],
 [DOC: [Inside NVIDIA Blackwell Ultra](https://developer.nvidia.com/blog/inside-nvidia-blackwell-ultra-the-chip-powering-the-ai-factory-era)],

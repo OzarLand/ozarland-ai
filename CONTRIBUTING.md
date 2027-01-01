@@ -13,8 +13,9 @@ Thank you for helping. The smallest contributions are the most useful:
 - The parts of a page: "In one minute", "Before you start", sections with one idea each, a worked example, common
   mistakes, "Check yourself" (three questions with folded answers), "Go further". See
   [How to learn with this site](docs/start/how-to-learn.md).
-- Every statement an operator could act on carries [CODE], [DOC] or [NOT AVAILABLE] and names its version
-  ([Conventions](docs/start/conventions.md)). General background carries no label.
+- Every statement an operator could act on has a source and names its version: code citations in the folded
+  *Sources of this page* block at the bottom, [DOC] with a link for vendor statements
+  ([Conventions](docs/start/conventions.md)).
 - Links between pages are relative links to the `.md` file.
 - No vendor recommendation, no prices.
 

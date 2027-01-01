@@ -26,11 +26,7 @@ tags: [storage, ceph, manila, object-storage, cinder, models, datasets]
 | Shared file system | Manila (CephFS, NFS) | Datasets read by many training instances | Throughput of the shared system under many readers |
 
 In Kolla-Ansible, these services are opt-in: `enable_ceph_rgw`, `enable_manila`, `enable_manila_backend_cephfs_native`
-are all `false` by default [CODE 1].
-
-??? abstract "Sources of this section"
-
-    - **[CODE 1]** `kolla-ansible/ansible/group_vars/all/ceph-rgw.yml:2`, `kolla-ansible/ansible/group_vars/all/manila.yml:2`, `kolla-ansible/ansible/group_vars/all/manila.yml:5`
+are all `false` by default.
 
 ## Why start time matters
 
@@ -78,9 +74,9 @@ A platform team serves four models to several teams.
 4. The inference server reads from `/srv/models` ([Serve a model](serve-a-model.md)).
 
 > [!IMPORTANT]
-> **Not tested here** [NOT AVAILABLE: no maintainer lab]. Measuring the start time on your storage has not been done
+> **Not tested by us.** Measuring the start time on your storage has not been done
 > by the maintainers.
-> Reports from the community are welcome: [Contribute](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
+> Tried it? [Tell us](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
 
 ## Common mistakes
 
@@ -106,3 +102,9 @@ A platform team serves four models to several teams.
 ## Go further
 
 - Next page: [Size an inference platform](size-a-platform.md).
+
+??? abstract "Sources of this page"
+
+    The files and lines read, section by section. The trees are in [Sources](../reference/sources.md).
+
+    - **Three kinds of storage, three uses:** `kolla-ansible/ansible/group_vars/all/ceph-rgw.yml:2`, `kolla-ansible/ansible/group_vars/all/manila.yml:2`, `kolla-ansible/ansible/group_vars/all/manila.yml:5`

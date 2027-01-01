@@ -26,11 +26,12 @@ Guidance for Claude Code sessions working in this repository.
   left-to-right flowchart is drawn top to bottom; when that is not enough, the diagram carries its own phone version:
   a `%% narrow:` line followed by that version, each line starting with `%% `
   (`overrides/assets/javascripts/portal-mermaid.js`).
-- Evidence labels: [CODE n] in the text (numbered per page), with its `repository/path:line` citation, in a tree of
-  `docs/reference/sources.md`, in a folded `??? abstract "Sources of this section"` block at the end of the section;
-  [DOC] with a link to the vendor or project page; [NOT AVAILABLE] with what is missing. Background carries no label.
-- A step the maintainers did not run goes in a `> [!IMPORTANT]` box that starts with `**Not tested here**
-  [NOT AVAILABLE: no maintainer lab].` and ends with the link to CONTRIBUTING.md.
+- Sources: no citation and no [CODE] label in the text (owner's decision of 1 January 2027, so that an engineer
+  reads the page). A page that reads code ends with one folded `??? abstract "Sources of this page"` block: per
+  section, the `repository/path:line` citations, in a tree of `docs/reference/sources.md`. [DOC] with a link to the
+  vendor or project page. What the sources do not establish is said in plain words, without a label.
+- A step the maintainers did not run goes in a `> [!IMPORTANT]` box that starts with `**Not tested by us.**`, says
+  in one sentence what was not run, and ends with `Tried it? [Tell us](…CONTRIBUTING.md).`
 - No lab runs by the maintainers: what needs a test is said plainly and left to the community.
 - OpenStack content reads 2026.1 (Nova 33.0.2, Kolla-Ansible 22.2.0) unless a page says otherwise.
 

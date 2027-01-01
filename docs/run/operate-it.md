@@ -51,15 +51,10 @@ The DCGM exporter publishes, by default, among others: `DCGM_FI_DEV_GPU_UTIL`, `
 `DCGM_FI_DEV_FB_FREE`, `DCGM_FI_DEV_GPU_TEMP`, `DCGM_FI_DEV_POWER_USAGE` and `DCGM_FI_DEV_XID_ERRORS`
 [DOC: [DCGM exporter metrics](https://docs.nvidia.com/datacenter/dcgm/latest/reference/dcgm-exporter-metrics.html)].
 The GPU Operator installs it in Kubernetes ([Kubernetes for AI](kubernetes-for-ai.md)). Kolla-Ansible can deploy
-Prometheus for the OpenStack side (`enable_prometheus`, off by default)
-[CODE 1].
+Prometheus for the OpenStack side (`enable_prometheus`, off by default).
 
 **Who sees what.** With passthrough or vGPU, the GPU metrics live **inside the instance**: the tenant collects them.
 The operator sees the host side (Placement, Nova, host logs). Agree with the platform teams which metrics they share.
-
-??? abstract "Sources of this section"
-
-    - **[CODE 1]** `kolla-ansible/ansible/group_vars/all/prometheus.yml:2`
 
 ## Read GPU memory correctly
 
@@ -103,9 +98,9 @@ The time to first token of the city's assistant triples at 9:00.
 3. **Fix:** restore the balancing; no OpenStack change needed.
 
 > [!IMPORTANT]
-> **Not tested here** [NOT AVAILABLE: no maintainer platform]. The scenario is an illustration, not an incident seen
+> **Not tested by us.** The scenario is an illustration, not an incident seen
 > on a real platform.
-> Reports from the community are welcome: [Contribute](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
+> Tried it? [Tell us](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
 
 ## A first set of alerts
 
@@ -144,3 +139,9 @@ Start with few alerts that someone acts on, rather than many that everyone ignor
 ## Go further
 
 - Next page: [An AI gateway for many teams](ai-gateway.md), the first page of "At scale".
+
+??? abstract "Sources of this page"
+
+    The files and lines read, section by section. The trees are in [Sources](../reference/sources.md).
+
+    - **Three layers to watch:** `kolla-ansible/ansible/group_vars/all/prometheus.yml:2`

@@ -97,9 +97,9 @@ Two choices in this example are deliberate:
   ([Models that think](../understand/models-that-think.md)).
 
 > [!IMPORTANT]
-> **Not tested here** [NOT AVAILABLE: no maintainer lab]. Running this exact sequence has not been done by the
+> **Not tested by us.** Running this exact sequence has not been done by the
 > maintainers.
-> Reports from the community are welcome: [Contribute](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
+> Tried it? [Tell us](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
 
 ## Exposing it safely
 

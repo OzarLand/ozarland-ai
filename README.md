@@ -15,8 +15,8 @@ It is a space of [OzarLand](https://ozarland.com/), next to [OzarLand Academy](h
 ## How the pages are written
 
 - English, short sentences, one idea per page, three questions at the end of each page.
-- Every statement an operator could act on carries an evidence label ([CODE], [DOC], [NOT AVAILABLE]) and names the
-  version it was read in: see [Conventions](docs/start/conventions.md).
+- Every statement an operator could act on has a source, listed at the bottom of its page, and names the version it
+  was read in: see [Conventions](docs/start/conventions.md).
 - Nothing on the site comes from a test run by its authors; reports from the community are welcome.
 
 ## Build

@@ -6,7 +6,7 @@ tags: [evidence, sources, versions]
 
 # Sources
 
-Every [CODE] citation points into one of these trees, and every [DOC] statement links to one of these documents or to
+Every source named at the bottom of a page points into one of these trees, and every [DOC] statement links to one of these documents or to
 a page named next to it. The list grows with the steps.
 
 ## Source trees

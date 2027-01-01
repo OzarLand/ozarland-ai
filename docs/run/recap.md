@@ -51,9 +51,9 @@ Here is the whole case in one table ([the city case](../start/the-city-case.md))
 | 8 | What does a token cost? | 45,000 € ÷ 18,900 million ([The cost of a token](cost-of-a-token.md)) | about 2.40 € per million tokens |
 
 > [!IMPORTANT]
-> **Not tested here** [NOT AVAILABLE: no maintainer measurement]. Lines 4, 6 and 7 are assumptions made for the
+> **Not tested by us.** Lines 4, 6 and 7 are assumptions made for the
 > exercise, not measurements or prices. Replace them with your own.
-> Reports from the community are welcome: [Contribute](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
+> Tried it? [Tell us](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
 
 Around these figures, Safa stores the model in a bucket with its checksums, Maë gives each team a key and a quota of
 tokens, and Ren watches the three layers.

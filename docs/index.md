@@ -45,7 +45,7 @@ it teach how to deploy and operate OpenStack itself.
 
 Three pages help all along: [How to learn with this site](start/how-to-learn.md),
 [the city case](start/the-city-case.md), which runs through every step, and
-[Conventions](start/conventions.md), for the evidence labels and the versions.
+[Conventions](start/conventions.md), for the sources and the versions.
 
 ## The whole picture
 

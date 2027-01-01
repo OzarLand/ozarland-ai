@@ -1,5 +1,5 @@
 /*
- * Kolla-Ansible Academy portal: Mermaid set-up.
+ * OzarLand Academy portal: Mermaid set-up.
  *
  * Loaded (deferred) right after assets/vendor/mermaid/mermaid.min.js, and only
  * on pages that contain a diagram (see overrides/main.html). The theme bundle
