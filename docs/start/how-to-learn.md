@@ -89,4 +89,4 @@ pages (about 45 minutes): [What a model is](../understand/what-is-a-model.md),
 
 ??? question "What does a page say when it cannot confirm something without a test?"
 
-    It says so plainly, with the [NOT AVAILABLE] label ([Conventions](conventions.md#evidence-labels)).
+    It says so plainly, in a **Not tested by us** box ([Conventions](conventions.md#where-it-comes-from)).

@@ -41,9 +41,9 @@ The city has four GPU hosts, each with four A100 of 80 GB: 16 GPUs. The assistan
 whole GPU each ([the city case](../start/the-city-case.md)). Karim prepares the hosts, Jo writes the configuration.
 
 > [!IMPORTANT]
-> **Not tested here** [NOT AVAILABLE: no maintainer lab]. The answers below follow the pages of this step, which are
+> **Not tested by us.** The answers below follow the pages of this step, which are
 > written from the source code and the documentation. Nobody ran them on GPU hardware.
-> Reports from the community are welcome: [Contribute](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
+> Tried it? [Tell us](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
 
 ## Check yourself
 

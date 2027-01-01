@@ -98,9 +98,9 @@ A team wants its assistant to answer "why are these VMs in ERROR?" with facts, n
    ([Safety rules](safety-rules.md)).
 
 > [!IMPORTANT]
-> **Not tested here** [NOT AVAILABLE: no maintainer lab]. Building or running such a server has not been done by the
+> **Not tested by us.** Building or running such a server has not been done by the
 > maintainers.
-> Reports from the community are welcome: [Contribute](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
+> Tried it? [Tell us](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
 
 ## Common mistakes
 

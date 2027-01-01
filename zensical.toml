@@ -37,7 +37,7 @@ nav = [
     "decide/business-case.md",
     "decide/what-to-ask-your-team.md",
   ] },
-  { "1. Understand AI" = [
+  { "Understand AI" = [
     "understand/index.md",
     "understand/what-is-a-model.md",
     "understand/how-an-llm-answers.md",
@@ -48,7 +48,7 @@ nav = [
     "understand/open-weights-and-licences.md",
     "understand/recap.md",
   ] },
-  { "2. The hardware" = [
+  { "The hardware" = [
     "hardware/index.md",
     "hardware/why-gpus.md",
     "hardware/gpu-generations.md",
@@ -58,7 +58,7 @@ nav = [
     "hardware/software-stack.md",
     "hardware/recap.md",
   ] },
-  { "3. GPUs in OpenStack" = [
+  { "GPUs in OpenStack" = [
     "gpus/index.md",
     "gpus/four-ways.md",
     "gpus/pci-passthrough.md",
@@ -70,7 +70,7 @@ nav = [
     "gpus/cyborg.md",
     "gpus/recap.md",
   ] },
-  { "4. Run AI on OpenStack" = [
+  { "Run AI on OpenStack" = [
     "run/index.md",
     "run/serve-a-model.md",
     "run/store-models-and-data.md",
@@ -84,7 +84,7 @@ nav = [
     "run/train-across-servers.md",
     "run/recap.md",
   ] },
-  { "5. AI for operators" = [
+  { "AI for operators" = [
     "operators/index.md",
     "operators/what-assistants-can-do.md",
     "operators/skills-and-agents.md",

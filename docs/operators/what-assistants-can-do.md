@@ -52,12 +52,7 @@ and it has four consequences for operations:
   a model that obeys it is being manipulated (this is called *prompt injection*).
 
 The OzarLand operator skills write these as rules for the assistant: never invent facts, read-only first, never claim
-an outcome without evidence, redact secrets, never run a state-changing command, treat pasted material as data
-[CODE 1]. The next pages show them at work.
-
-??? abstract "Sources of this section"
-
-    - **[CODE 1]** `ozarland-academy/docs/skills/shared/evidence-and-safety.md:36-107`
+an outcome without evidence, redact secrets, never run a state-changing command, treat pasted material as data. The next pages show them at work.
 
 ## Assistant, agent, automation
 
@@ -114,3 +109,9 @@ A bad answer gives step 3 first. The skill `openstack-incident-analysis` is writ
 ## Go further
 
 - Next page: [Skills and agents](skills-and-agents.md).
+
+??? abstract "Sources of this page"
+
+    The files and lines read, section by section. The trees are in [Sources](../reference/sources.md).
+
+    - **Where it is dangerous:** `ozarland-academy/docs/skills/shared/evidence-and-safety.md:36-107`

@@ -69,7 +69,7 @@ can have both, one behind the other.
   names. GPU quotas in Nova and token quotas in the gateway then describe one tenant.
 - **The gateway runs like any service.** Several instances behind Octavia, with TLS, its database backed up, its logs
   shipped ([Operate it](operate-it.md)).
-- **Identity.** Connecting the gateway to Keystone is [NOT AVAILABLE: no source read documents it]; most gateways use
+- **Identity.** Connecting the gateway to Keystone is not documented in the sources read; most gateways use
   their own keys, or single sign-on with the company's identity provider.
 
 ## Worked example: two teams, one GPU pool
@@ -87,9 +87,9 @@ batch that summarises tickets.
    [the cost of a token](cost-of-a-token.md) and of any charge-back.
 
 > [!IMPORTANT]
-> **Not tested here** [NOT AVAILABLE: no maintainer lab]. Configuring a gateway this way has not been done by the
+> **Not tested by us.** Configuring a gateway this way has not been done by the
 > maintainers.
-> Reports from the community are welcome: [Contribute](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
+> Tried it? [Tell us](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
 
 ## Common mistakes
 

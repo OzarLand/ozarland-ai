@@ -93,9 +93,9 @@ its own claim; the container lists the claim instead of `nvidia.com/gpu: 1`. A r
 attributes the driver publishes (the GPU model, its memory); their names are in the driver's documentation.
 
 > [!IMPORTANT]
-> **Not tested here** [NOT AVAILABLE: no maintainer lab]. This manifest is an illustration of the API shape: applying
+> **Not tested by us.** This manifest is an illustration of the API shape: applying
 > it has not been done by the maintainers.
-> Reports from the community are welcome: [Contribute](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
+> Tried it? [Tell us](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
 
 ## How it fits with OpenStack
 

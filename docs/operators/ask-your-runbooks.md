@@ -88,9 +88,9 @@ offers `/v1/embeddings` and `/v1/chat/completions`, such as vLLM, serves both ki
 4. The engineer opens the cited sections and follows the runbook, not the summary.
 
 > [!IMPORTANT]
-> **Not tested here** [NOT AVAILABLE: no maintainer lab]. Building and measuring such a system on your runbooks has
+> **Not tested by us.** Building and measuring such a system on your runbooks has
 > not been done by the maintainers.
-> Reports from the community are welcome: [Contribute](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
+> Tried it? [Tell us](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
 
 ## Common mistakes
 

@@ -76,14 +76,10 @@ The device plugin still works; DRA is where GPU scheduling in Kubernetes is goin
 | Choice | What it means |
 |---|---|
 | A Kubernetes distribution installed on instances | Your tooling (Cluster API and others) creates the instances, including GPU workers with GPU flavors. |
-| Magnum | OpenStack's container cluster service; off by default in Kolla-Ansible (`enable_magnum: false`) [CODE 1]. |
+| Magnum | OpenStack's container cluster service; off by default in Kolla-Ansible (`enable_magnum: false`). |
 
 Whichever you choose, put GPU workers in their **own node group**, with a GPU flavor, so the cluster can add GPU
 workers without touching the others.
-
-??? abstract "Sources of this section"
-
-    - **[CODE 1]** `kolla-ansible/ansible/group_vars/all/magnum.yml:2`
 
 ## Worked example: from Pending to Running
 
@@ -96,9 +92,9 @@ A pod asks for `nvidia.com/gpu: 1` and stays `Pending`.
    GPU ([Scheduling and capacity](../gpus/scheduling.md)).
 
 > [!IMPORTANT]
-> **Not tested here** [NOT AVAILABLE: no maintainer lab]. Running these steps on a real cluster has not been done by
+> **Not tested by us.** Running these steps on a real cluster has not been done by
 > the maintainers.
-> Reports from the community are welcome: [Contribute](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
+> Tried it? [Tell us](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
 
 ## Common mistakes
 
@@ -126,3 +122,9 @@ A pod asks for `nvidia.com/gpu: 1` and stays `Pending`.
 ## Go further
 
 - Next page: [GPUs in Kubernetes with DRA](gpus-in-kubernetes-with-dra.md).
+
+??? abstract "Sources of this page"
+
+    The files and lines read, section by section. The trees are in [Sources](../reference/sources.md).
+
+    - **Building the cluster on OpenStack:** `kolla-ansible/ansible/group_vars/all/magnum.yml:2`

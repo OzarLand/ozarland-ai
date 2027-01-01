@@ -32,11 +32,7 @@ flowchart TB
 What Placement knows: resource classes (`VGPU`, `CUSTOM_PCI_10DE_20B5`, your `CUSTOM_` classes), inventories, traits
 and aggregates. What only the filters know: the details of each PCI device when it is not tracked in Placement, and
 NUMA topology. That is why `PciPassthroughFilter` matters for passthrough, even with tracking in Placement, which
-extends the filter and does not replace it [CODE 1].
-
-??? abstract "Sources of this section"
-
-    - **[CODE 1]** `nova/nova/conf/scheduler.py:907-921`
+extends the filter and does not replace it.
 
 ## Ask Placement yourself
 
@@ -70,8 +66,7 @@ An empty list means no host can take the request, before any filter is involved.
 Without a rule, the scheduler happily puts a small web server on a host full of GPUs; the GPUs then wait for CPU and
 memory that are gone. Nova offers an **isolated aggregate**: with
 `[scheduler] enable_isolated_aggregate_filtering = true`, an aggregate whose metadata says
-`trait:CUSTOM_GPU_HOST=required` only accepts instances whose flavor or image also require that trait
-[CODE 2].
+`trait:CUSTOM_GPU_HOST=required` only accepts instances whose flavor or image also require that trait.
 
 ```console
 openstack aggregate create gpu-hosts
@@ -82,13 +77,7 @@ openstack aggregate set --property trait:CUSTOM_GPU_HOST=required gpu-hosts
 openstack flavor set gpu.a100.1 --property trait:CUSTOM_GPU_HOST=required
 ```
 
-The trait set on the host's provider must be added to the traits it already has: the command replaces the list
-[CODE 3].
-
-??? abstract "Sources of this section"
-
-    - **[CODE 2]** `nova/nova/conf/scheduler.py:168-184`, `nova/doc/source/reference/isolate-aggregates.rst:48-93`
-    - **[CODE 3]** `nova/doc/source/reference/isolate-aggregates.rst:63-75`
+The trait set on the host's provider must be added to the traits it already has: the command replaces the list.
 
 ## Reading capacity
 
@@ -118,8 +107,8 @@ Two hosts with L40S cut in 12 GB vGPUs, one host with H100 cut in 20 GB vGPUs.
 The class names are choices of yours.
 
 > [!IMPORTANT]
-> **Not tested here** [NOT AVAILABLE: no maintainer lab]. Running it on hardware has not been done by the maintainers.
-> Reports from the community are welcome: [Contribute](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
+> **Not tested by us.** Running it on hardware has not been done by the maintainers.
+> Tried it? [Tell us](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
 
 ## Common mistakes
 
@@ -147,3 +136,10 @@ The class names are choices of yours.
 
 - Nova: [Filtering hosts by isolating aggregates](https://docs.openstack.org/nova/latest/reference/isolate-aggregates.html).
 - Next page: [Configure with Kolla-Ansible](configure-with-kolla.md).
+
+??? abstract "Sources of this page"
+
+    The files and lines read, section by section. The trees are in [Sources](../reference/sources.md).
+
+    - **Two passes:** `nova/nova/conf/scheduler.py:907-921`
+    - **Keep GPU hosts for GPU instances:** `nova/nova/conf/scheduler.py:168-184`, `nova/doc/source/reference/isolate-aggregates.rst:48-93`, `nova/doc/source/reference/isolate-aggregates.rst:63-75`

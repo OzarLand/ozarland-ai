@@ -30,16 +30,11 @@ overrides work. Version read: Kolla-Ansible `22.2.0`, Nova `33.0.2` ([Sources](.
 | Guest driver and licence | The image owner | NVIDIA guest driver, licence token |
 
 The libvirt container runs privileged and mounts the host's `/dev` and `/lib/modules`, so it sees the devices and
-the modules the host prepared [CODE 1]. Nothing in Kolla installs a GPU driver.
-
-??? abstract "Sources of this section"
-
-    - **[CODE 1]** `kolla-ansible/ansible/roles/nova-cell/defaults/main.yml:5-13`, `kolla-ansible/ansible/roles/nova-cell/defaults/main.yml:448-453`
+the modules the host prepared. Nothing in Kolla installs a GPU driver.
 
 ## Where the configuration goes
 
-Kolla merges, in this order, its template and your files into each nova-compute's `nova.conf`
-[CODE 2]:
+Kolla merges, in this order, its template and your files into each nova-compute's `nova.conf`:
 
 ```text
 /etc/kolla/config/global.conf
@@ -49,8 +44,7 @@ Kolla merges, in this order, its template and your files into each nova-compute'
 /etc/kolla/config/nova/<hostname>/nova-compute.conf  nova-compute of one host
 ```
 
-The API and scheduler services follow the same pattern, without the last line
-[CODE 3].
+The API and scheduler services follow the same pattern, without the last line.
 
 ```mermaid
 flowchart LR
@@ -70,8 +64,7 @@ flowchart LR
 Each source is rendered as a Jinja template before the merge; a key set in a later file replaces the same key of an
 earlier one.
 
-**Only the GPU hosts.** There is no per-group directory, but the override files are rendered as Jinja templates
-[CODE 4], so a condition on the inventory groups works:
+**Only the GPU hosts.** There is no per-group directory, but the override files are rendered as Jinja templates, so a condition on the inventory groups works:
 
 ```ini
 # /etc/kolla/config/nova/nova-compute.conf
@@ -82,12 +75,6 @@ device_spec = { "vendor_id": "10de", "product_id": "20b5" }
 ```
 
 `gpu-a100` is a group you add to your inventory, with the GPU compute hosts in it.
-
-??? abstract "Sources of this section"
-
-    - **[CODE 2]** `kolla-ansible/ansible/roles/nova-cell/tasks/config.yml:127-139`
-    - **[CODE 3]** `kolla-ansible/ansible/roles/nova/tasks/config.yml:57-68`
-    - **[CODE 4]** `kolla-ansible/ansible/action_plugins/merge_configs.py:164-177`
 
 ## The alias: everywhere
 
@@ -102,7 +89,7 @@ alias = { "name": "a100", "vendor_id": "10de", "product_id": "20b5", "device_typ
 ## The scheduler filter Kolla does not add
 
 Kolla's template sets `enabled_filters` only when Blazar or the fake driver is enabled; otherwise Nova's default
-list applies, which has no `PciPassthroughFilter` [CODE 5]. Add it for passthrough:
+list applies, which has no `PciPassthroughFilter`. Add it for passthrough:
 
 ```ini
 # /etc/kolla/config/nova/nova-scheduler.conf
@@ -113,27 +100,16 @@ enabled_filters = ComputeFilter,ComputeCapabilitiesFilter,ImagePropertiesFilter,
 
 If Blazar is enabled, your list replaces Kolla's: keep `BlazarFilter` and its `available_filters` line in it.
 
-??? abstract "Sources of this section"
-
-    - **[CODE 5]** `kolla-ansible/ansible/roles/nova/templates/nova.conf.j2:28-36`, `nova/nova/conf/scheduler.py:323-333`
-
 ## The SR-IOV trap
 
 When Neutron SR-IOV is enabled, Kolla fills `nova_pci_passthrough_whitelist` from your physnet mappings, as
-`devname` entries, and writes it as `[pci] passthrough_whitelist`, the old name of `device_spec`
-[CODE 6]. Two consequences:
+`devname` entries, and writes it as `[pci] passthrough_whitelist`, the old name of `device_spec`. Two consequences:
 
 - Do not write the GPU entries under a second option name next to Kolla's: keep **one list**. Set
   `nova_pci_passthrough_whitelist` yourself in the GPU hosts' `host_vars` or `group_vars`, with the GPU entries and
   any SR-IOV NIC entries together.
-- **PCI tracking in Placement refuses `devname` entries**: nova-compute raises an error and asks for PCI addresses
-  [CODE 7].
+- **PCI tracking in Placement refuses `devname` entries**: nova-compute raises an error and asks for PCI addresses.
   If you turn on `report_in_placement`, write the NIC entries with addresses too.
-
-??? abstract "Sources of this section"
-
-    - **[CODE 6]** `kolla-ansible/ansible/roles/nova-cell/defaults/main.yml:671-675`, `kolla-ansible/ansible/roles/nova-cell/templates/nova.conf.j2:288-290`
-    - **[CODE 7]** `nova/nova/compute/pci_placement_translator.py:675-684`, `nova/nova/compute/pci_placement_translator.py:750`
 
 ## vGPU through mediated devices
 
@@ -149,22 +125,12 @@ max_instances = 4
 ```
 
 `nvidia-1000` stands for the type you read on the host ([Virtual GPUs in Nova](vgpu.md#choose-a-type)). For live
-migration of vGPUs, the downtime settings Nova asks for go in the same file under `[libvirt]`
-[CODE 8].
-
-??? abstract "Sources of this section"
-
-    - **[CODE 8]** `nova/doc/source/admin/virtual-gpu.rst:444-470`
+migration of vGPUs, the downtime settings Nova asks for go in the same file under `[libvirt]`.
 
 ## Custom resources without a GPU option
 
 For a device Nova does not model, Kolla can write a provider configuration file per host from the variable
-`nova_cell_compute_provider_config`; Kolla's own example declares `CUSTOM_GPU` inventory on a GPU host
-[CODE 9]. A badly formatted file stops nova-compute.
-
-??? abstract "Sources of this section"
-
-    - **[CODE 9]** `kolla-ansible/ansible/roles/nova-cell/tasks/config.yml:155-166`, `kolla-ansible/doc/source/reference/compute/nova-guide.rst:92-131`
+`nova_cell_compute_provider_config`; Kolla's own example declares `CUSTOM_GPU` inventory on a GPU host. A badly formatted file stops nova-compute.
 
 ## Apply
 
@@ -188,9 +154,9 @@ Check the result on a GPU host, read-only: the rendered file is `/etc/kolla/nova
    [Scheduling and capacity](scheduling.md#keep-gpu-hosts-for-gpu-instances).
 
 > [!IMPORTANT]
-> **Not tested here** [NOT AVAILABLE: no maintainer lab]. The whole sequence on real hosts has not been done by the
+> **Not tested by us.** The whole sequence on real hosts has not been done by the
 > maintainers.
-> Reports from the community are welcome: [Contribute](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
+> Tried it? [Tell us](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
 
 ## Common mistakes
 
@@ -218,3 +184,14 @@ Check the result on a GPU host, read-only: the rendered file is `/etc/kolla/nova
 
 - Kolla-Ansible: [Nova guide](https://docs.openstack.org/kolla-ansible/latest/reference/compute/nova-guide.html).
 - Next page: [Lifecycle of a GPU instance](lifecycle.md).
+
+??? abstract "Sources of this page"
+
+    The files and lines read, section by section. The trees are in [Sources](../reference/sources.md).
+
+    - **Who does what:** `kolla-ansible/ansible/roles/nova-cell/defaults/main.yml:5-13`, `kolla-ansible/ansible/roles/nova-cell/defaults/main.yml:448-453`
+    - **Where the configuration goes:** `kolla-ansible/ansible/roles/nova-cell/tasks/config.yml:127-139`, `kolla-ansible/ansible/roles/nova/tasks/config.yml:57-68`, `kolla-ansible/ansible/action_plugins/merge_configs.py:164-177`
+    - **The scheduler filter Kolla does not add:** `kolla-ansible/ansible/roles/nova/templates/nova.conf.j2:28-36`, `nova/nova/conf/scheduler.py:323-333`
+    - **The SR-IOV trap:** `kolla-ansible/ansible/roles/nova-cell/defaults/main.yml:671-675`, `kolla-ansible/ansible/roles/nova-cell/templates/nova.conf.j2:288-290`, `nova/nova/compute/pci_placement_translator.py:675-684`, `nova/nova/compute/pci_placement_translator.py:750`
+    - **vGPU through mediated devices:** `nova/doc/source/admin/virtual-gpu.rst:444-470`
+    - **Custom resources without a GPU option:** `kolla-ansible/ansible/roles/nova-cell/tasks/config.yml:155-166`, `kolla-ansible/doc/source/reference/compute/nova-guide.rst:92-131`

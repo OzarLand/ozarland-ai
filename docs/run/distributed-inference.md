@@ -89,9 +89,9 @@ The design of a training network applies to distributed inference: the instances
 traffic need the same fast ports and the same placement care.
 
 > [!IMPORTANT]
-> **Not tested here** [NOT AVAILABLE: no maintainer lab]. The tested network setups are listed by each project;
+> **Not tested by us.** The tested network setups are listed by each project;
 > running them on OpenStack instances has not been done by the maintainers.
-> Reports from the community are welcome: [Contribute](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
+> Tried it? [Tell us](https://github.com/OzarLand/ozarland-ai/blob/main/CONTRIBUTING.md).
 
 ## Common mistakes
 
